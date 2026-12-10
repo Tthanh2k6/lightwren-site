@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lightwren · Security reviews for AI-built apps, automation checks</title>
-<meta name="description" content="Find out if your Lovable, Bolt or v0 app is leaking your users' data, then get it fixed. Fixed-price Supabase security reviews from $69 and automation checks for n8n, Zapier and Make from $59. Free leak check, no sign-up.">
+<title>Lightwren · Tran Trung Thanh, tools for people who work with AI agents</title>
+<meta name="description" content="Tran Trung Thanh, a developer in Vietnam. turbo-browser-mcp lets AI agents drive Chrome in fewer steps; AppLeakCheck shows what a stranger can read in an app built with Lovable, Bolt or v0; supabase-rls-check runs the same checks from the terminal.">
 <link rel="canonical" href="https://lightwren.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f2f4f1">
+<meta name="theme-color" content="#f1f3ef">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lightwren.com/">
-<meta property="og:title" content="Lightwren · Is your app leaking your users' data?">
-<meta property="og:description" content="Fixed-price security reviews for apps built with Lovable, Bolt and v0, and checks for the automations that run your business.">
+<meta property="og:title" content="Lightwren · Tran Trung Thanh">
+<meta property="og:description" content="Tools for people who work with AI agents, and checks for the apps those agents build.">
 <meta property="og:image" content="https://lightwren.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,222 +24,180 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://lightwren.com/#service",
-      "name": "Lightwren",
-      "url": "https://lightwren.com/",
-      "logo": "https://lightwren.com/favicon.svg",
-      "email": "hello@lightwren.com",
-      "areaServed": "Worldwide",
-      "founder": { "@id": "https://lightwren.com/#thanh" },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Fixed-price services",
-        "itemListElement": [
-          { "@type": "Offer", "name": "Supabase security review, Starter", "price": "69", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Supabase security review, Standard", "price": "139", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Supabase security review, Advanced", "price": "249", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Automation check", "price": "59", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Automation check and watch setup", "price": "149", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Monthly automation watch", "price": "29", "priceCurrency": "USD" }
-        ]
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://lightwren.com/#thanh",
-      "name": "Tran Trung Thanh",
-      "jobTitle": "Software developer",
-      "sameAs": ["https://github.com/Tthanh2k6", "https://dev.to/tthanh2k6"]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "How do I know if my Lovable or Bolt app is leaking data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Run the free check with your app's URL. It looks for database tables that anyone can read with the public key in your site's code, and for secret keys left in that code. If it finds something, the result says what is exposed and how to fix it." } },
-        { "@type": "Question", "name": "Do you need my database password?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The Starter review needs the result of one read-only query that returns your table and policy settings, never your users' rows. Standard also uses your project URL and public key, which are already in your app." } },
-        { "@type": "Question", "name": "Is this a penetration test?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It is a focused review of your database and key settings that finds the common mistakes that expose data. It is not a certification." } },
-        { "@type": "Question", "name": "Do we need to get on a call?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything happens by email or chat, in writing, so you keep a record of what was found and what changed." } }
-      ]
-    }
+    { "@type": "Person", "@id": "https://lightwren.com/#thanh", "name": "Tran Trung Thanh", "url": "https://lightwren.com/",
+      "jobTitle": "Software developer", "email": "hello@lightwren.com",
+      "sameAs": ["https://github.com/Tthanh2k6", "https://dev.to/tthanh2k6"] },
+    { "@type": "SoftwareApplication", "name": "turbo-browser-mcp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux",
+      "url": "https://browser.lightwren.com/", "author": { "@id": "https://lightwren.com/#thanh" }, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+    { "@type": "WebApplication", "name": "AppLeakCheck", "applicationCategory": "SecurityApplication",
+      "url": "https://appleakcheck.lightwren.com/", "author": { "@id": "https://lightwren.com/#thanh" } },
+    { "@type": "SoftwareApplication", "name": "supabase-rls-check", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux",
+      "url": "https://pypi.org/project/supabase-rls-check/", "author": { "@id": "https://lightwren.com/#thanh" }, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
   ]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
+<div class="frame">
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Lightwren home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#17201C"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#F2F4F1"/><path d="M18 35L10 21" stroke="#D08A52" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#17201C"/></svg>
-      Lightwren
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#prices">Prices</a>
-      <a href="#tools">Free tools</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap">
-    <section class="hero">
-      <h1>Find out if your app is leaking your users' data, <em>then get it fixed.</em></h1>
-      <p class="lede">I review apps built with Lovable, Bolt, v0 and Cursor on Supabase, and I check the automations that keep a small business running. <strong>Fixed prices, written reports, no calls needed.</strong></p>
-      <div class="cta-row">
-        <a class="btn" href="https://appleakcheck.vercel.app/">Run the free leak check</a>
-        <a class="btn btn-ghost" href="#prices">See prices</a>
+  <aside class="side">
+    <div class="side-in">
+      <a class="brand" href="/" aria-label="Lightwren home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#F1F3EF"/><path d="M18 35L10 21" stroke="#D08A52" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+        Lightwren
+      </a>
+      <div>
+        <h1>I build tools for people who work with AI agents, <em>and check the apps those agents build.</em></h1>
+        <p class="where">Tran Trung Thanh, developer in Vietnam (UTC+7). Everything below is open source or free to try.</p>
       </div>
-      <p class="micro">Free check: about 30 seconds · no sign-up · never downloads your users' data</p>
+      <div class="now">
+        <b>Working on</b>
+        turbo-browser-mcp 0.8.0: saving an agent's browser run as a Playwright script you can rerun without the agent.
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#work"><span>01</span>Work</a>
+        <a href="#more"><span>02</span>Smaller tools</a>
+        <a href="#how"><span>03</span>How I work</a>
+        <a href="#writing"><span>04</span>Writing</a>
+        <a href="#together"><span>05</span>Working together</a>
+      </nav>
+      <div class="contact-box">
+        <button class="copy" type="button" data-copy="hello@lightwren.com" aria-label="Copy email address hello@lightwren.com">
+          <span>hello@lightwren.com</span><span class="state" aria-live="polite">Copy</span>
+        </button>
+        <div class="links">
+          <a href="https://github.com/Tthanh2k6">GitHub</a>
+          <a href="https://dev.to/tthanh2k6">dev.to</a>
+          <a href="https://trungthanhtran.vercel.app/dich-vu/" lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="proof" aria-label="Numbers, each links to its source">
+      <a href="https://github.com/Tthanh2k6/turbo-browser-mcp"><strong class="num">161</strong><span>GitHub stars on turbo-browser-mcp</span></a>
+      <a href="https://www.npmjs.com/package/turbo-browser-mcp"><strong class="num">2,052</strong><span>npm downloads, 10 Nov to 9 Dec 2026</span></a>
+      <a href="https://github.com/Tthanh2k6/turbo-browser-mcp#readme"><strong class="num">811</strong><span>tokens to fill a 10-field form, against 72,614 step by step</span></a>
+      <a href="https://dev.to/tthanh2k6"><strong class="num">10</strong><span>write-ups on dev.to since 24 Nov 2026</span></a>
+    </div>
+
+    <section class="block" id="work" aria-labelledby="w1">
+      <p class="label"><span>01 · Work</span><span>MCP server · Node · npm</span></p>
+      <div class="case">
+        <div class="case-text">
+          <h2 id="w1">turbo-browser-mcp</h2>
+          <p class="what">Lets Claude, Cursor or VS Code use a real Chrome with fewer steps.</p>
+          <p>Most browser tools for agents take a snapshot, fill one field, take another snapshot, and repeat. Here one call fills a whole form, attaches the file and stops before Submit, so a person still presses the final button.</p>
+          <p>In the README benchmark the step-by-step route took 11 turns and 72,614 tokens for a 10-field job form. This took 2 turns and 811.</p>
+          <ul class="meta"><li>v0.7.8</li><li>828 tests</li><li>MCP Registry</li><li>MIT</li></ul>
+          <a class="go" href="https://browser.lightwren.com/">Install and docs</a>
+          <a class="go" href="https://github.com/Tthanh2k6/turbo-browser-mcp">GitHub</a>
+        </div>
+        <figure class="media">
+          <img src="/assets/turbo-demo.gif" width="960" height="600" alt="An agent fills a 10-field job application, PDF included, in one call and stops before Submit" loading="lazy">
+          <figcaption>Real run against a local test form. Script is in the repo.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="prices" aria-labelledby="prices-h">
-      <div class="sec-head">
-        <h2 id="prices-h">Fixed prices</h2>
-        <p class="sec-note">You know the cost and the delivery day before you send anything.</p>
+    <section class="block" aria-labelledby="w2">
+      <p class="label"><span>Work</span><span>Web app · Next.js · Supabase</span></p>
+      <div class="case flip">
+        <div class="case-text">
+          <h2 id="w2">AppLeakCheck</h2>
+          <p class="what">Paste the link to an app built with Lovable, Bolt, Cursor or v0 and see what a stranger could read.</p>
+          <p>Apps like these often ship with database tables that anyone holding the public key can open. The scan asks the database how many rows it would hand over instead of downloading them, so it can show the exposure without copying anyone's data.</p>
+          <ul class="meta"><li>Free scan</li><li>No sign-up</li><li>Fix written in plain English</li></ul>
+          <a class="go" href="https://appleakcheck.lightwren.com/">Check an app</a>
+          <a class="go" href="https://dev.to/tthanh2k6/probing-supabase-rls-leaks-with-head-prefer-countexact-0-rows-downloaded-4cif">How the count works</a>
+        </div>
+        <figure class="media">
+          <img src="/assets/appleakcheck.webp" width="1920" height="990" alt="AppLeakCheck home page: a field for the app's link and an example result showing one open table and one closed table" loading="lazy">
+          <figcaption>appleakcheck.lightwren.com, December 2026</figcaption>
+        </figure>
       </div>
+    </section>
 
-      <div class="ledger">
-        <article class="sheet">
-          <div class="sheet-head">
-            <h3>App security review</h3>
-            <span class="tag">Supabase</span>
-          </div>
-          <p class="sheet-sub">For apps where anyone holding the public key in your site's code might read tables they shouldn't. You get a report a non-developer can follow and a fix script you read before running.</p>
-          <ul class="lines">
-            <li class="line">
-              <span class="line-name">Starter<span class="line-days">2 days</span></span>
-              <span class="line-what">Report on every table, policy and function setting, plus a fix script that rolls back until you approve it.</span>
-              <span class="price">$69</span>
-            </li>
-            <li class="line">
-              <span class="line-name">Standard<span class="line-days">3 days</span></span>
-              <span class="line-what">Adds a read-only test of your live API with the public key, a scan of your site's code for leaked secret keys, and one re-check after you fix.</span>
-              <span class="price">$139</span>
-            </li>
-            <li class="line">
-              <span class="line-name">Advanced<span class="line-days">5 days</span></span>
-              <span class="line-what">Adds a two-account test that shows whether one user can see another's data, and a GitHub check that blocks risky database changes.</span>
-              <span class="price">$249</span>
-            </li>
-          </ul>
-          <div class="sheet-foot">
-            <p>Next review of the same app: $99 / $199 / $349</p>
-            <a class="link-arrow" href="https://appleakcheck.vercel.app/">Order on AppLeakCheck</a>
-          </div>
-        </article>
-
-        <article class="sheet">
-          <div class="sheet-head">
-            <h3>Automation check</h3>
-            <span class="tag">n8n · Zapier · Make · Apps Script</span>
-          </div>
-          <p class="sheet-sub">For workflows someone built for you that now nobody watches. I tell you what is broken, what will break next, and what to fix first.</p>
-          <ul class="lines">
-            <li class="line">
-              <span class="line-name">Check<span class="line-days">2 days</span></span>
-              <span class="line-what">I read your workflow export, score it against a 15-point list and send a plain-English report in order of priority.</span>
-              <span class="price">$59</span>
-            </li>
-            <li class="line">
-              <span class="line-name">Check + watch<span class="line-days">4 days</span></span>
-              <span class="line-what">Adds an alert when a run fails, a test lead that runs on a schedule to prove the flow still works, and fixes for the three worst problems.</span>
-              <span class="price">$149</span>
-            </li>
-            <li class="line">
-              <span class="line-name">Monthly watch<span class="line-days">ongoing</span></span>
-              <span class="line-what">I keep an eye on those alerts and tell you when something stops.</span>
-              <span class="price">$29<small>/mo</small></span>
-            </li>
-          </ul>
-          <div class="sheet-foot">
-            <p>Send the export by email to get started</p>
-            <a class="link-arrow" href="mailto:hello@lightwren.com?subject=Automation%20check">Email your workflow</a>
-          </div>
-        </article>
-
-        <div class="vn" lang="vi">
-          <p>Bạn ở Việt Nam? Có dịch vụ và giá tiếng Việt cho shop, spa, doanh nghiệp nhỏ.</p>
-          <a class="link-arrow" href="https://trungthanhtran.vercel.app/dich-vu/">Xem dịch vụ tiếng Việt</a>
+    <section class="block" aria-labelledby="w3">
+      <p class="label"><span>Work</span><span>CLI · Python · PyPI</span></p>
+      <div class="case">
+        <div class="case-text">
+          <h2 id="w3">supabase-rls-check</h2>
+          <p class="what">The same kind of checks for developers, from the terminal or in CI.</p>
+          <p>It reads your Supabase schema and flags tables without row level security, policies that let signed-out users in, functions the public key can call, and views that skip your rules. It can also run as an MCP server so an agent checks its own migrations.</p>
+          <ul class="meta"><li>v0.7.0 on PyPI</li><li>11 releases</li><li>MCP server option</li></ul>
+          <a class="go" href="https://pypi.org/project/supabase-rls-check/">PyPI</a>
+          <a class="go" href="https://github.com/Tthanh2k6/supabase-rls-check">GitHub</a>
+        </div>
+        <div>
+          <div class="cmd"><code>pipx install supabase-rls-check</code><button type="button" data-copy="pipx install supabase-rls-check">Copy</button></div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="how-h">
-      <div class="sec-head"><h2 id="how-h">How a review goes</h2></div>
-      <ol class="steps">
-        <li><b>You send what's needed</b><span>For a security review, the result of one read-only query, or just your app's URL for the free check. For an automation check, the workflow export.</span></li>
-        <li><b>I send a written report</b><span>On or before the delivery day in the price list. Each problem comes with how serious it is, the evidence and the fix.</span></li>
-        <li><b>You apply the fix</b><span>You read the fix script before running it. Questions go back and forth in writing until it's done.</span></li>
-      </ol>
+    <section class="block" id="more" aria-labelledby="more-h">
+      <p class="label"><span>02 · Smaller tools</span><span>All public on GitHub</span></p>
+      <h2 id="more-h" class="skip">Smaller tools</h2>
+      <ul class="rows">
+        <li><a href="https://github.com/Tthanh2k6/mcp-diet">mcp-diet</a><p>Shows how much of an agent's context goes to tools and skills before you type anything. Written after finding 1,587 skills loaded on every prompt.</p><span class="kind">npm CLI</span></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-desktop">turbo-desktop</a><p>Drives Windows apps through UI Automation and OCR instead of sending screenshots.</p><span class="kind">MCP · Python</span></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-android">turbo-android</a><p>Drives an Android phone over ADB without root, with deny zones for banking and password screens.</p><span class="kind">MCP · Node</span></li>
+        <li><a href="https://github.com/Tthanh2k6/cdp-share">cdp-share</a><p>Lets several tools share one approved Chrome debugging connection instead of each opening their own.</p><span class="kind">npm</span></li>
+        <li><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack">n8n-vn-sme-pack</a><p>n8n workflows for Vietnamese shops, plus an audit script that flags workflows with no error handling.</p><span class="kind">n8n</span></li>
+        <li><a href="https://tthanh2k6.github.io/vn-sme-offline-tools/">vn-sme-offline-tools</a><p>Small-business tools (VietQR, debt aging, quotes, fuel reconciliation) that each run from a single HTML file with no server.</p><span class="kind">HTML</span></li>
+      </ul>
     </section>
 
-    <section id="tools" aria-labelledby="tools-h">
-      <div class="sec-head">
-        <h2 id="tools-h">Free tools I built</h2>
-        <p class="sec-note">Open source on GitHub unless noted.</p>
-      </div>
-      <div class="tools">
-        <div class="tool"><a href="https://appleakcheck.vercel.app/">AppLeakCheck</a><span class="kind">web</span><p>Paste your app's link and see if your Supabase data or keys are exposed.</p></div>
-        <div class="tool"><a href="https://tthanh2k6.github.io/turbo-browser-mcp/">turbo-browser-mcp</a><span class="kind">npm</span><p>Lets Claude, Cursor or VS Code use a real Chrome: one call fills a whole form, and the final Submit is left for you.</p></div>
-        <div class="tool"><a href="https://github.com/Tthanh2k6/supabase-rls-check">supabase-rls-check</a><span class="kind">PyPI</span><p>Command-line check of your Supabase row level security, for developers and CI.</p></div>
-        <div class="tool"><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack">n8n-vn-sme-pack</a><span class="kind">n8n</span><p>Ready workflows for small shops, plus the audit script used in the automation check.</p></div>
-        <div class="tool"><a href="https://github.com/Tthanh2k6/mcp-diet">mcp-diet</a><span class="kind">npm</span><p>Shows how much of your AI agent's context goes to tools and skills before you type anything.</p></div>
+    <section class="block" id="how" aria-labelledby="how-h">
+      <p class="label"><span>03 · How I work</span></p>
+      <h2 id="how-h" class="skip">How I work</h2>
+      <div class="notes">
+        <div><h3>Measure first</h3><p>Before changing my browser tool I benchmarked four browser MCP stacks with Claude Code. Mine lost on cost first. That result set what I fixed next.</p></div>
+        <div><h3>Test the whole run</h3><p>A tool that passes one call can still fail on step nine. I test with multi-step runs on real sites, then keep the cases that broke as tests.</p></div>
+        <div><h3>Fewer releases</h3><p>A version goes out when it fixes something people hit, with two or three changes grouped together, so the changelog stays worth reading.</p></div>
       </div>
     </section>
 
-    <section id="about" class="split" aria-labelledby="about-h">
-      <div class="about">
-        <h2 id="about-h">About</h2>
-        <p>Lightwren is me, Tran Trung Thanh, a developer in Vietnam (UTC+7). I have built software professionally since March 2026, mostly React Native apps and PHP backends, and the tools on this page in my own time.</p>
-        <p>I work in writing, in English or Vietnamese. Code and history are on <a href="https://github.com/Tthanh2k6">GitHub</a>.</p>
-      </div>
-      <div class="faq" aria-label="Questions">
-        <details open>
-          <summary>How do I know if my Lovable or Bolt app is leaking data?</summary>
-          <p>Run the free check with your app's URL. It looks for database tables that anyone can read with the public key in your site's code, and for secret keys left in that code. If it finds something, the result says what is exposed and how to fix it.</p>
-        </details>
-        <details>
-          <summary>Do you need my database password?</summary>
-          <p>No. The Starter review needs the result of one read-only query that returns your table and policy settings, never your users' rows. Standard also uses your project URL and public key, which are already in your app.</p>
-        </details>
-        <details>
-          <summary>Is this a penetration test?</summary>
-          <p>No. It is a focused review of your database and key settings that finds the common mistakes that expose data. It is not a certification.</p>
-        </details>
-        <details>
-          <summary>Do we need to get on a call?</summary>
-          <p>No. Everything happens by email or chat, in writing, so you keep a record of what was found and what changed.</p>
-        </details>
+    <section class="block" id="writing" aria-labelledby="writing-h">
+      <p class="label"><span>04 · Writing</span><a href="https://dev.to/tthanh2k6">All posts on dev.to</a></p>
+      <h2 id="writing-h" class="skip">Writing</h2>
+      <ul class="posts">
+        <li><time class="num" datetime="2026-12-07">07 Dec 2026</time><a href="https://dev.to/tthanh2k6/9-zero-server-accounting-tools-in-single-html-files-and-the-xss-bugs-i-still-hit-without-a-backend-31mm">9 zero-server accounting tools in single HTML files, and the XSS bugs I still hit without a backend</a></li>
+        <li><time class="num" datetime="2026-11-30">30 Nov 2026</time><a href="https://dev.to/tthanh2k6/probing-supabase-rls-leaks-with-head-prefer-countexact-0-rows-downloaded-4cif">Probing Supabase RLS leaks with HEAD Prefer: count=exact (0 rows downloaded)</a></li>
+        <li><time class="num" datetime="2026-11-27">27 Nov 2026</time><a href="https://dev.to/tthanh2k6/my-ai-coding-agent-was-loading-1587-skills-and-69-browser-tools-on-every-prompt-116i">My AI coding agent was loading 1,587 skills and 69 browser tools on every prompt</a></li>
+        <li><time class="num" datetime="2026-11-24">24 Nov 2026</time><a href="https://dev.to/tthanh2k6/i-benchmarked-four-browser-mcp-stacks-with-claude-code-and-mine-lost-on-cost-first-2d8g">I benchmarked four browser MCP stacks with Claude Code, and mine lost on cost first</a></li>
+      </ul>
+    </section>
+
+    <section class="block" id="together" aria-labelledby="together-h">
+      <p class="label"><span>05 · Working together</span></p>
+      <h2 id="together-h" class="skip">Working together</h2>
+      <div class="together">
+        <div><h3>You built an app with AI</h3><p>Start with the free scan. If it finds something you'd rather not fix alone, a person-checked review is on the same site.</p><a class="go" href="https://appleakcheck.lightwren.com/">AppLeakCheck</a></div>
+        <div><h3>You run an agency</h3><p>Supabase reviews and browser automation you can deliver under your own name. Email me what the client needs.</p><a class="go" href="mailto:hello@lightwren.com?subject=Agency">hello@lightwren.com</a></div>
+        <div lang="vi"><h3>Bạn ở Việt Nam</h3><p>Web đặt lịch, chatbot fanpage, quản lý kho và công nợ cho shop nhỏ, có giá rõ ràng.</p><a class="go" href="https://trungthanhtran.vercel.app/dich-vu/">Dịch vụ tiếng Việt</a></div>
       </div>
     </section>
-  </div>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="big"><a href="mailto:hello@lightwren.com">hello@lightwren.com</a></p>
-      <p class="sec-note">Tell me what you built it with and what worries you.</p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Lightwren · Tran Trung Thanh</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/Tthanh2k6">GitHub</a>
-      <a href="https://dev.to/tthanh2k6">dev.to</a>
-      <a href="https://trungthanhtran.vercel.app/dich-vu/" lang="vi">Tiếng Việt</a>
-    </nav>
-  </div>
-</footer>
+    <footer>
+      <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out. Each number on this page links to where it comes from.</p>
+      <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>
+    </footer>
+  </main>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var label = b.querySelector('.state') || b;
+    var old = label.textContent;
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      label.textContent = 'Copied';
+      setTimeout(function () { label.textContent = old; }, 1800);
+    });
+  });
+});
+</script>
 </body>
 </html>
