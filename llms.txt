@@ -1,0 +1,16 @@
+# Lightwren
+
+> Tran Trung Thanh, a developer in Vietnam. Fixed-price security reviews for apps built with Lovable, Bolt, v0 and Cursor on Supabase, and checks for n8n, Zapier, Make and Apps Script automations.
+
+## Services
+- Supabase security review: Starter $69 (2 days), Standard $139 (3 days), Advanced $249 (5 days). Next review of the same app $99 / $199 / $349.
+- Automation check: $59 (2 days); check + watch setup $149 (4 days); monthly watch $29/month.
+- Free leak check: https://appleakcheck.vercel.app/
+
+## Tools
+- turbo-browser-mcp: https://tthanh2k6.github.io/turbo-browser-mcp/
+- supabase-rls-check: https://github.com/Tthanh2k6/supabase-rls-check
+- n8n-vn-sme-pack: https://github.com/Tthanh2k6/n8n-vn-sme-pack
+- mcp-diet: https://github.com/Tthanh2k6/mcp-diet
+
+Contact: hello@lightwren.com
