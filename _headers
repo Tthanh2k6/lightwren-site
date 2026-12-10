@@ -5,3 +5,6 @@
 
 /styles.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/notes/notes.css
+  Cache-Control: public, max-age=300, must-revalidate

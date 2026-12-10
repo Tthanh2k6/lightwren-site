@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a product page in 212 tokens by skipping the DOM · Lightwren</title>
+<meta name="description" content="Next.js, Nuxt and most shops already ship a page's data as JSON in script tags. turbo-browser-mcp reads that JSON instead of the accessibility tree: 212 tokens instead of 1,539 on a test product page, including a stock count the tree never shows.">
+<link rel="canonical" href="https://lightwren.com/notes/reading-structured-data/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/notes/reading-structured-data/">
+<meta property="og:title" content="Reading a product page in 212 tokens by skipping the DOM">
+<meta property="og:description" content="Same page, three payloads drawn to scale: raw HTML 2,024 tokens, ARIA tree 1,539, the page's own JSON 212.">
+<meta property="og:image" content="https://lightwren.com/notes/reading-structured-data/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211a">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "TechArticle", "@id": "https://lightwren.com/notes/reading-structured-data/#article",
+      "headline": "Reading a product page in 212 tokens by skipping the DOM",
+      "datePublished": "2026-12-11", "inLanguage": "en",
+      "url": "https://lightwren.com/notes/reading-structured-data/",
+      "image": "https://lightwren.com/notes/reading-structured-data/og.png",
+      "author": { "@type": "Person", "@id": "https://lightwren.com/#thanh", "name": "Tran Trung Thanh", "url": "https://lightwren.com/" },
+      "about": { "@type": "SoftwareApplication", "name": "turbo-browser-mcp", "softwareVersion": "0.7.8", "url": "https://browser.lightwren.com/",
+                 "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "license": "https://opensource.org/licenses/MIT" } }
+  ]
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/#writing">Notes</a>
+    <a href="https://browser.lightwren.com/">turbo-browser-mcp</a>
+    <a href="https://github.com/Tthanh2k6/turbo-browser-mcp">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>turbo-browser-mcp 0.7.8</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>Reading a product page in 212&nbsp;tokens by skipping the DOM</h1>
+      <p class="n-dek">Next.js, Nuxt and most shop themes already ship the page's data as JSON inside <code>&lt;script&gt;</code> tags. My browser MCP server can read that JSON instead of the accessibility tree. Below are the three payloads an agent could get for the same page, drawn to scale.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k">The tool</p>
+      <h2 id="card-h">turbo-browser-mcp</h2>
+      <p>An MCP server that lets Claude Code, Cursor, VS Code or any MCP client drive Chrome. It is built to spend as few tokens and turns as it can per task. MIT licensed.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/turbo-browser-mcp">161 stars</a></li>
+        <li><a href="https://npm-stat.com/charts.html?package=turbo-browser-mcp&amp;from=2026-11-10&amp;to=2026-12-09">2,052 npm downloads, 10 Nov to 9 Dec</a></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/CHANGELOG.md">v0.7.8</a></li>
+      </ul>
+      <div class="n-card-cmd"><code>claude mcp add turbo-browser -- npx -y turbo-browser-mcp</code><button type="button" data-copy="claude mcp add turbo-browser -- npx -y turbo-browser-mcp">Copy</button></div>
+      <p class="n-card-links"><a href="https://browser.lightwren.com/">Project page</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp#readme">README</a></p>
+    </aside>
+  </div>
+
+  <figure class="scale" aria-labelledby="scale-cap">
+    <div class="scale-cols">
+      <div class="col" style="--t: 2024">
+        <p class="col-head"><b class="num">2,024</b> tokens<span>Raw HTML · 7,115 chars</span></p>
+        <pre class="col-body" aria-hidden="true">&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Ergonomic Split Keyboard — Acme Store&lt;/title&gt;
+  &lt;link rel=&quot;canonical&quot; href=&quot;https://store.example.com/products/split-kb-v2&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Wireless split mechanical keyboard with ZMK firmware.&quot;&gt;
+  &lt;meta property=&quot;og:title&quot; content=&quot;Ergonomic Split Keyboard v2&quot;&gt;
+  &lt;meta property=&quot;og:price:amount&quot; content=&quot;189.00&quot;&gt;
+  &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;
+  &lt;script type=&quot;application/ld+json&quot;&gt;
+    {
+      &quot;@context&quot;: &quot;https://schema.org&quot;,
+      &quot;@type&quot;: &quot;Product&quot;,
+      &quot;name&quot;: &quot;Ergonomic Split Keyboard v2&quot;,
+      &quot;sku&quot;: &quot;ACME-KB-V2&quot;,
+      &quot;offers&quot;: { &quot;@type&quot;: &quot;Offer&quot;, &quot;price&quot;: &quot;189.00&quot;, &quot;priceCurrency&quot;: &quot;USD&quot;, &quot;availability&quot;: &quot;https://schema.org/InStock&quot; }
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;nav&gt;&lt;a href=&quot;/cat-0&quot;&gt;Category 0&lt;/a&gt;&lt;a href=&quot;/cat-1&quot;&gt;Category 1&lt;/a&gt;&lt;a href=&quot;/cat-2&quot;&gt;Category 2&lt;/a&gt;&lt;a href=&quot;/cat-3&quot;&gt;Category 3&lt;/a&gt;&lt;a href=&quot;/cat-4&quot;&gt;Category 4&lt;/a&gt;&lt;a href=&quot;/cat-5&quot;&gt;Category 5&lt;/a&gt;&lt;a href=&quot;/cat-6&quot;&gt;Category 6&lt;/a&gt;&lt;a href=&quot;/cat-7&quot;&gt;Category 7&lt;/a&gt;&lt;a href=&quot;/cat-8&quot;&gt;Category 8&lt;/a&gt;&lt;a href=&quot;/cat-9&quot;&gt;Category 9&lt;/a&gt;&lt;a href=&quot;/cat-10&quot;&gt;Category 10&lt;/a&gt;&lt;a href=&quot;/cat-11&quot;&gt;Category 11&lt;/a&gt;&lt;a href=&quot;/cat-12&quot;&gt;Category 12&lt;/a&gt;&lt;a href=&quot;/cat-13&quot;&gt;Category 13&lt;/a&gt;&lt;a href=&quot;/cat-14&quot;&gt;Category 14&lt;/a&gt;&lt;a href=&quot;/cat-15&quot;&gt;Category 15&lt;/a&gt;&lt;a href=&quot;/cat-16&quot;&gt;Category 16&lt;/a&gt;&lt;a href=&quot;/cat-17&quot;&gt;Category 17&lt;/a&gt;&lt;a href=&quot;/cat-18&quot;&gt;Category 18&lt;/a&gt;&lt;a href=&quot;/cat-19&quot;&gt;Category 19&lt;/a&gt;&lt;a href=&quot;/cat-20&quot;&gt;Category 20&lt;/a&gt;&lt;a href=&quot;/cat-21&quot;&gt;Category 21&lt;/a&gt;&lt;a href=&quot;/cat-22&quot;&gt;Category 22&lt;/a&gt;&lt;a href=&quot;/cat-23&quot;&gt;Category 23&lt;/a&gt;&lt;a href=&quot;/cat-24&quot;&gt;Category 24&lt;/a&gt;&lt;a href=&quot;/cat-25&quot;&gt;Category 25&lt;/a&gt;&lt;a href=&quot;/cat-26&quot;&gt;Category 26&lt;/a&gt;&lt;a href=&quot;/cat-27&quot;&gt;Category 27&lt;/a&gt;&lt;a href=&quot;/cat-28&quot;&gt;Category 28&lt;/a&gt;&lt;a href=&quot;/cat-29&quot;&gt;Category 29&lt;/a&gt;&lt;a href=&quot;/cat-30&quot;&gt;Category 30&lt;/a&gt;&lt;a href=&quot;/cat-31&quot;&gt;Category 31&lt;/a&gt;&lt;a href=&quot;/cat-32&quot;&gt;Category 32&lt;/a&gt;&lt;a href=&quot;/cat-33&quot;&gt;Category 33&lt;/a&gt;&lt;a href=&quot;/cat-34&quot;&gt;Category 34&lt;/a&gt;&lt;a href=&quot;/cat-35&quot;&gt;Category 35&lt;/a&gt;&lt;a href=&quot;/cat-36&quot;&gt;Category 36&lt;/a&gt;&lt;a href=&quot;/cat-37&quot;&gt;Category 37&lt;/a&gt;&lt;a href=&quot;/cat-38&quot;&gt;Category 38&lt;/a&gt;&lt;a href=&quot;/cat-39&quot;&gt;Category 39&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Ergonomic Split Keyboard v2&lt;/h1&gt;
+    &lt;p&gt;Price: $189.00&lt;/p&gt;
+    &lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 0&lt;/button&gt;&lt;p&gt;Marketing copy block 0 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 1&lt;/button&gt;&lt;p&gt;Marketing copy block 1 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 2&lt;/button&gt;&lt;p&gt;Marketing copy block 2 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 3&lt;/button&gt;&lt;p&gt;Marketing copy block 3 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 4&lt;/button&gt;&lt;p&gt;Marketing copy block 4 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 5&lt;/button&gt;&lt;p&gt;Marketing copy block 5 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 6&lt;/button&gt;&lt;p&gt;Marketing copy block 6 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 7&lt;/button&gt;&lt;p&gt;Marketing copy block 7 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 8&lt;/button&gt;&lt;p&gt;Marketing copy block 8 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 9&lt;/button&gt;&lt;p&gt;Marketing copy block 9 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 10&lt;/button&gt;&lt;p&gt;Marketing copy block 10 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 11&lt;/button&gt;&lt;p&gt;Marketing copy block 11 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 12&lt;/button&gt;&lt;p&gt;Marketing copy block 12 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 13&lt;/button&gt;&lt;p&gt;Marketing copy block 13 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 14&lt;/button&gt;&lt;p&gt;Marketing copy block 14 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 15&lt;/button&gt;&lt;p&gt;Marketing copy block 15 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 16&lt;/button&gt;&lt;p&gt;Marketing copy block 16 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 17&lt;/button&gt;&lt;p&gt;Marketing copy block 17 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 18&lt;/button&gt;&lt;p&gt;Marketing copy block 18 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 19&lt;/button&gt;&lt;p&gt;Marketing copy block 19 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 20&lt;/button&gt;&lt;p&gt;Marketing copy block 20 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 21&lt;/button&gt;&lt;p&gt;Marketing copy block 21 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 22&lt;/button&gt;&lt;p&gt;Marketing copy block 22 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 23&lt;/button&gt;&lt;p&gt;Marketing copy block 23 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 24&lt;/button&gt;&lt;p&gt;Marketing copy block 24 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 25&lt;/button&gt;&lt;p&gt;Marketing copy block 25 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 26&lt;/button&gt;&lt;p&gt;Marketing copy block 26 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 27&lt;/button&gt;&lt;p&gt;Marketing copy block 27 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 28&lt;/button&gt;&lt;p&gt;Marketing copy block 28 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;promo-card&quot;&gt;&lt;button type=&quot;button&quot;&gt;Add accessory 29&lt;/button&gt;&lt;p&gt;Marketing copy block 29 with extra DOM nesting and styling classes.&lt;/p&gt;&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;script id=&quot;__NEXT_DATA__&quot; type=&quot;application/json&quot;&gt;
+    {
+      &quot;page&quot;: &quot;/products/[slug]&quot;,
+      &quot;query&quot;: { &quot;slug&quot;: &quot;split-kb-v2&quot; },
+      &quot;buildId&quot;: &quot;build-xyz-999&quot;,
+      &quot;props&quot;: {
+        &quot;pageProps&quot;: {
+          &quot;sku&quot;: &quot;ACME-KB-V2&quot;,
+          &quot;<mark>stockCount</mark>&quot;: 14,
+          &quot;variants&quot;: [&quot;Tactile Brown&quot;, &quot;Linear Red&quot;]
+        }
+      }
+    }
+  &lt;/script&gt;
+
+&lt;/body&gt;&lt;/html&gt;</pre>
+      </div>
+      <div class="col" style="--t: 1539">
+        <p class="col-head"><b class="num">1,539</b> tokens<span>Playwright ARIA snapshot · 5,387 chars</span></p>
+        <pre class="col-body" aria-hidden="true">- banner:
+  - navigation:
+    - link &quot;Category 0&quot;:
+      - /url: /cat-0
+    - link &quot;Category 1&quot;:
+      - /url: /cat-1
+    - link &quot;Category 2&quot;:
+      - /url: /cat-2
+    - link &quot;Category 3&quot;:
+      - /url: /cat-3
+    - link &quot;Category 4&quot;:
+      - /url: /cat-4
+    - link &quot;Category 5&quot;:
+      - /url: /cat-5
+    - link &quot;Category 6&quot;:
+      - /url: /cat-6
+    - link &quot;Category 7&quot;:
+      - /url: /cat-7
+    - link &quot;Category 8&quot;:
+      - /url: /cat-8
+    - link &quot;Category 9&quot;:
+      - /url: /cat-9
+    - link &quot;Category 10&quot;:
+      - /url: /cat-10
+    - link &quot;Category 11&quot;:
+      - /url: /cat-11
+    - link &quot;Category 12&quot;:
+      - /url: /cat-12
+    - link &quot;Category 13&quot;:
+      - /url: /cat-13
+    - link &quot;Category 14&quot;:
+      - /url: /cat-14
+    - link &quot;Category 15&quot;:
+      - /url: /cat-15
+    - link &quot;Category 16&quot;:
+      - /url: /cat-16
+    - link &quot;Category 17&quot;:
+      - /url: /cat-17
+    - link &quot;Category 18&quot;:
+      - /url: /cat-18
+    - link &quot;Category 19&quot;:
+      - /url: /cat-19
+    - link &quot;Category 20&quot;:
+      - /url: /cat-20
+    - link &quot;Category 21&quot;:
+      - /url: /cat-21
+    - link &quot;Category 22&quot;:
+      - /url: /cat-22
+    - link &quot;Category 23&quot;:
+      - /url: /cat-23
+    - link &quot;Category 24&quot;:
+      - /url: /cat-24
+    - link &quot;Category 25&quot;:
+      - /url: /cat-25
+    - link &quot;Category 26&quot;:
+      - /url: /cat-26
+    - link &quot;Category 27&quot;:
+      - /url: /cat-27
+    - link &quot;Category 28&quot;:
+      - /url: /cat-28
+    - link &quot;Category 29&quot;:
+      - /url: /cat-29
+    - link &quot;Category 30&quot;:
+      - /url: /cat-30
+    - link &quot;Category 31&quot;:
+      - /url: /cat-31
+    - link &quot;Category 32&quot;:
+      - /url: /cat-32
+    - link &quot;Category 33&quot;:
+      - /url: /cat-33
+    - link &quot;Category 34&quot;:
+      - /url: /cat-34
+    - link &quot;Category 35&quot;:
+      - /url: /cat-35
+    - link &quot;Category 36&quot;:
+      - /url: /cat-36
+    - link &quot;Category 37&quot;:
+      - /url: /cat-37
+    - link &quot;Category 38&quot;:
+      - /url: /cat-38
+    - link &quot;Category 39&quot;:
+      - /url: /cat-39
+- main:
+  - heading &quot;Ergonomic Split Keyboard v2&quot; [level=1]
+  - paragraph: &quot;Price: $189.00&quot;
+  - button &quot;Add accessory 0&quot;
+  - paragraph: Marketing copy block 0 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 1&quot;
+  - paragraph: Marketing copy block 1 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 2&quot;
+  - paragraph: Marketing copy block 2 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 3&quot;
+  - paragraph: Marketing copy block 3 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 4&quot;
+  - paragraph: Marketing copy block 4 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 5&quot;
+  - paragraph: Marketing copy block 5 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 6&quot;
+  - paragraph: Marketing copy block 6 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 7&quot;
+  - paragraph: Marketing copy block 7 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 8&quot;
+  - paragraph: Marketing copy block 8 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 9&quot;
+  - paragraph: Marketing copy block 9 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 10&quot;
+  - paragraph: Marketing copy block 10 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 11&quot;
+  - paragraph: Marketing copy block 11 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 12&quot;
+  - paragraph: Marketing copy block 12 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 13&quot;
+  - paragraph: Marketing copy block 13 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 14&quot;
+  - paragraph: Marketing copy block 14 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 15&quot;
+  - paragraph: Marketing copy block 15 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 16&quot;
+  - paragraph: Marketing copy block 16 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 17&quot;
+  - paragraph: Marketing copy block 17 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 18&quot;
+  - paragraph: Marketing copy block 18 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 19&quot;
+  - paragraph: Marketing copy block 19 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 20&quot;
+  - paragraph: Marketing copy block 20 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 21&quot;
+  - paragraph: Marketing copy block 21 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 22&quot;
+  - paragraph: Marketing copy block 22 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 23&quot;
+  - paragraph: Marketing copy block 23 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 24&quot;
+  - paragraph: Marketing copy block 24 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 25&quot;
+  - paragraph: Marketing copy block 25 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 26&quot;
+  - paragraph: Marketing copy block 26 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 27&quot;
+  - paragraph: Marketing copy block 27 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 28&quot;
+  - paragraph: Marketing copy block 28 with extra DOM nesting and styling classes.
+  - button &quot;Add accessory 29&quot;
+  - paragraph: Marketing copy block 29 with extra DOM nesting and styling classes.</pre>
+        <p class="col-miss">No <code>stockCount</code> anywhere: the page never renders it.</p>
+      </div>
+      <div class="col mine" style="--t: 212">
+        <p class="col-head"><b class="num">212</b> tokens<span><code>format: "structured"</code> · 762 chars</span></p>
+        <pre class="col-body" aria-hidden="true">{&quot;url&quot;:&quot;http://127.0.0.1:52978/product&quot;,&quot;title&quot;:&quot;Ergonomic Split Keyboard — Acme Store&quot;,&quot;sources&quot;:[&quot;jsonLd&quot;,&quot;nextData&quot;,&quot;meta&quot;],&quot;jsonLd&quot;:[{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Product&quot;,&quot;name&quot;:&quot;Ergonomic Split Keyboard v2&quot;,&quot;sku&quot;:&quot;ACME-KB-V2&quot;,&quot;offers&quot;:{&quot;@type&quot;:&quot;Offer&quot;,&quot;price&quot;:&quot;189.00&quot;,&quot;priceCurrency&quot;:&quot;USD&quot;,&quot;availability&quot;:&quot;https://schema.org/InStock&quot;}}],&quot;nextData&quot;:{&quot;page&quot;:&quot;/products/[slug]&quot;,&quot;query&quot;:{&quot;slug&quot;:&quot;split-kb-v2&quot;},&quot;pageProps&quot;:{&quot;sku&quot;:&quot;ACME-KB-V2&quot;,&quot;<mark>stockCount</mark>&quot;:14,&quot;variants&quot;:[&quot;Tactile Brown&quot;,&quot;Linear Red&quot;]}},&quot;meta&quot;:{&quot;canonical&quot;:&quot;https://store.example.com/products/split-kb-v2&quot;,&quot;description&quot;:&quot;Wireless split mechanical keyboard with ZMK firmware.&quot;,&quot;og:title&quot;:&quot;Ergonomic Split Keyboard v2&quot;,&quot;og:price:amount&quot;:&quot;189.00&quot;,&quot;twitter:card&quot;:&quot;summary_large_image&quot;}}</pre>
+      </div>
+    </div>
+    <figcaption id="scale-cap">One test page, three payloads. Column height follows the token count (<code>o200k_base</code>), and each column holds the full text the agent would receive. <mark>stockCount</mark> is highlighted where it appears.</figcaption>
+  </figure>
+
+  <div class="n-wrap">
+  <div>
+  <article id="text" class="n-body">
+    <h2 id="why">Why reading the DOM costs so much</h2>
+    <p>Most browser MCP servers hand the model an accessibility snapshot of the page. On a shop page that snapshot is mostly navigation and promo blocks. In this test page, 40 category links and 30 "Add accessory" buttons come before anything about the product, and the model pays for all of them on every read.</p>
+    <p>The tree also misses data the page holds but never shows. Here the inventory count lives in Next.js <code>pageProps</code>, so the ARIA snapshot has no way to report it. The agent either guesses or opens another page.</p>
+
+    <h2 id="reads">What structured mode reads</h2>
+    <p><code>extract_clean_text</code> takes <code>format: "structured"</code>. One call, no CSS selectors, and it collects:</p>
+    <ul>
+      <li><code>application/ld+json</code> blocks (schema.org Product, Offer, Article and so on)</li>
+      <li><code>#__NEXT_DATA__</code>: <code>page</code>, <code>query</code> and <code>props.pageProps</code>, with <code>buildId</code> dropped</li>
+      <li><code>#__NUXT_DATA__</code> and <code>window.__NUXT__</code></li>
+      <li><code>window.__INITIAL_STATE__</code> and <code>window.__APOLLO_STATE__</code></li>
+      <li>the canonical link plus OpenGraph and Twitter <code>&lt;meta&gt;</code> tags</li>
+    </ul>
+<pre class="code"><code>{
+  "name": "extract_clean_text",
+  "arguments": { "format": "structured", "maxChars": 6000 }
+}</code></pre>
+    <p>It also works as an <code>extract</code> step inside <code>batch_actions</code>, so an agent can open several product URLs and collect the JSON from each in one turn. Because nothing depends on class names, a theme update on the shop doesn't break it.</p>
+    <details class="out">
+      <summary>The structured output for this page, pretty-printed</summary>
+<pre class="code"><code>{
+  &quot;url&quot;: &quot;http://127.0.0.1:52978/product&quot;,
+  &quot;title&quot;: &quot;Ergonomic Split Keyboard — Acme Store&quot;,
+  &quot;sources&quot;: [
+    &quot;jsonLd&quot;,
+    &quot;nextData&quot;,
+    &quot;meta&quot;
+  ],
+  &quot;jsonLd&quot;: [
+    {
+      &quot;@context&quot;: &quot;https://schema.org&quot;,
+      &quot;@type&quot;: &quot;Product&quot;,
+      &quot;name&quot;: &quot;Ergonomic Split Keyboard v2&quot;,
+      &quot;sku&quot;: &quot;ACME-KB-V2&quot;,
+      &quot;offers&quot;: {
+        &quot;@type&quot;: &quot;Offer&quot;,
+        &quot;price&quot;: &quot;189.00&quot;,
+        &quot;priceCurrency&quot;: &quot;USD&quot;,
+        &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+      }
+    }
+  ],
+  &quot;nextData&quot;: {
+    &quot;page&quot;: &quot;/products/[slug]&quot;,
+    &quot;query&quot;: {
+      &quot;slug&quot;: &quot;split-kb-v2&quot;
+    },
+    &quot;pageProps&quot;: {
+      &quot;sku&quot;: &quot;ACME-KB-V2&quot;,
+      &quot;<mark>stockCount</mark>&quot;: 14,
+      &quot;variants&quot;: [
+        &quot;Tactile Brown&quot;,
+        &quot;Linear Red&quot;
+      ]
+    }
+  },
+  &quot;meta&quot;: {
+    &quot;canonical&quot;: &quot;https://store.example.com/products/split-kb-v2&quot;,
+    &quot;description&quot;: &quot;Wireless split mechanical keyboard with ZMK firmware.&quot;,
+    &quot;og:title&quot;: &quot;Ergonomic Split Keyboard v2&quot;,
+    &quot;og:price:amount&quot;: &quot;189.00&quot;,
+    &quot;twitter:card&quot;: &quot;summary_large_image&quot;
+  }
+}</code></pre>
+      <p>The agent receives it as one compact line. The <code>url</code> field carries the port of the local test server.</p>
+    </details>
+
+    <h2 id="numbers">The numbers</h2>
+    <div class="tbl" role="region" aria-label="Token counts" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">What the agent gets</th><th scope="col" class="r">Chars</th><th scope="col" class="r">Tokens</th><th scope="col">Has the stock count</th></tr></thead>
+        <tbody class="num">
+          <tr><td>Raw HTML (<code>page.content()</code>)</td><td class="r">7,115</td><td class="r">2,024</td><td>yes, buried at the end</td></tr>
+          <tr><td>Playwright ARIA snapshot</td><td class="r">5,387</td><td class="r">1,539</td><td>no</td></tr>
+          <tr class="mine"><td><code>extract_clean_text</code>, structured</td><td class="r">762</td><td class="r">212</td><td>yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>That is 86.2% fewer tokens than the ARIA tree. The extraction took 12 ms on the first call and 3.1 to 4.2 ms on six repeat calls, in headless Chromium on a Windows laptop. Token counts use <code>tiktoken</code> with <code>o200k_base</code>.</p>
+    <p class="aside">I first measured this on 3 Dec with v0.7.6 and got 1,925 / 1,539 / 204 tokens and 17 ms. This rerun on 11 Dec used v0.7.8, took the raw HTML from <code>page.content()</code>, and served the page on a random local port that ends up in the <code>url</code> field. The ARIA count came out the same.</p>
+    <p>Adding <code>"structured"</code> to the tool's enum cost 3 tokens in the compact tool schema, which is 2,443 tokens for all 11 tools.</p>
+
+    <h2 id="limits">Where it doesn't help</h2>
+    <p>Pages rendered fully on the client, which fetch their data after load, have neither JSON-LD nor a hydration script. On those, structured mode returns a short <code>no structured or hydration metadata found</code> note and the agent falls back to <code>markdown</code> or <code>table_json</code>.</p>
+    <p>Hydration data is the state the server sent. If the page changes after that, for example when a shopper picks another variant, the JSON can disagree with what is on screen, so an agent that needs the current state should still read the DOM. Large <code>__NEXT_DATA__</code> blobs are cut at <code>maxChars</code>, and the result says so with <code>truncated: true</code>.</p>
+    <p>I'm still deciding whether to add an opt-in buffer of XHR JSON responses for client-rendered apps.</p>
+
+    <h2 id="trace">Seeing what the agent did</h2>
+    <p>Same release: <code>--trace ./run.jsonl</code> (or <code>TURBO_BROWSER_TRACE_PATH</code>) writes one JSON line per tool call, with duration and response size. It's a CLI flag, so it adds nothing to the tool schema the model sees.</p>
+<pre class="code"><code>{"ts":"2026-12-03T05:35:00.123Z","tool":"inspect_compact","ok":true,"durationMs":42,"responseChars":1120,"args":{"mode":"interactive","onlyChanged":true}}</code></pre>
+    <p>The file stays inside <code>TURBO_BROWSER_SAVE_ROOT</code>. Arguments are logged before <code>$secret:NAME</code> expansion, keys that look like passwords, tokens or cookies are masked, and query parameters such as <code>access_token</code> and <code>code</code> are scrubbed from URLs before anything is written.</p>
+
+    <h2 id="try">Try it</h2>
+<pre class="code"><code>claude mcp add turbo-browser -- npx -y turbo-browser-mcp</code></pre>
+    <p>For other clients, add this to the MCP config:</p>
+<pre class="code"><code>{
+  "mcpServers": {
+    "turbo-browser": { "command": "npx", "args": ["-y", "turbo-browser-mcp"] }
+  }
+}</code></pre>
+    <p>The test page above is the fixture in <a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/test/v076.test.mjs"><code>test/v076.test.mjs</code></a>. Clone the repo, run <code>npm install</code> and <code>node --test test/v076.test.mjs</code> to check the extraction on your machine.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. Questions or a site where this breaks: <a href="mailto:hello@lightwren.com">hello@lightwren.com</a> or a <a href="https://github.com/Tthanh2k6/turbo-browser-mcp/issues">GitHub issue</a>.</p>
+    <p><a class="n-home" href="/">More on lightwren.com →</a></p>
+  </section>
+  </div>
+  <aside class="n-rail" aria-label="On this page">
+    <div class="n-rail-in">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#why">Why the DOM costs so much</a></li>
+        <li><a href="#reads">What structured mode reads</a></li>
+        <li><a href="#numbers">The numbers</a></li>
+        <li><a href="#limits">Where it doesn't help</a></li>
+        <li><a href="#trace">Seeing what the agent did</a></li>
+        <li><a href="#try">Try it</a></li>
+      </ol>
+      <p>Same page, tokens</p>
+      <dl>
+        <dt>2,024</dt><dd>raw HTML</dd>
+        <dt>1,539</dt><dd>ARIA snapshot</dd>
+        <dt class="mine">212</dt><dd class="mine">structured</dd>
+      </dl>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-rail li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+</body>
+</html>

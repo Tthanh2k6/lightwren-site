@@ -8,4 +8,7 @@
 - supabase-rls-check: Python CLI and MCP server that checks Supabase row level security. https://pypi.org/project/supabase-rls-check/
 - mcp-diet, turbo-desktop, turbo-android, cdp-share, n8n-vn-sme-pack, vn-sme-offline-tools: https://github.com/Tthanh2k6
 
+## Notes
+- Reading a product page in 212 tokens by skipping the DOM (turbo-browser-mcp structured extraction of JSON-LD and __NEXT_DATA__, measured against raw HTML and the ARIA snapshot): https://lightwren.com/notes/reading-structured-data/
+
 Contact: hello@lightwren.com
