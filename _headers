@@ -8,3 +8,6 @@
 
 /notes/notes.css
   Cache-Control: public, max-age=300, must-revalidate
+
+/t.js
+  Cache-Control: public, max-age=300, must-revalidate

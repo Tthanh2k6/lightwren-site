@@ -1,0 +1,8 @@
+name = "lightwren"
+pages_build_output_dir = ".dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lightwren-analytics"
+database_id = "3641b404-bdc9-42e9-9908-0b498ab9080b"

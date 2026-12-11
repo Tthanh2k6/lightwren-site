@@ -26,7 +26,20 @@ with sync_playwright() as p:
         q.screenshot(path=f'qa_{tag}_{vw}.png'); b.close()
     import urllib.request
     for path in ['/','/notes/reading-structured-data/','/notes/notes.css','/styles.css','/notes/reading-structured-data/og.png','/sitemap.xml','/llms.txt','/nope-404']:
-        try: st=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).status
-        except Exception as e: st=getattr(e,'code',str(e))
+        for _ in range(3):
+            try: st=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).status
+            except Exception as e: st=getattr(e,'code',str(e))
+            if isinstance(st,int): break
         print(path, st)
+        want=404 if path=='/nope-404' else 200
+        if st!=want: ok=False
+    import json as _j
+    host=base.split('//')[1]
+    try:
+        rq=urllib.request.Request(base+'/t',data=_j.dumps({'p':'/qa-check','e':'view','r':''}).encode(),method='POST',
+           headers={'content-type':'application/json','origin':base,'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140 QA-lightwren'})
+        st=urllib.request.urlopen(rq,timeout=30).status
+    except Exception as e: st=getattr(e,'code',str(e))
+    print('/t beacon', st)
+    if st!=204: ok=False
 print('PASS' if ok else 'FAIL')
