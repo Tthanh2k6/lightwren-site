@@ -1,4 +1,5 @@
-/* notes pages: long-form reading on the lightwren palette (tokens come from /styles.css) */
+@import url("/ds/tokens.css?v=20261211");
+/* notes pages: long-form reading on the lightwren palette (shared tokens from LDS; existing layout retained) */
 .note-page { background: var(--paper); --maxw: 1760px; --gut: max(var(--pad), calc((100% - var(--maxw)) / 2)); }
 .note-page code { font: 400 .88em/1.4 var(--mono); background: #e4e9e5; padding: .08em .32em; border-radius: 3px; }
 .note-page mark { background: #f0cfae; color: var(--ink); border-radius: 2px; padding: 0 .1em; }
