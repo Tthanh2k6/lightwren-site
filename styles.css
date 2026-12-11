@@ -38,8 +38,9 @@ a { color: inherit; }
   background: var(--ink); color: var(--on-ink);
   display: flex; flex-direction: column; gap: 2rem;
   padding: 2.5rem clamp(1.75rem, 2.6vw, 3rem);
-  overflow-y: auto;
+  overflow-y: auto; scrollbar-width: none;
 }
+.side::-webkit-scrollbar { display: none; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 700 1.1rem/1 var(--display); letter-spacing: -0.005em; }
 .brand svg { width: 28px; height: 28px; }
 .side h1 { font: 700 clamp(1.9rem, 2.5vw, 2.75rem)/1.07 var(--display); letter-spacing: -0.015em; margin: 0; }
@@ -67,7 +68,7 @@ a { color: inherit; }
 .side-links { display: flex; gap: 1.25rem; font-size: .92rem; }
 .side-links a { color: var(--on-ink-muted); text-decoration: none; }
 .side-links a:hover { color: var(--on-ink); }
-.progress { position: fixed; left: 0; top: 0; height: 3px; width: var(--side); background: transparent; }
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 20; pointer-events: none; background: transparent; }
 .progress i { display: block; height: 100%; width: 100%; background: var(--wren-lt); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 
 /* ---------- right side: flush to the right edge ---------- */
@@ -157,13 +158,6 @@ a { color: inherit; }
 footer { padding: 2rem var(--pad) 2.5rem; color: var(--muted); font-size: .88rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer p { margin: 0; max-width: 64ch; }
 
-/* gentle reveal while scrolling: CSS only, never moves the scroll itself */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  }
-}
 
 @media (max-width: 1024px) {
   .side { position: static; width: auto; min-height: 0; padding: 2rem 1.25rem 2.25rem; gap: 1.5rem; }
