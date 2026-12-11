@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=20261211b">
-<link rel="stylesheet" href="/notes/notes.css?v=20261211d">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,7 +97,26 @@
   </figure>
 
   <div class="n-wrap">
-  <div>
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#why">Why the DOM costs so much</a></li>
+        <li><a href="#reads">What structured mode reads</a></li>
+        <li><a href="#numbers">The numbers</a></li>
+        <li><a href="#limits">Where it doesn't help</a></li>
+        <li><a href="#trace">Seeing what the agent did</a></li>
+        <li><a href="#try">Try it</a></li>
+      </ol>
+      <p>Same page, tokens</p>
+      <dl>
+        <dt>{{RAW_TOK}}</dt><dd>raw HTML</dd>
+        <dt>{{ARIA_TOK}}</dt><dd>ARIA snapshot</dd>
+        <dt class="mine">{{ST_TOK}}</dt><dd class="mine">structured</dd>
+      </dl>
+    </div>
+  </aside>
+  <div class="n-main">
   <article id="text" class="n-body">
     <h2 id="why">Why reading the DOM costs so much</h2>
     <p>Most browser MCP servers hand the model an accessibility snapshot of the page. On a shop page that snapshot is mostly navigation and promo blocks. In this test page, 40 category links and 30 "Add accessory" buttons come before anything about the product, and the model pays for all of them on every read.</p>
@@ -165,23 +184,23 @@
     <p><a class="n-home" href="/">More on lightwren.com →</a></p>
   </section>
   </div>
-  <aside class="n-rail" aria-label="On this page">
-    <div class="n-rail-in">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#why">Why the DOM costs so much</a></li>
-        <li><a href="#reads">What structured mode reads</a></li>
-        <li><a href="#numbers">The numbers</a></li>
-        <li><a href="#limits">Where it doesn't help</a></li>
-        <li><a href="#trace">Seeing what the agent did</a></li>
-        <li><a href="#try">Try it</a></li>
-      </ol>
-      <p>Same page, tokens</p>
-      <dl>
-        <dt>{{RAW_TOK}}</dt><dd>raw HTML</dd>
-        <dt>{{ARIA_TOK}}</dt><dd>ARIA snapshot</dd>
-        <dt class="mine">{{ST_TOK}}</dt><dd class="mine">structured</dd>
-      </dl>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Install for Claude Code</span>
+        <div class="n-card-cmd"><code>claude mcp add turbo-browser -- npx -y turbo-browser-mcp</code><button type="button" data-copy="claude mcp add turbo-browser -- npx -y turbo-browser-mcp">Copy</button></div>
+        <span>Re-run this benchmark</span>
+        <div class="n-card-cmd"><code>node --test test/v076.test.mjs</code><button type="button" data-copy="node --test test/v076.test.mjs">Copy</button></div>
+      </div>
+      <p>How it was measured</p>
+      <ul class="n-side-facts">
+        <li>turbo-browser-mcp v0.7.8, 11 Dec 2026</li>
+        <li>headless Chromium, Windows laptop</li>
+        <li>tokens: tiktoken <code>o200k_base</code></li>
+        <li>first call {{FIRST_MS}} ms, repeats {{WARM_MS}} ms</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/test/v076.test.mjs">Test fixture</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/issues">Report a site where it breaks</a></p>
     </div>
   </aside>
   </div>
@@ -198,7 +217,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   catch { b.textContent = 'Select and copy'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 }));
-const links = [...document.querySelectorAll('.n-rail li a')];
+const links = [...document.querySelectorAll('.n-toc li a')];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '0px 0px -70% 0px' });

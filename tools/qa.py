@@ -8,14 +8,20 @@ with sync_playwright() as p:
         q.goto(base+'/notes/reading-structured-data/',wait_until='domcontentloaded',timeout=60000);q.wait_for_timeout(2500)
         css=q.evaluate("[...document.styleSheets].map(s=>s.href).filter(Boolean).filter(h=>h.includes('lightwren')||h.includes('pages.dev')).join(' ')")
         over=q.evaluate('document.documentElement.scrollWidth')-vw
-        art=q.evaluate("(()=>{const r=document.querySelector('.n-body').getBoundingClientRect();return [Math.round(r.left),Math.round(r.right)]})()")
-        rail=q.evaluate("(()=>{const e=document.querySelector('.n-rail');if(getComputedStyle(e).display==='none')return null;const r=document.querySelector('.n-rail-in').getBoundingClientRect();return [Math.round(r.left),Math.round(r.right)]})()")
+        R="(s=>{const e=document.querySelector(s);if(!e||getComputedStyle(e).display==='none')return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right)]})"
+        art=q.evaluate(R+"('.n-body')"); toc=q.evaluate(R+"('.n-toc')"); side=q.evaluate(R+"('.n-side')")
+        top=[q.evaluate(R+"('.n-top .brand')")[0], q.evaluate(R+"('.n-top nav')")[1]]
         font=q.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily.split(',')[0]")
-        left=art[0]; right_space = vw-(rail[1] if rail else art[1])
-        bal = abs(left-right_space)<=40 if vw>1000 else True
-        gap = (rail[0]-art[1]) if rail else None
-        print(f"{vw}: overflow={over} article={art} rail={rail} gap={gap} leftMargin={left} rightMargin={right_space} balanced={bal} h1font={font}")
-        if over>0 or not bal or 'Bricolage' in font: ok=False
+        left=(toc or art)[0]; right=vw-(side or art)[1]
+        gaps=[art[0]-toc[1] if toc else 0, (side[0]-art[1]) if side else 0]
+        checks={'overflow':over<=0,'font':'Bricolage' not in font,
+          'edges_balanced':abs(left-right)<=40 if vw>1000 else True,
+          'edges_small':max(left,right)<=max(100,0.07*vw) if vw<=1920 else True,
+          'header_matches_content':abs(top[0]-left)<=4 and abs((vw-top[1])-right)<=4 if vw>1000 else True,
+          'side_shown_wide':(side is not None) if vw>=1440 else True,
+          'gaps_ok':max(gaps)<=260}
+        print(f"{vw}: art={art} toc={toc} side={side} header={top} edges={left}/{right} gaps={gaps} font={font} "+' '.join(k+('=ok' if v else '=FAIL') for k,v in checks.items()))
+        if not all(checks.values()): ok=False
         q.evaluate("document.getElementById('why').scrollIntoView()");q.wait_for_timeout(300)
         q.screenshot(path=f'qa_{tag}_{vw}.png'); b.close()
     import urllib.request

@@ -1,5 +1,5 @@
 /* notes pages: long-form reading on the lightwren palette (tokens come from /styles.css) */
-.note-page { background: var(--paper); --maxw: 1160px; --gut: max(var(--pad), calc((100% - var(--maxw)) / 2)); }
+.note-page { background: var(--paper); --maxw: 1760px; --gut: max(var(--pad), calc((100% - var(--maxw)) / 2)); }
 .note-page code { font: 400 .88em/1.4 var(--mono); background: #e4e9e5; padding: .08em .32em; border-radius: 3px; }
 .note-page mark { background: #f0cfae; color: var(--ink); border-radius: 2px; padding: 0 .1em; }
 
@@ -9,12 +9,12 @@
 .n-top nav a { color: var(--muted); text-decoration: none; }
 .n-top nav a:hover { color: var(--ink); }
 
-.n-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(2rem, 5vw, 5rem); align-items: end; padding: clamp(3rem, 7vw, 6rem) var(--gut) clamp(2rem, 4vw, 3rem); }
+.n-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 440px); gap: clamp(2rem, 5vw, 5rem); align-items: end; padding: clamp(3rem, 7vw, 6rem) var(--gut) clamp(2rem, 4vw, 3rem); }
 .n-head > * { min-width: 0; }
 .n-eyebrow { display: flex; gap: 1.25rem; margin: 0 0 1.4rem; font: 500 .74rem/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--wren); }
 .n-eyebrow time { color: var(--faint); }
-.n-title h1 { font: 700 clamp(2.4rem, 5.4vw, 4.6rem)/0.98 var(--display); letter-spacing: -0.015em; margin: 0 0 1.5rem; max-width: 19ch; text-wrap: balance; }
-.n-dek { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.55; color: var(--ink-2); max-width: 54ch; margin: 0 0 1.25rem; }
+.n-title h1 { font: 700 clamp(2.4rem, 5.2vw, 6.4rem)/0.96 var(--display); letter-spacing: -0.015em; margin: 0 0 1.5rem; max-width: 22ch; text-wrap: balance; }
+.n-dek { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.55; color: var(--ink-2); max-width: 62ch; margin: 0 0 1.25rem; }
 .n-by { font: 400 .85rem/1 var(--mono); color: var(--faint); margin: 0; }
 
 .n-card { background: var(--ink); color: var(--on-ink); border-radius: 10px; padding: 1.6rem 1.5rem 1.4rem; }
@@ -53,21 +53,31 @@
 .col-miss code { font-size: .92em; }
 .scale figcaption { margin: 1.5rem 0 0; max-width: 72ch; font-size: .9rem; color: var(--muted); }
 
-/* reading column with a sticky rail on wide screens */
-.n-wrap { display: grid; grid-template-columns: minmax(0, 70ch) 240px; justify-content: space-between; gap: clamp(2rem, 5vw, 5rem); padding: 0 var(--gut); }
+/* three columns on wide screens: contents | article | run-it-yourself */
+.n-wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr) 340px; column-gap: clamp(2.5rem, 4vw, 4.5rem); padding: 0 var(--gut); }
 .n-wrap > * { min-width: 0; }
-.n-wrap .n-body, .n-wrap .n-end { padding-left: 0; padding-right: 0; }
-.n-rail { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
-.n-rail-in { position: sticky; top: 2rem; }
-.n-rail p { margin: 0 0 .8rem; font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
-.n-rail ol { list-style: none; margin: 0 0 2rem; padding: 0; border-left: 1px solid var(--rule); }
-.n-rail li a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: .92rem; }
-.n-rail li a:hover { color: var(--ink); }
-.n-rail li a.on { color: var(--ink); border-left-color: var(--wren); }
-.n-rail dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; font: 400 .82rem/1.3 var(--mono); color: var(--muted); }
-.n-rail dt { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.n-rail dd { margin: 0; }
-.n-rail dl .mine { color: var(--wren); }
+.n-toc, .n-side { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.n-stick { position: sticky; top: 2rem; }
+.n-toc p, .n-side p:not(.n-side-links) { margin: 0 0 .8rem; font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.n-toc ol { list-style: none; margin: 0 0 2rem; padding: 0; border-left: 1px solid var(--rule); }
+.n-toc li a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: .92rem; }
+.n-toc li a:hover { color: var(--ink); }
+.n-toc li a.on { color: var(--ink); border-left-color: var(--wren); }
+.n-toc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; font: 400 .82rem/1.3 var(--mono); color: var(--muted); }
+.n-toc dt { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.n-toc dd { margin: 0; }
+.n-toc dl .mine { color: var(--wren); }
+.n-side-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; background: var(--ink); color: var(--on-ink-muted); border-radius: 8px; padding: 1rem; margin: 0 0 2rem; font-size: .8rem; }
+.n-side-box span + .n-card-cmd { margin-bottom: .55rem; }
+.n-side-box .n-card-cmd { padding: .45rem .45rem .45rem .65rem; }
+.n-side-facts { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .45rem; font-size: .88rem; color: var(--muted); }
+.n-side-facts li { padding-left: .9rem; border-left: 2px solid var(--rule); }
+.n-side-links { display: grid; gap: .5rem; margin: 0; font-size: .9rem; }
+.n-side-links a { color: var(--ink); text-decoration-color: var(--wren-lt); text-underline-offset: 3px; }
+/* one centred column for everything in the article, so prose, code and tables share both edges */
+.n-main .n-body, .n-main .n-end { max-width: 48rem; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+@media (min-width: 1440px) { .n-main { font-size: 1.0625rem; } }
+@media (min-width: 1600px) { .n-title h1 { font-size: min(6.6vw, 8.4rem); } }
 /* reading column */
 .n-body { max-width: 70ch; padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad) 1rem; box-sizing: content-box; }
 .n-body h2 { font: 700 clamp(1.45rem, 2.2vw, 1.9rem)/1.15 var(--display); letter-spacing: -0.01em; margin: 3rem 0 .9rem; }
@@ -111,9 +121,13 @@
   }
 }
 
+@media (max-width: 1439px) {
+  .n-wrap { grid-template-columns: 270px minmax(0, 48rem); justify-content: space-between; }
+  .n-side { display: none; }
+}
 @media (max-width: 960px) {
-  .n-wrap { grid-template-columns: minmax(0, 1fr); }
-  .n-rail { display: none; }
+  .n-wrap { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .n-toc { display: none; }
   .n-head { grid-template-columns: 1fr; align-items: start; }
   .n-card { max-width: 460px; }
 }
