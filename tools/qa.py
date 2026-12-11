@@ -42,4 +42,11 @@ with sync_playwright() as p:
     except Exception as e: st=getattr(e,'code',str(e))
     print('/t beacon', st)
     if st!=204: ok=False
+    for path,wants in [('/admin',(200,503) if 'pages.dev' in base else (200,)),('/admin/api',(401,503) if 'pages.dev' in base else (401,)),('/stats',(404,))]:
+        for _ in range(3):
+            try: st=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).status
+            except Exception as e: st=getattr(e,'code',str(e))
+            if isinstance(st,int): break
+        print(path, st)
+        if st not in wants: ok=False
 print('PASS' if ok else 'FAIL')
