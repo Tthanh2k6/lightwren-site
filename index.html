@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ds/lds.css?v=20261211">
+<link rel="stylesheet" href="/styles.css?v=20261211b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,23 +40,223 @@
   ]
 }
 </script>
-
-<link rel="alternate" type="application/rss+xml" title="Lightwren notes" href="/notes/feed.xml">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-top"><a class="brand" href="/" aria-label="Lightwren home"><img src="/favicon.svg" width="32" height="32" alt="">Lightwren</a><nav aria-label="Site"><a href="/notes/">Notes</a><a href="/#tools">Tools</a><a href="mailto:hello@lightwren.com">Contact</a></nav></header>
-<main class="page" id="main">
-<section class="wide hero" aria-labelledby="intro"><div class="hero-copy"><h1 id="intro">Tran Trung Thanh</h1><p>I build tools for people who work with AI agents, and check the apps those agents build. Everything here is open source or free to try.</p><div class="actions"><a class="btn" href="/notes/">Read the notes</a><a class="btn secondary" href="mailto:hello@lightwren.com">Contact me</a></div></div>
-<aside class="number-panel" aria-labelledby="numbers"><h2 id="numbers">turbo-browser-mcp</h2><p>Snapshot from <time datetime="2026-12-11">11 Dec 2026</time></p>
-<div class="stat"><strong>161</strong><span>GitHub stars</span><small><a href="https://github.com/Tthanh2k6/turbo-browser-mcp">GitHub repository</a></small></div>
-<div class="stat"><strong>2,052</strong><span>npm downloads</span><small><a href="https://npm-stat.com/charts.html?package=turbo-browser-mcp&amp;from=2026-11-10&amp;to=2026-12-09">10 Nov–9 Dec 2026 · npm-stat</a></small></div>
-<div class="stat"><strong>v0.7.8</strong><span>Release</span><small><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/CHANGELOG.md">Changelog</a></small></div></aside></section>
-<section class="wide section" id="tools" aria-labelledby="tools-title"><h2 id="tools-title">Tools</h2>
-<article class="product-card"><div><h3>turbo-browser-mcp</h3><p>Lets Claude, Cursor or VS Code use a real Chrome with fewer steps. One call fills a whole form, attaches the file and stops before Submit, so a person still presses the final button.</p><div class="actions"><a class="btn" href="https://browser.lightwren.com/">Install and docs</a></div></div><figure><img src="/assets/turbo-demo.webp" width="1100" height="600" alt="A browser agent filling a job application in a local test form" loading="lazy"><figcaption>A frame from the existing demo run against a local test form.</figcaption></figure></article>
-<article class="product-card"><div><h3>AppLeakCheck</h3><p>Paste the link to an app built with Lovable, Bolt, Cursor or v0 and see what a stranger could read. The scan asks the database how many rows it would hand over instead of downloading them.</p><a class="btn" href="https://appleakcheck.lightwren.com/">Check an app</a></div><figure><img src="/assets/appleakcheck.webp" width="1920" height="990" alt="AppLeakCheck scan interface for checking an app's exposed database tables" loading="lazy"><figcaption>AppLeakCheck. Free scan, no sign-up.</figcaption></figure></article></section>
-<section class="wide section" id="writing" aria-labelledby="writing-title"><h2 id="writing-title">Writing</h2><ul class="post-list"><li class="post-item"><time datetime="2026-12-11">11 Dec 2026</time><div><h3><a href="/notes/reading-structured-data/">Reading a product page in 212 tokens by skipping the DOM</a></h3><p>Three payloads from the same product page: raw HTML, the accessibility tree and the page's own JSON.</p></div></li></ul></section></main>
-<footer class="site-foot"><p>&copy; 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p><nav aria-label="Footer"><a href="mailto:hello@lightwren.com">hello@lightwren.com</a><a href="https://github.com/Tthanh2k6">GitHub</a><a href="/privacy/">Privacy</a><a href="https://github.com/Tthanh2k6/lightwren-site">Source</a></nav></footer>
+<a class="skip" href="#work">Skip to work</a>
+
+<aside class="side" aria-label="About and navigation">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#EEF2EE"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#141B18"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#EEF2EE"/></svg>
+    Lightwren
+  </a>
+  <div>
+    <h1>I build tools for people who work with AI agents, <em>and check the apps those agents build.</em></h1>
+    <p class="where">Tran Trung Thanh, developer in Vietnam (UTC+7). Everything here is open source or free to try.</p>
+  </div>
+  <div class="now">
+    <b>Working on</b>
+    turbo-browser-mcp 0.8.0: saving an agent's browser run as a Playwright script you can rerun without the agent.
+  </div>
+  <nav class="toc" aria-label="On this page">
+    <a href="#work"><span>01</span>turbo-browser-mcp</a>
+    <a href="#appleakcheck"><span>02</span>AppLeakCheck</a>
+    <a href="#rls"><span>03</span>supabase-rls-check</a>
+    <a href="#more"><span>04</span>Smaller tools</a>
+    <a href="#how"><span>05</span>How I work</a>
+    <a href="#writing"><span>06</span>Writing</a>
+    <a href="#together"><span>07</span>Working together</a>
+  </nav>
+  <div class="side-foot">
+    <button class="copy" type="button" data-copy="hello@lightwren.com" aria-label="Copy email address hello@lightwren.com">
+      <span>hello@lightwren.com</span><span class="state" aria-live="polite">Copy</span>
+    </button>
+    <div class="side-links">
+      <a href="https://github.com/Tthanh2k6">GitHub</a>
+      <a href="https://dev.to/tthanh2k6">dev.to</a>
+      <a href="https://trungthanhtran.vercel.app/dich-vu/" lang="vi">Tiếng Việt</a>
+    </div>
+  </div>
+</aside>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<main class="main" id="main">
+
+  <section class="block" id="work" aria-labelledby="w1">
+    <div class="inner">
+      <p class="label"><span>01 · MCP server for AI agents</span><span>Node · npm · MIT</span></p>
+      <div class="case">
+        <div class="case-text">
+          <h2 id="w1">turbo-browser-mcp</h2>
+          <p class="what">Lets Claude, Cursor or VS Code use a real Chrome with fewer steps.</p>
+          <p>Most browser tools for agents take a snapshot, fill one field, take another snapshot, and repeat. Here one call fills a whole form, attaches the file and stops before Submit, so a person still presses the final button.</p>
+          <div class="bars" role="img" aria-label="Tokens to fill a 10-field job form: 72,614 step by step, 811 with turbo-browser-mcp">
+            <div class="bar"><div class="bar-head"><span>Step by step, 11 turns</span><b>72,614 tokens</b></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+            <div class="bar mine"><div class="bar-head"><span>turbo-browser-mcp, 2 turns</span><b>811 tokens</b></div><div class="bar-track"><div class="bar-fill" style="width:1.12%"></div></div></div>
+          </div>
+          <ul class="facts">
+            <li><a href="https://github.com/Tthanh2k6/turbo-browser-mcp">161 stars</a></li>
+            <li><a href="https://www.npmjs.com/package/turbo-browser-mcp">2,052 npm downloads, 10 Nov to 9 Dec</a></li>
+            <li>v0.7.8</li><li>828 tests</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://browser.lightwren.com/">Install and docs <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="https://github.com/Tthanh2k6/turbo-browser-mcp#readme">Benchmark in the README</a>
+          </div>
+        </div>
+        <figure class="media reveal">
+          <img src="/assets/turbo-demo.gif" width="960" height="600" alt="An agent fills a 10-field job application, PDF included, in one call and stops before Submit">
+          <figcaption>Real run against a local test form. The script is in the repo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="appleakcheck" aria-labelledby="w2">
+    <div class="inner">
+      <p class="label"><span>02 · Security scan for AI-built apps</span><span>Next.js · Supabase</span></p>
+      <div class="case flip">
+        <div class="case-text">
+          <h2 id="w2">AppLeakCheck</h2>
+          <p class="what">Paste the link to an app built with Lovable, Bolt, Cursor or v0 and see what a stranger could read.</p>
+          <p>Apps like these often ship with database tables that anyone holding the public key can open. The scan asks the database how many rows it would hand over instead of downloading them, so it shows the exposure without copying anyone's data. Each finding comes with the fix in plain English.</p>
+          <ul class="facts"><li>Free scan</li><li>No sign-up</li><li><a href="https://dev.to/tthanh2k6/probing-supabase-rls-leaks-with-head-prefer-countexact-0-rows-downloaded-4cif">How the row count works</a></li></ul>
+          <div class="actions">
+            <a class="btn" href="https://appleakcheck.lightwren.com/">Check an app <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="media reveal">
+          <img src="/assets/appleakcheck-result.webp" width="600" height="560" alt="Example result from AppLeakCheck: the customers table is open, 1,204 rows readable by a stranger, with the fix; the orders table is closed" loading="lazy">
+          <figcaption>Example result card from appleakcheck.lightwren.com</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rls" aria-labelledby="w3">
+    <div class="inner">
+      <p class="label"><span>03 · Same checks for developers</span><span>Python · PyPI · CLI and MCP</span></p>
+      <div class="case">
+        <div class="case-text">
+          <h2 id="w3">supabase-rls-check</h2>
+          <p class="what">Runs from your terminal or in CI, and can run as an MCP server so an agent checks its own migrations.</p>
+          <ul class="facts">
+            <li><a href="https://pypi.org/project/supabase-rls-check/">v0.7.0 on PyPI</a></li><li>11 releases</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Tthanh2k6/supabase-rls-check">Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="cmd"><code>pipx install supabase-rls-check</code><button type="button" data-copy="pipx install supabase-rls-check" aria-label="Copy install command"><span class="state">Copy</span></button></div>
+          <ul class="checks">
+            <li>Tables with row level security turned off</li>
+            <li>Policies that let signed-out users read sensitive tables</li>
+            <li>Functions the public key can call through the API</li>
+            <li>Views that skip your security rules</li>
+            <li>Policies that trust user-editable metadata</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="more" aria-labelledby="more-h">
+    <div class="inner">
+      <p class="label"><span>04 · Smaller tools</span><span>All public on GitHub</span></p>
+      <h2 id="more-h" class="section-title">Smaller tools</h2>
+      <ul class="rows">
+        <li><a href="https://github.com/Tthanh2k6/mcp-diet"><strong>mcp-diet</strong><span>Shows how much of an agent's context goes to tools and skills before you type anything. Written after finding 1,587 skills loaded on every prompt.</span><small>npm CLI</small></a></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-desktop"><strong>turbo-desktop</strong><span>Drives Windows apps through UI Automation and OCR instead of sending screenshots.</span><small>MCP · Python</small></a></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-android"><strong>turbo-android</strong><span>Drives an Android phone over ADB without root, with deny zones for banking and password screens.</span><small>MCP · Node</small></a></li>
+        <li><a href="https://github.com/Tthanh2k6/cdp-share"><strong>cdp-share</strong><span>Lets several tools share one approved Chrome debugging connection instead of each opening their own.</span><small>npm</small></a></li>
+        <li><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack"><strong>n8n-vn-sme-pack</strong><span>n8n workflows for Vietnamese shops, plus an audit script that flags workflows with no error handling.</span><small>n8n</small></a></li>
+        <li><a href="https://tthanh2k6.github.io/vn-sme-offline-tools/"><strong>vn-sme-offline-tools</strong><span>Small-business tools (VietQR, debt aging, quotes, fuel reconciliation) that each run from a single HTML file with no server.</span><small>HTML</small></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <div class="inner">
+      <p class="label"><span>05 · How I work</span></p>
+      <h2 id="how-h" class="section-title">How I work</h2>
+      <div class="notes">
+        <div class="reveal"><h3>Measure first</h3><p>Before changing my browser tool I benchmarked four browser MCP stacks with Claude Code. Mine lost on cost first. That result set what I fixed next.</p></div>
+        <div class="reveal"><h3>Test the whole run</h3><p>A tool that passes one call can still fail on step nine. I test with multi-step runs on real sites, then keep the cases that broke as tests.</p></div>
+        <div class="reveal"><h3>Fewer releases</h3><p>A version goes out when it fixes something people hit, with two or three changes grouped together, so the changelog stays worth reading.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="writing" aria-labelledby="writing-h">
+    <div class="inner">
+      <p class="label"><span>06 · Writing</span><a href="https://dev.to/tthanh2k6">10 posts on dev.to since 24 Nov 2026</a></p>
+      <h2 id="writing-h" class="section-title">Writing</h2>
+      <ul class="posts">
+        <li><a href="/notes/reading-structured-data/"><time class="num" datetime="2026-12-11">11 Dec 2026</time><span>Reading a product page in 212 tokens by skipping the DOM</span></a></li>
+        <li><a href="https://dev.to/tthanh2k6/9-zero-server-accounting-tools-in-single-html-files-and-the-xss-bugs-i-still-hit-without-a-backend-31mm"><time class="num" datetime="2026-12-07">07 Dec 2026</time><span>9 zero-server accounting tools in single HTML files, and the XSS bugs I still hit without a backend</span></a></li>
+        <li><a href="https://dev.to/tthanh2k6/probing-supabase-rls-leaks-with-head-prefer-countexact-0-rows-downloaded-4cif"><time class="num" datetime="2026-11-30">30 Nov 2026</time><span>Probing Supabase RLS leaks with HEAD Prefer: count=exact (0 rows downloaded)</span></a></li>
+        <li><a href="https://dev.to/tthanh2k6/my-ai-coding-agent-was-loading-1587-skills-and-69-browser-tools-on-every-prompt-116i"><time class="num" datetime="2026-11-27">27 Nov 2026</time><span>My AI coding agent was loading 1,587 skills and 69 browser tools on every prompt</span></a></li>
+        <li><a href="https://dev.to/tthanh2k6/i-benchmarked-four-browser-mcp-stacks-with-claude-code-and-mine-lost-on-cost-first-2d8g"><time class="num" datetime="2026-11-24">24 Nov 2026</time><span>I benchmarked four browser MCP stacks with Claude Code, and mine lost on cost first</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="together" aria-labelledby="together-h">
+    <div class="inner">
+      <p class="label"><span>07 · Working together</span></p>
+      <h2 id="together-h" class="section-title">Working together</h2>
+      <div class="together">
+        <a href="https://appleakcheck.lightwren.com/"><h3>You built an app with AI</h3><p>Start with the free scan. If it finds something you'd rather not fix alone, a person-checked review is on the same site.</p><span class="go">AppLeakCheck →</span></a>
+        <a href="mailto:hello@lightwren.com?subject=Agency"><h3>You run an agency</h3><p>Supabase reviews and browser automation you can deliver under your own name. Email me what the client needs.</p><span class="go">hello@lightwren.com →</span></a>
+        <a href="https://trungthanhtran.vercel.app/dich-vu/" lang="vi"><h3>Bạn ở Việt Nam</h3><p>Web đặt lịch, chatbot fanpage, quản lý kho và công nợ cho shop nhỏ, có giá rõ ràng.</p><span class="go">Dịch vụ tiếng Việt →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out. Each number on this page links to where it comes from.</p>
+    <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.querySelector('.state') || b;
+      var old = label.textContent;
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = old; }, 1800);
+      });
+    });
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('on'); });
+          map[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+  var bar = document.querySelector('.progress');
+  var ticking = false;
+  function upd() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.setProperty('--p', p.toFixed(4));
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+</script>
 <script defer src="/t.js?v=00d18665"></script>
 </body>
 </html>
