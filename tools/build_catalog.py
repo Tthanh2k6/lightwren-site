@@ -9,9 +9,7 @@ CATS = [
     ("agents", "Agents and browsers"),
     ("security", "Supabase security"),
     ("automation", "Automation and data"),
-    ("mobile", "Mobile"),
     ("business", "Small business"),
-    ("lab", "Experiments"),
 ]
 
 # (category, name, url, one line, tags, glyph)
@@ -20,33 +18,17 @@ TOOLS = [
     ("agents", "mcp-diet", GH + "mcp-diet", "Shows how much of an agent's context goes to tools and skills before you type anything. Written after finding 1,587 skills loaded on every prompt.", "npm · CLI", "gauge"),
     ("agents", "turbo-desktop", GH + "turbo-desktop", "Drives Windows apps through UI Automation and OCR instead of sending screenshots.", "MCP · Python", "window"),
     ("agents", "turbo-android", GH + "turbo-android", "Drives an Android phone over ADB without root, with deny zones for banking and password screens.", "MCP · Node", "phone"),
-    ("agents", "remote-contract-jobs", GH + "remote-contract-jobs", "Remote contract and part-time developer jobs from public feeds, filtered for location, video-call and ID-document blockers.", "CLI · MCP", "case"),
-    ("agents", "chatbot-eval-harness", GH + "chatbot-eval-harness", "Tests an AI docs chatbot the way a QA engineer would: Playwright end-to-end tests and 40 promptfoo evals behind a CI gate.", "Playwright · promptfoo", "bubble"),
     ("security", "supabase-rls-plugin", GH + "supabase-rls-plugin", "Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server.", "Cursor", "plug"),
     ("security", "supabase-multitenant-rls", GH + "supabase-multitenant-rls", "Reference migration and tests for tenant isolation on a shared Postgres schema.", "SQL · tests", "layers"),
     ("automation", "n8n-vn-sme-pack", GH + "n8n-vn-sme-pack", "n8n workflows for Vietnamese shops, plus an audit script that flags workflows with no error handling.", "n8n", "flow"),
     ("automation", "n8n-retry-after", GH + "n8n-retry-after", "Handles HTTP Retry-After in n8n: an importable retry loop, a Code node snippet and plain JS with tests.", "n8n · JS", "retry"),
-    ("automation", "n8n-lead-followup-drafts", GH + "n8n-lead-followup-drafts", "Writes follow-up emails from a Google Sheet as Gmail drafts. It never sends, and re-runs don't create duplicates.", "n8n", "mail"),
-    ("automation", "web-scraping-showcase", GH + "web-scraping-showcase", "Scraping and hidden JSON API examples in Python: async httpx, Playwright and an XHR sniffer.", "Python", "brackets"),
-    ("automation", "market-data-pipeline", GH + "market-data-pipeline", "Free market data (indices, FX, crypto, commodities, bonds) into Supabase on a schedule, with validation.", "Python · Supabase", "chart"),
-    ("automation", "ai-automation-and-rag-toolkit", GH + "ai-automation-and-rag-toolkit", "Hybrid RAG search (BM25 plus vectors), FastAPI structured outputs, Apps Script route planning and RLS tests.", "Python", "search"),
-    ("automation", "discord-membership-bot", GH + "discord-membership-bot", "Keeps a paid Discord role in sync with Stripe, Whop or Zapier/Make subscriptions and posts Shopify order alerts.", "Node", "chat"),
-    ("automation", "Apify Actors (5)", GH + "?tab=repositories&q=apify", "Price and stock monitor, lead enricher, clinic contact enricher, route optimiser and Malaysian property data.", "Python · Apify", "box"),
-    ("mobile", "rn-upgrade-check", GH + "rn-upgrade-check", "Checks a React Native or Expo package.json for archived, unmaintained and New-Architecture-unready libraries.", "CLI", "package"),
-    ("mobile", "expo-build-doctor", GH + "expo-build-doctor", "Static pre-flight check for Expo app.json, eas.json and store submission readiness.", "CLI", "wrench"),
-    ("mobile", "expo-upgrade-casebook", GH + "expo-upgrade-casebook", "Expo SDK 49 to 58 on a real app, one commit per step, with every error and its fix written down.", "Case study", "book"),
-    ("mobile", "GiuThongBao", GH + "GiuThongBao", "Android app that keeps push notifications arriving on time on Xiaomi HyperOS and MIUI.", "Kotlin", "bell"),
-    ("mobile", "GhiChu", GH + "GhiChu", "Android notes and schedule app with a Gemini assistant, an AES-256-GCM private vault and Supabase sync.", "Kotlin", "note"),
-    ("mobile", "moto-nav", GH + "moto-nav", "Motorcycle navigation: an Android app sends route frames over BLE to a small ESP32 screen.", "Kotlin · C++", "compass"),
     ("business", "vn-sme-offline-tools", "https://tthanh2k6.github.io/vn-sme-offline-tools/", "VietQR, debt aging, quotes and fuel reconciliation, each in a single HTML file with no server.", "HTML", "receipt"),
-    ("business", "DiemDanhQR", GH + "DiemDanhQR", "Phone web app that scans member QR codes and marks attendance in Google Sheets.", "PWA · Apps Script", "qr"),
-    ("lab", "AI_Lab", GH + "AI_Lab", "Nine browser games for watching game AI work: minimax, MCTS, Q-learning and neuroevolution.", "TypeScript", "dice"),
 ]
 
 SHORT = {'cdp-share': 'One Chrome debug port, many tools', 'mcp-diet': 'Counts what agents load before you type', 'turbo-desktop': 'Drives Windows apps through UI Automation', 'turbo-android': 'Drives Android over ADB, no root', 'remote-contract-jobs': 'Remote dev jobs with blockers filtered out', 'chatbot-eval-harness': 'QA tests and evals for docs chatbots', 'supabase-rls-plugin': 'RLS rules and checks inside Cursor', 'supabase-multitenant-rls': 'Tenant isolation migration, with tests', 'n8n-vn-sme-pack': 'n8n workflows for Vietnamese shops', 'n8n-retry-after': 'Retry-After handling for n8n', 'n8n-lead-followup-drafts': 'AI follow-ups saved as Gmail drafts', 'web-scraping-showcase': 'Scraping and hidden API examples', 'market-data-pipeline': 'Market data into Supabase on a schedule', 'ai-automation-and-rag-toolkit': 'Hybrid RAG, FastAPI and Apps Script samples', 'discord-membership-bot': 'Paid Discord roles synced with Stripe', 'Apify Actors (5)': 'Scrapers and enrichers on Apify', 'rn-upgrade-check': 'Flags risky React Native libraries', 'expo-build-doctor': 'Pre-flight check before Expo builds', 'expo-upgrade-casebook': 'Expo SDK 49 to 58, every error logged', 'GiuThongBao': 'On-time push notifications on Xiaomi', 'GhiChu': 'Notes app with an encrypted vault', 'moto-nav': 'Bike navigation on a small ESP32 screen', 'vn-sme-offline-tools': 'Shop tools in single HTML files', 'DiemDanhQR': 'QR attendance into Google Sheets', 'AI_Lab': 'Browser games that show game AI at work'}
 
 # column layout: which kinds stack in which column
-COLUMNS = [["agents", "security"], ["automation"], ["mobile", "business", "lab"]]
+COLUMNS = [["agents"], ["security", "business"], ["automation"]]
 
 # 24x24 stroke glyphs (white on the category tile)
 GLYPHS = {
