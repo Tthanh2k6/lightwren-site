@@ -43,6 +43,11 @@ TOOLS = [
     ("lab", "AI_Lab", GH + "AI_Lab", "Nine browser games for watching game AI work: minimax, MCTS, Q-learning and neuroevolution.", "TypeScript", "dice"),
 ]
 
+SHORT = {'cdp-share': 'One Chrome debug port, many tools', 'mcp-diet': 'Counts what agents load before you type', 'turbo-desktop': 'Drives Windows apps through UI Automation', 'turbo-android': 'Drives Android over ADB, no root', 'remote-contract-jobs': 'Remote dev jobs with blockers filtered out', 'chatbot-eval-harness': 'QA tests and evals for docs chatbots', 'supabase-rls-plugin': 'RLS rules and checks inside Cursor', 'supabase-multitenant-rls': 'Tenant isolation migration, with tests', 'n8n-vn-sme-pack': 'n8n workflows for Vietnamese shops', 'n8n-retry-after': 'Retry-After handling for n8n', 'n8n-lead-followup-drafts': 'AI follow-ups saved as Gmail drafts', 'web-scraping-showcase': 'Scraping and hidden API examples', 'market-data-pipeline': 'Market data into Supabase on a schedule', 'ai-automation-and-rag-toolkit': 'Hybrid RAG, FastAPI and Apps Script samples', 'discord-membership-bot': 'Paid Discord roles synced with Stripe', 'Apify Actors (5)': 'Scrapers and enrichers on Apify', 'rn-upgrade-check': 'Flags risky React Native libraries', 'expo-build-doctor': 'Pre-flight check before Expo builds', 'expo-upgrade-casebook': 'Expo SDK 49 to 58, every error logged', 'GiuThongBao': 'On-time push notifications on Xiaomi', 'GhiChu': 'Notes app with an encrypted vault', 'moto-nav': 'Bike navigation on a small ESP32 screen', 'vn-sme-offline-tools': 'Shop tools in single HTML files', 'DiemDanhQR': 'QR attendance into Google Sheets', 'AI_Lab': 'Browser games that show game AI at work'}
+
+# column layout: which kinds stack in which column
+COLUMNS = [["agents", "security"], ["automation"], ["mobile", "business", "lab"]]
+
 # 24x24 stroke glyphs (white on the category tile)
 GLYPHS = {
     "cursor": '<path d="M6 4l12 7-5 1.5L10.5 18z"/>',
@@ -90,25 +95,19 @@ def tile(cat, glyph, cls="tile"):
 
 
 def catalog():
-    counts = {c: sum(1 for t in TOOLS if t[0] == c) for c, _ in CATS}
-    pills = [f'<button type="button" class="pill on" data-cat="all" aria-pressed="true">All <span class="num">{len(TOOLS)}</span></button>']
-    for c, label in CATS:
-        pills.append(f'<button type="button" class="pill" data-cat="{c}" aria-pressed="false"><i class="dot c-{c}"></i>{esc(label)} <span class="num">{counts[c]}</span></button>')
-    cards = []
-    for cat, name, url, line, tags, glyph in TOOLS:
-        cards.append(
-            f'<li data-cat="{cat}" data-q="{esc((name + " " + line + " " + tags).lower())}">'
-            f'<a href="{esc(url)}" data-track="tool {esc(name)}">{tile(cat, glyph)}'
-            f'<span class="t-body"><strong>{esc(name)}</strong><span>{esc(line)}</span><small>{esc(tags)}</small></span></a></li>')
-    return (
-        '<div class="cat-bar">\n'
-        f'        <div class="pills" role="group" aria-label="Filter tools by kind">{"".join(pills)}</div>\n'
-        '        <label class="find"><span class="sr">Search tools</span><svg aria-hidden="true"><use href="#g-search"/></svg>'
-        '<input type="search" id="find" placeholder="Search tools" autocomplete="off"></label>\n'
-        '      </div>\n'
-        f'      <ul class="cards" id="cards">\n        ' + "\n        ".join(cards) + '\n      </ul>\n'
-        '      <p class="empty" id="empty" hidden>No tool matches that. Try another word, or <a href="https://github.com/Tthanh2k6?tab=repositories">browse every repo on GitHub</a>.</p>'
-    ), len(TOOLS)
+    labels = dict(CATS)
+    cols = []
+    for col in COLUMNS:
+        groups = []
+        for c in col:
+            items = [t for t in TOOLS if t[0] == c]
+            rows = "".join(
+                f'<li><a href="{esc(url)}" title="{esc(line)}" data-track="tool {esc(name)}">{tile(cat, glyph, "tile sm")}'
+                f'<span><strong>{esc(name)}</strong><small>{esc(SHORT[name])}</small></span></a></li>'
+                for cat, name, url, line, tags, glyph in items)
+            groups.append(f'<div class="kind"><h3><i class="dot c-{c}"></i>{esc(labels[c])} <span class="num">{len(items)}</span></h3><ul>{rows}</ul></div>')
+        cols.append('<div class="shelf-col">' + "".join(groups) + '</div>')
+    return '<div class="shelf">\n        ' + "\n        ".join(cols) + '\n      </div>', len(TOOLS)
 
 
 def main():

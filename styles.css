@@ -190,26 +190,19 @@ footer p { margin: 0; max-width: 64ch; }
 .tile svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: #f6f3ee; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tile.big { width: 2.6rem; height: 2.6rem; margin-right: .8rem; vertical-align: -.35rem; border-radius: 10px; }
 .tile.big svg { width: 1.4rem; height: 1.4rem; }
-.sub { color: var(--muted); margin: -1rem 0 1.75rem; max-width: 60ch; }
-.cat-bar { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; margin: 0 0 1.25rem; }
-.pills { display: flex; flex-wrap: wrap; gap: .45rem; }
-.pill { display: inline-flex; align-items: center; gap: .45rem; font: 500 .88rem/1 var(--body); color: var(--muted); background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: .55rem .85rem; cursor: pointer; transition: border-color 160ms var(--ease), color 160ms var(--ease), background 160ms var(--ease); }
-.pill .num { font: 400 .75rem/1 var(--mono); color: var(--faint); }
-.pill:hover { border-color: #b9c2bb; color: var(--ink); }
-.pill.on { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
-.pill.on .num { color: var(--on-ink-muted); }
-.dot { width: .55rem; height: .55rem; border-radius: 3px; background: var(--c); }
-.find { display: flex; align-items: center; gap: .5rem; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0 .75rem; min-width: min(100%, 17rem); }
-.find:focus-within { border-color: var(--ink); }
-.find svg { width: 1rem; height: 1rem; fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; }
-.find input { border: 0; background: none; font: 400 .95rem/1 var(--body); color: var(--ink); padding: .65rem 0; width: 100%; outline: none; }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: .75rem; }
-.cards li[hidden] { display: none; }
-.cards a { display: flex; gap: 1rem; align-items: flex-start; height: 100%; padding: 1.05rem 1.1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease); }
-.cards a:hover { border-color: #b9c2bb; box-shadow: 0 2px 10px rgb(20 27 24 / .06); }
-.t-body { display: grid; gap: .3rem; min-width: 0; }
-.t-body strong { font: 600 1.05rem/1.25 var(--display); letter-spacing: -0.005em; overflow-wrap: anywhere; }
-.t-body > span { color: var(--muted); font-size: .94rem; line-height: 1.5; }
-.t-body small { font: 400 .72rem/1 var(--mono); color: var(--faint); margin-top: .15rem; }
-.empty { color: var(--muted); margin: 1rem 0 0; }
-@media (max-width: 720px) { .find { width: 100%; } .tile.big { width: 2.2rem; height: 2.2rem; } }
+.sub { color: var(--muted); margin: -1rem 0 2rem; max-width: 60ch; }
+.dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 3px; background: var(--c); margin-right: .55rem; vertical-align: .05rem; }
+.shelf { display: grid; grid-template-columns: 1fr; gap: 0 clamp(1.5rem, 3vw, 3rem); }
+@media (min-width: 760px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kind { margin-bottom: 1.75rem; }
+.kind h3 { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 0 0 .5rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+.kind h3 .num { margin-left: .35rem; }
+.kind ul { list-style: none; margin: 0; padding: 0; }
+.kind a { display: flex; gap: .8rem; align-items: center; padding: .45rem .4rem; margin: 0 -.4rem; border-radius: 8px; text-decoration: none; transition: background 140ms var(--ease); }
+.kind a:hover { background: var(--card); }
+.kind a > span:last-child { display: grid; min-width: 0; }
+.kind strong { font: 600 .98rem/1.3 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kind small { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.tile.sm { width: 2.1rem; height: 2.1rem; border-radius: 8px; }
+.tile.sm svg { width: 1.15rem; height: 1.15rem; }
+@media (max-width: 720px) { .tile.big { width: 2.2rem; height: 2.2rem; } }
