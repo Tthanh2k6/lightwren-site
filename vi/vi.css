@@ -1,0 +1,79 @@
+/* Vietnamese services page. Loaded after styles.css, notes.css, projects.css. */
+.vi-page .n-top nav a.zl { color: var(--ink); font-weight: 600; }
+.vi-page .n-head { align-items: center; }
+.vi-page .n-title h1 { max-width: 20ch; }
+.zbtn { display: inline-flex; align-items: center; gap: .5rem; background: var(--ink); color: var(--on-ink); text-decoration: none; font: 600 1rem/1 var(--body); padding: .9rem 1.3rem; border-radius: 6px; }
+.zbtn:hover { background: var(--wren); color: #fff; }
+.vi-trust { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; color: var(--muted); font-size: .95rem; }
+.vi-trust b { color: var(--ink); font-weight: 600; }
+.vi-cta { margin: 1.6rem 0 0; }
+
+.vi-card dl { margin: 0 0 1.1rem; display: grid; }
+.vi-card dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--on-ink-rule); }
+.vi-card dt { color: var(--on-ink-muted); font-size: .93rem; }
+.vi-card dd { margin: 0; font: 500 .93rem/1.3 var(--mono); text-align: right; white-space: nowrap; }
+.vi-card .note { font-size: .86rem; margin: 0; }
+
+.vi-sec { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut); border-top: 1px solid var(--rule); }
+.vi-sec > h2 { font: 700 clamp(1.6rem, 2.6vw, 2.4rem)/1.1 var(--display); letter-spacing: -0.01em; margin: 0 0 1.6rem; max-width: 30ch; }
+.vi-sec p { color: var(--ink-2); }
+
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.svc article { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; }
+.svc .for { font-size: .88rem; color: var(--wren); font-weight: 600; margin: 0 0 .35rem; }
+.svc h3 { font: 700 1.35rem/1.15 var(--display); margin: 0 0 .7rem; }
+.svc ul { margin: 0 0 1.2rem; padding-left: 1.1rem; color: var(--ink-2); }
+.svc li { margin: .3rem 0; }
+.svc li::marker { color: var(--wren); }
+.svc .price { margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--rule); display: grid; gap: .15rem; }
+.svc .price b { font: 600 1.45rem/1.1 var(--mono); letter-spacing: -0.01em; }
+.svc .price span { color: var(--muted); font-size: .88rem; }
+.vi-more { margin: 1.25rem 0 0; color: var(--muted); }
+
+.vi-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.vi-two h2 { margin-bottom: 1.2rem; }
+.chat { max-width: 40rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); padding: 1rem 1.1rem 1.1rem; }
+.chat-k { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .8rem; font-size: .85rem; color: var(--muted); }
+.chat-k b { font-weight: 600; color: var(--wren); }
+.msg { max-width: 86%; padding: .6rem .85rem; border-radius: 8px; margin: .5rem 0; font-size: .95rem; line-height: 1.45; }
+.msg.in { background: #e4e9e5; color: var(--ink); }
+.msg.out { background: var(--ink); color: var(--on-ink); margin-left: auto; }
+.chat-t { text-align: center; font-size: .78rem; color: var(--faint); margin: 0; }
+
+.vi-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.vi-steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+.vi-steps li::before { content: counter(s); font: 600 1rem/1.4 var(--mono); color: var(--wren); }
+.vi-steps b { display: block; color: var(--ink); font-weight: 600; }
+
+.vi-faq { max-width: 56rem; }
+.vi-faq details { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+.vi-faq details:first-of-type { border-top: 1px solid var(--rule); }
+.vi-faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; }
+.vi-faq p { margin: .7rem 0 0; }
+
+.vi-final { background: var(--ink); color: var(--on-ink); display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; border-top: 0; }
+.vi-final h2 { color: var(--on-ink); margin: 0; }
+.vi-final .zbtn { background: var(--on-ink); color: var(--ink); }
+.vi-final .zbtn:hover { background: #fff; color: var(--ink); }
+.vi-final a:focus-visible, .vi-final button:focus-visible { outline-color: var(--on-ink); }
+
+.zfloat { display: none; position: fixed; right: 1rem; bottom: 1rem; z-index: 9; background: var(--wren); color: #fff; text-decoration: none; font: 600 1rem/1 var(--body); padding: .95rem 1.25rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(20,27,24,.25); }
+
+@media (max-width: 1280px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .vi-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .zfloat { display: inline-flex; }
+  .vi-page { padding-bottom: 4.5rem; }
+}
+@media (max-width: 640px) {
+  .vi-page .n-top nav a:not(:last-child) { display: inline; }
+  .vi-page .n-top nav a.hide-s { display: none; }
+  .vi-page .n-top nav { gap: 1rem; font-size: .88rem; }
+  .svc { grid-template-columns: minmax(0, 1fr); }
+  .vi-page .n-title h1 { font-size: clamp(2.1rem, 9.5vw, 2.6rem); }
+}
+
+/* goi C: full-width card under the 2x2 grid */
+.svc article.wide { grid-column: 1 / -1; }
+.svc article.wide .prices { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; }
+@media (max-width: 700px) { .svc article.wide .prices { grid-template-columns: 1fr; } }

@@ -2,5 +2,6 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Lightwren notes</title><link>https://lightwren.com/notes/</link><description>Technical notes by Tran Trung Thanh on browser automation and AI agents.</description><language>en</language>
 <atom:link href="https://lightwren.com/notes/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>One silent Chrome tab sent my automation into a signed-out browser</title><link>https://lightwren.com/notes/silent-chrome-tabs/</link><guid isPermaLink="true">https://lightwren.com/notes/silent-chrome-tabs/</guid><pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate><description>Tabs in a covered Chrome window can stop answering CDP. What that did to turbo-browser-mcp and what 0.7.8 changed.</description></item>
 <item><title>Reading a product page in 212 tokens by skipping the DOM</title><link>https://lightwren.com/notes/reading-structured-data/</link><guid isPermaLink="true">https://lightwren.com/notes/reading-structured-data/</guid><pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate><description>Reading a product page's structured JSON instead of its accessibility tree, with payloads drawn to scale.</description></item>
 </channel></rss>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot fanpage, web đặt lịch, quản lý kho trên Google Sheets cho shop nhỏ · Lightwren</title>
+<meta name="description" content="Làm cho cửa hàng, spa, tiệm nail, shop online: chatbot fanpage tự trả lời khách, trang đặt lịch online, bảng quản lý kho, công nợ, chấm công trên Google Sheets. Giá rõ ràng từ 1.500.000đ, cọc 50%, bàn giao 3–4 ngày, nhắn Zalo 0372131320.">
+<link rel="canonical" href="https://lightwren.com/vi/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Trần Trung Thành">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://lightwren.com/vi/">
+<meta property="og:title" content="Cho cửa hàng của anh/chị tự trả lời khách, tự nhận lịch, tự báo tồn kho">
+<meta property="og:description" content="Chatbot fanpage, web đặt lịch, quản lý kho và công nợ trên Google Sheets. Giá rõ ràng, cọc 50%, bàn giao 3–4 ngày.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<link rel="stylesheet" href="/vi/vi.css?v=20261212a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Trần Trung Thành - Tự động hóa cho cửa hàng nhỏ",
+      "url": "https://lightwren.com/vi/",
+      "telephone": "+84372131320",
+      "email": "hello@lightwren.com",
+      "areaServed": "VN",
+      "address": {"@type": "PostalAddress", "addressLocality": "TP. Hồ Chí Minh", "addressCountry": "VN"},
+      "makesOffer": [
+        {"@type":"Offer","name":"Trang đặt lịch online","price":"1500000","priceCurrency":"VND"},
+        {"@type":"Offer","name":"Chatbot fanpage trả lời khách bằng AI","price":"2490000","priceCurrency":"VND"},
+        {"@type":"Offer","name":"Quản lý kho / công nợ / chấm công trên Google Sheets","price":"1500000","priceCurrency":"VND"},
+        {"@type":"Offer","name":"Web giới thiệu 1–5 trang có form và nút Zalo","price":"1500000","priceCurrency":"VND"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Làm chatbot trả lời tin nhắn fanpage tự động giá bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Khoảng 2.490.000đ cài cho 1 shop. Anh/chị tự trả phí máy chủ và phí AI hằng tháng (tùy lượng tin nhắn, em ước tính trước cho anh/chị) và em hướng dẫn đăng ký."}},
+        {"@type":"Question","name":"Làm trang đặt lịch cho spa, tiệm nail mất bao lâu?","acceptedAnswer":{"@type":"Answer","text":"3–4 ngày, trọn gói 1.500.000đ, không thu phí năm, bảo hành 3 tháng. Cọc 50% khi bắt đầu, 50% khi anh/chị dùng thử thấy ổn."}},
+        {"@type":"Question","name":"Quản lý kho, công nợ bằng Google Sheets có cần biết Excel không?","acceptedAnswer":{"@type":"Answer","text":"Không cần. Em làm sẵn bảng và nút bấm, nhân viên chỉ nhập số. Tồn kho, công nợ tự tính và có thể báo về Zalo hoặc email mỗi sáng."}},
+        {"@type":"Question","name":"Thanh toán thế nào?","acceptedAnswer":{"@type":"Answer","text":"Cọc 50% khi bắt đầu, phần còn lại khi bàn giao và anh/chị đã dùng thử. Em bàn giao đủ tài khoản và hướng dẫn để anh/chị tự quản lý."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="note-page vi-page">
+<a class="skip" href="#main">Chuyển tới nội dung</a>
+<header class="n-top">
+  <a class="brand" href="https://lightwren.com/" aria-label="Lightwren, trang chủ">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Trang">
+    <a href="https://lightwren.com/">Trang chủ</a>
+    <a class="hide-s" href="#dich-vu">Dịch vụ</a>
+    <a class="zl" href="https://zalo.me/0372131320">Nhắn Zalo</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="n-head">
+    <div class="n-title">
+      <h1>Khách nhắn lúc 2 giờ sáng, shop vẫn trả lời</h1>
+      <p class="n-dek">Em làm cho cửa hàng, spa, tiệm nail và shop online: chatbot tự trả lời fanpage, trang cho khách tự đặt lịch, bảng quản lý kho và công nợ trên Google Sheets. Anh/chị không cần biết kỹ thuật, chỉ cần dùng.</p>
+      <p class="vi-cta"><a class="zbtn" href="https://zalo.me/0372131320" data-track="zalo hero">Nhắn Zalo 0372 131 320</a></p>
+      <ul class="vi-trust">
+        <li><b>Giá rõ ràng</b> trước khi làm</li>
+        <li><b>Cọc 50%</b>, còn lại khi dùng thử thấy ổn</li>
+        <li><b>3–4 ngày</b> là có</li>
+      </ul>
+    </div>
+    <aside class="n-card vi-card" aria-labelledby="gia-h">
+      <h2 id="gia-h">Giá tham khảo</h2>
+      <dl>
+        <div><dt>Chatbot fanpage</dt><dd>khoảng 2.490.000đ</dd></div>
+        <div><dt>Trang đặt lịch</dt><dd>1.500.000đ</dd></div>
+        <div><dt>Kho, công nợ, chấm công</dt><dd>từ 1.500.000đ</dd></div>
+        <div><dt>Web giới thiệu 1–5 trang</dt><dd>1.500.000đ</dd></div>
+        <div><dt>Kiểm tra automation</dt><dd>từ 1.290.000đ</dd></div>
+      </dl>
+      <p class="note">Cọc 50%, bàn giao 3–4 ngày. Việc ngoài danh sách thì em xem kỹ rồi báo giá.</p>
+    </aside>
+  </div>
+
+  <section class="vi-sec" id="dich-vu" aria-labelledby="dv-h">
+    <h2 id="dv-h">Anh/chị cần cái nào?</h2>
+    <div class="svc">
+      <article>
+        <p class="for">Cho shop online, spa, quán</p>
+        <h3>Chatbot trả lời tin nhắn fanpage</h3>
+        <ul><li>Trả lời giá, giờ mở cửa, còn hàng không, kể cả nửa đêm</li><li>Hỏi tên, số điện thoại và ghi vào Google Sheets</li><li>Câu khó thì chuyển cho người thật</li></ul>
+        <div class="price"><b>khoảng 2.490.000đ</b><span>cài cho 1 shop · anh/chị tự trả phí máy chủ và phí AI hằng tháng</span></div>
+      </article>
+      <article>
+        <p class="for">Cho spa, tiệm nail, phòng khám, studio</p>
+        <h3>Trang cho khách tự đặt lịch</h3>
+        <ul><li>Khách chọn dịch vụ, ngày giờ, để lại số điện thoại</li><li>Lịch mới báo về Zalo hoặc email của anh/chị</li><li>Không thu phí hằng năm, bảo hành 3 tháng</li></ul>
+        <div class="price"><b>1.500.000đ</b><span>trọn gói · 3–4 ngày</span></div>
+      </article>
+      <article>
+        <p class="for">Cho cửa hàng, kho, đại lý</p>
+        <h3>Quản lý kho, công nợ, chấm công trên Google Sheets</h3>
+        <ul><li>Nhân viên chỉ nhập số, tồn kho và công nợ tự tính</li><li>Hàng sắp hết thì báo về Zalo mỗi sáng</li><li>Dùng trên điện thoại được, không cần cài phần mềm</li></ul>
+        <div class="price"><b>từ 1.500.000đ</b><span>1 bảng · 3–4 ngày · thêm phần thì báo giá thêm</span></div>
+      </article>
+      <article>
+        <p class="for">Cho doanh nghiệp nhỏ chưa có web</p>
+        <h3>Web giới thiệu 1–5 trang</h3>
+        <ul><li>Có form liên hệ và nút Zalo để khách nhắn ngay</li><li>Xem tốt trên điện thoại</li><li>Bàn giao đủ, anh/chị tự sửa chữ và ảnh được</li></ul>
+        <div class="price"><b>1.500.000đ</b><span>trọn gói</span></div>
+      </article>
+      <article class="wide">
+        <p class="for">Cho shop đã có n8n, Zapier, Make hoặc Apps Script đang chạy</p>
+        <h3>Kiểm tra và canh gác automation</h3>
+        <ul><li>Em đọc từng luồng, tìm chỗ hay hỏng âm thầm: hết hạn đăng nhập, lỗi không ai báo, chạy trùng</li><li>Cài canh gác: luồng dừng hoặc lỗi là báo về Zalo hoặc email ngay</li><li>Báo cáo bằng chữ dễ hiểu, sửa trước 3 lỗi nặng nhất</li></ul>
+        <div class="prices">
+        <div class="price"><b>1.290.000đ</b><span>kiểm tra + báo cáo · 2 ngày</span></div>
+        <div class="price"><b>3.290.000đ</b><span>kiểm tra + cài canh gác + sửa 3 lỗi nặng nhất · 4 ngày</span></div>
+        <div class="price"><b>590.000đ/tháng</b><span>canh gác hằng tháng</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="vi-more">Việc khác (đối soát chuyến xe, đồng bộ đơn hàng, báo cáo tự động…) anh/chị nhắn em, em xem kỹ rồi báo giá.</p>
+  </section>
+
+  <section class="vi-sec" aria-labelledby="vd-h">
+    <div class="vi-two">
+      <div>
+        <h2 id="vd-h">Chatbot trả lời thế nào</h2>
+        <div class="chat" role="img" aria-label="Ví dụ minh hoạ: khách hỏi lịch làm nail lúc 2 giờ sáng, chatbot giữ lịch 10 giờ sáng hôm sau">
+          <p class="chat-k"><b>Ví dụ minh hoạ</b><span>Fanpage của shop · 02:07</span></p>
+          <div class="msg in">Shop ơi mai còn lịch làm nail lúc 10h không ạ?</div>
+          <div class="msg out">Dạ còn chị ơi. 10h mai còn 2 chỗ. Chị cho em xin tên và số điện thoại để giữ lịch nha.</div>
+          <div class="msg in">Lan, 0901 xxx xxx</div>
+          <div class="msg out">Dạ em giữ lịch 10h mai cho chị Lan rồi ạ. Hẹn gặp chị nha.</div>
+        </div>
+      </div>
+      <div>
+        <h2>Làm thế nào</h2>
+        <ol class="vi-steps">
+          <li><span><b>Nhắn Zalo</b>Kể em nghe shop đang mất thời gian ở đâu.</span></li>
+          <li><span><b>Báo giá rõ ràng</b>Em gửi lại việc sẽ làm, giá và ngày bàn giao.</span></li>
+          <li><span><b>Cọc 50%</b>Em bắt đầu làm, gửi anh/chị xem giữa chừng.</span></li>
+          <li><span><b>Dùng thử rồi trả nốt</b>Thấy chạy ổn mới thanh toán phần còn lại.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="vi-sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">Câu hỏi hay gặp</h2>
+    <div class="vi-faq">
+      <details><summary>Làm chatbot trả lời tin nhắn fanpage tự động giá bao nhiêu?</summary><p>Khoảng 2.490.000đ cài cho 1 shop. Anh/chị tự trả phí máy chủ và phí AI hằng tháng (tùy lượng tin nhắn, em ước tính trước cho anh/chị) và em hướng dẫn đăng ký.</p></details>
+      <details><summary>Làm trang đặt lịch cho spa, tiệm nail mất bao lâu?</summary><p>3–4 ngày, trọn gói 1.500.000đ, không thu phí năm, bảo hành 3 tháng.</p></details>
+      <details><summary>Quản lý kho, công nợ bằng Google Sheets có cần biết Excel không?</summary><p>Không cần. Em làm sẵn bảng và nút bấm, nhân viên chỉ nhập số. Tồn kho, công nợ tự tính và có thể báo về Zalo hoặc email mỗi sáng.</p></details>
+      <details><summary>Thanh toán thế nào?</summary><p>Cọc 50% khi bắt đầu, phần còn lại khi bàn giao và anh/chị đã dùng thử. Em bàn giao đủ tài khoản và hướng dẫn để anh/chị tự quản lý.</p></details>
+    </div>
+  </section>
+
+  <section class="vi-sec vi-final" aria-labelledby="cta-h">
+    <h2 id="cta-h">Nhắn em mô tả việc của shop, em xem rồi báo giá</h2>
+    <a class="zbtn" href="https://zalo.me/0372131320" data-track="zalo final">Nhắn Zalo 0372 131 320</a>
+  </section>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Quyền riêng tư</a>
+  <p>Trần Trung Thành · TP. Hồ Chí Minh · <a href="mailto:hello@lightwren.com">hello@lightwren.com</a> · <a href="https://lightwren.com/">Lightwren.com</a></p>
+</footer>
+<a class="zfloat" href="https://zalo.me/0372131320" aria-label="Nhắn Zalo 0372 131 320" data-track="zalo float">Nhắn Zalo</a>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

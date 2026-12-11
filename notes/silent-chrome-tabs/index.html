@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One silent Chrome tab sent my automation into a signed-out browser · Lightwren</title>
+<meta name="description" content="On Windows, tabs in a covered Chrome window can stop answering the DevTools protocol. One silent tab made my browser automation server hang, then carry on in a signed-out browser. What I found and what turbo-browser-mcp 0.7.8 changed.">
+<link rel="canonical" href="https://lightwren.com/notes/silent-chrome-tabs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/notes/silent-chrome-tabs/">
+<meta property="og:title" content="One silent Chrome tab sent my automation into a signed-out browser">
+<meta property="og:description" content="One silent tab blocked Playwright's connectOverCDP. What 0.7.8 probes, waits for and refuses to do now.">
+<meta property="og:image" content="https://lightwren.com/notes/silent-chrome-tabs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211b">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "TechArticle", "@id": "https://lightwren.com/notes/silent-chrome-tabs/#article",
+      "headline": "One silent Chrome tab sent my automation into a signed-out browser",
+      "datePublished": "2026-12-13", "inLanguage": "en",
+      "url": "https://lightwren.com/notes/silent-chrome-tabs/",
+      "image": "https://lightwren.com/notes/silent-chrome-tabs/og.png",
+            "author": { "@type": "Person", "@id": "https://lightwren.com/#thanh", "name": "Tran Trung Thanh", "url": "https://lightwren.com/" },
+      "about": { "@type": "SoftwareApplication", "name": "turbo-browser-mcp", "softwareVersion": "0.7.8", "url": "https://browser.lightwren.com/",
+                 "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "license": "https://opensource.org/licenses/MIT" } }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Lightwren notes" href="/notes/feed.xml">
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/notes/">Notes</a>
+    <a href="https://browser.lightwren.com/">turbo-browser-mcp</a>
+    <a href="https://github.com/Tthanh2k6/turbo-browser-mcp">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>turbo-browser-mcp 0.7.8</span><time datetime="2026-12-13">13 Dec 2026</time></p>
+      <h1>One silent Chrome tab sent my automation into a signed-out browser</h1>
+      <p class="n-dek">My coding agent asked my signed-in Chrome to open a page and got nothing back: no result, no error, no timeout. Other times the call returned and every page showed a login screen, because the agent was now driving a fresh Chromium. Both happened on Windows, with Chrome behind another window. One silent tab caused both, and a 1.5 s check per tab, which works in any CDP client, keeps it out.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k">Setup</p>
+      <h2 id="card-h">Where this happened</h2>
+      <ul class="n-facts">
+        <li>Windows laptop, my everyday Chrome profile</li>
+        <li>turbo-browser-mcp attached over CDP through a local bridge</li>
+        <li>Playwright <code>connectOverCDP</code> underneath</li>
+        <li>fixed in 0.7.8, released 10 Dec 2026</li>
+      </ul>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/CHANGELOG.md">0.7.8 changelog</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp">Source on GitHub</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#saw">What I saw</a></li>
+        <li><a href="#why">Why one tab blocked everything</a></li>
+        <li><a href="#fix">Probe each tab before attaching</a></li>
+        <li><a href="#guard">A side effect I didn't expect</a></li>
+        <li><a href="#now">How it behaves now</a></li>
+        <li><a href="#next">What I'm adding next</a></li>
+        <li><a href="#try">Try it</a></li>
+      </ol>
+      <p>Limits in 0.7.8</p>
+      <dl>
+        <dt>1.5 s</dt><dd>probe per tab</dd>
+        <dt>4 s</dt><dd>retry a silent tab</dd>
+        <dt>8 + 12 s</dt><dd>open a tab</dd>
+        <dt class="mine">180 s</dt><dd class="mine">any tool call</dd>
+      </dl>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="saw">What I saw</h2>
+    <p>I maintain turbo-browser-mcp, and I use it every day to let a coding agent drive my own Chrome, the one where I'm signed in to GitHub, Gmail and everything else. It connects over the Chrome DevTools Protocol through a small local bridge, so the agent works in my real profile instead of a fresh browser.</p>
+    <p>The agent would call <code>tabs_batch</code> to open a page and nothing came back: no result, no error, no timeout. I only saw it on Windows, and only when Chrome wasn't the window in front. If I clicked on Chrome, the next call worked.</p>
+    <p>It took me longer to notice the other half. Sometimes the call did return, the agent kept going, and every page it opened showed a login screen, because it was now driving a fresh Chromium instead of my Chrome.</p>
+
+    <h2 id="why">Why one tab blocked everything</h2>
+    <p>Some tabs in my covered Chrome window stopped answering commands on their own DevTools sessions, while the browser process still answered. You can list the tabs, you just don't get a reply from some of them.</p>
+    <p>I suspect Chrome's window occlusion tracking on Windows. Chromium has a feature called <code>CalculateNativeWinOcclusion</code> that treats a fully covered window as hidden. I haven't tested whether starting Chrome with <code>--disable-features=CalculateNativeWinOcclusion</code> makes the problem go away. If you have, I'd like to hear how it went.</p>
+    <p>Playwright's <code>connectOverCDP</code> attaches to every existing page before it hands you a browser object. If one page never answers, the connect waits until it times out. My server ran in an auto mode at the time: try the user's Chrome, and if that fails, launch a headless Chromium. So after the timeout it launched a clean browser with no cookies, and the agent carried on in it without being told.</p>
+    <p>So the hang and the wrong browser came from the same place: a silent tab stalled the connect, and when the connect finally timed out, auto mode launched a fresh browser.</p>
+
+    <h2 id="fix">Probe each tab before attaching</h2>
+    <p>Before anything attaches to a tab, ask it to evaluate <code>1</code> and give it 1.5 s. With chrome-remote-interface it looks like this:</p>
+<pre class="code"><code>const { sessionId } = await client.send('Target.attachToTarget',
+  { targetId, flatten: true });
+const answered = await Promise.race([
+  client.send('Runtime.evaluate', { expression: '1' }, sessionId).then(() => true),
+  new Promise((r) => setTimeout(() => r(false), 1500)),
+]);</code></pre>
+    <p>In turbo-browser-mcp 0.7.8 the bridge does the same check with its own helper before it tells Playwright about a tab.</p>
+    <p>For a tab that stays silent, the bridge sets <code>Page.setWebLifecycleState</code> to <code>active</code> and restores the window if it is minimized. I don't call <code>Page.bringToFront</code> by default, because that switches the tab I'm looking at. If the tab still doesn't answer, the bridge leaves it out of what Playwright sees and tries it again every 4 s. Once it answers, it shows up like any other tab.</p>
+    <p>The release also puts a limit on every wait:</p>
+    <ul>
+      <li>Opening a tab waits at most 8 s. Then the server raises the Chrome window once and waits 12 s more. After that the call fails and says why.</li>
+      <li>Every tool call has an overall deadline, 180 s by default, so the agent gets an error instead of a call that never ends.</li>
+      <li>Extension service workers are no longer attached. They often never answered either.</li>
+      <li>If attaching to my Chrome fails, the error lists the URLs of the silent tabs, and the server no longer opens a signed-out browser in its place.</li>
+    </ul>
+    <p>Raising the window steals focus once. <code>TURBO_BROWSER_RAISE_WINDOW=false</code> turns that off.</p>
+
+    <h2 id="guard">A side effect I didn't expect</h2>
+    <p>The server refuses to close the last open tab, because closing it closes Chrome, and Chrome is my everyday browser. That guard only counted the tabs the agent could see. With a frozen tab in the background, Chrome had two tabs, the agent saw one, and the guard refused to close it even though Chrome would have stayed open. Agents got past it by passing <code>force: true</code>, and a guard that agents routinely bypass isn't doing much. In 0.7.8 it counts the silent tabs too.</p>
+
+    <h2 id="now">How it behaves now</h2>
+    <p>I ran into it again on the evening of 11 Dec, with Chrome behind my editor and a few tabs open. The server reported one tab as not responding and kept it out. The first call took 42 s, and one later call hit the 180 s deadline and came back as an error. After I brought Chrome to the front, opening a tab took 2 to 3 s again.</p>
+    <p>In that run the server stayed on my Chrome and returned an error at the deadline instead of hanging, but calls were still slow while the window was covered. I haven't solved that part. For now I either let it raise the window, which steals focus, or keep Chrome visible while the agent works.</p>
+
+    <h2 id="next">What I'm adding next</h2>
+    <p>When I wrote about this on Reddit, two people replied with ideas I'm using. One suggested a regression test: a signed-in tab frozen behind a window, an unrelated tab that still answers, and every call must either fail or land on the tab it asked for. The 0.7.9 branch now has a simulated version of that. It starts a headless Chromium with a page that busy-loops for 15 s to play the silent tab, then checks that the agent is told which tab is silent and that the live tab is the only one it can act on.</p>
+    <p>The other idea was to read the signed-in account name before any write, and stop if it isn't the expected one. That would catch something the attach logic can't see, a live tab in the right browser that is signed in to the wrong account. I haven't decided yet whether it belongs in the server or in each agent's instructions.</p>
+
+    <h2 id="try">Try it</h2>
+<pre class="code"><code>claude mcp add turbo-browser -- npx -y turbo-browser-mcp</code></pre>
+    <p>To keep the window where it is, set the variable in your MCP config:</p>
+<pre class="code"><code>{
+  "mcpServers": {
+    "turbo-browser": {
+      "command": "npx", "args": ["-y", "turbo-browser-mcp"],
+      "env": { "TURBO_BROWSER_RAISE_WINDOW": "false" }
+    }
+  }
+}</code></pre>
+    <p>The full list of variables and their defaults is in the <a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/CHANGELOG.md">changelog</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. If this happens on your machine in a way I haven't covered: <a href="mailto:hello@lightwren.com">hello@lightwren.com</a> or a <a href="https://github.com/Tthanh2k6/turbo-browser-mcp/issues">GitHub issue</a>.</p>
+    <p><a class="n-home" href="https://browser.lightwren.com/">turbo-browser-mcp: install guide and the other 10 tools →</a></p>
+    <p><a href="/notes/">More notes</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Install for Claude Code</span>
+        <div class="n-card-cmd"><code>claude mcp add turbo-browser -- npx -y turbo-browser-mcp</code><button type="button" data-track="copy install (side)" data-copy="claude mcp add turbo-browser -- npx -y turbo-browser-mcp">Copy</button></div>
+      </div>
+      <p>Defaults in 0.7.8</p>
+      <ul class="n-side-facts">
+        <li>probe: <code>TURBO_BROWSER_PROBE_MS</code> 1.5 s</li>
+        <li>new tab: <code>TURBO_BROWSER_NEW_PAGE_MS</code> 8 s, then 12 s</li>
+        <li>deadline: <code>TURBO_BROWSER_TOOL_TIMEOUT_MS</code> 180 s</li>
+        <li>raise window: on, Windows only</li>
+      </ul>
+      <p class="n-side-links"><a href="https://browser.lightwren.com/">turbo-browser-mcp home</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/CHANGELOG.md">0.7.8 changelog</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp/issues">Report a case I missed</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>
