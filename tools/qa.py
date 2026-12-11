@@ -41,6 +41,12 @@ with sync_playwright() as p:
                 art=q.evaluate(R+"('main > .wide')")
                 brand=q.evaluate(R+"('.site-top .brand')")
                 nav=q.evaluate(R+"('.site-top nav')")
+                if art is None:  # page without the LDS grid (old home with fixed sidebar): overflow only
+                    checks={'overflow':over<=0}
+                    print(f"{page} {vw}: no LDS grid, overflow={'ok' if over<=0 else 'FAIL'}")
+                    if not all(checks.values()): ok=False
+                    q.screenshot(path=str(shots / f'{tag}_{page.strip(chr(47)).replace(chr(47), chr(45)) or "home"}_{vw}.png'), full_page=True); q.close()
+                    continue
                 left=art[0]; right=vw-art[1]
                 checks={'overflow':over<=0,
                     'edges_small':max(left,right)<=max(100,.07*vw),
