@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n-vn-sme-pack: n8n workflows for Vietnamese shops, plus an audit script · Lightwren</title>
+<meta name="description" content="Three n8n workflows for small shops in Vietnam (Fanpage AI chatbot, Zalo OA order sync, 7am report) and a static audit script that flags workflows with weak error handling.">
+<link rel="canonical" href="https://lightwren.com/projects/n8n-vn-sme-pack/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/n8n-vn-sme-pack/">
+<meta property="og:title" content="n8n-vn-sme-pack: n8n workflows for Vietnamese shops, plus an audit script">
+<meta property="og:description" content="Three n8n workflows for small shops in Vietnam (Fanpage AI chatbot, Zalo OA order sync, 7am report) and a static audit script that flags workflows with weak error handling.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/n8n-vn-sme-pack/#code",
+  "name": "n8n-vn-sme-pack",
+  "description": "Three n8n workflows for small shops in Vietnam (Fanpage AI chatbot, Zalo OA order sync, 7am report) and a static audit script that flags workflows with weak error handling.",
+  "url": "https://lightwren.com/projects/n8n-vn-sme-pack/",
+  "codeRepository": "https://github.com/Tthanh2k6/n8n-vn-sme-pack",
+  "programmingLanguage": "Python",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M6 9v4a3 3 0 0 0 3 3h6"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>n8n-vn-sme-pack</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>n8n workflows for Vietnamese shops, plus an audit script</h1>
+      <p class="n-dek">A Fanpage chatbot that answers from your Google Sheets price list, a Zalo OA order sync that skips duplicates, and a 7am revenue and low-stock report. A standalone Python script audits workflow exports.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-automation" aria-hidden="true"><svg><use href="#g-flow"/></svg></span>The tool</p>
+      <h2 id="card-h">n8n-vn-sme-pack</h2>
+      <p>Workflow JSON files, CSV templates for the three Google Sheets tabs, and an offline audit script that uses only the Python standard library. The README is mostly in Vietnamese.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack/tree/main/workflows">3 workflows, plus 3 watchdog and alert workflows</a></li>
+        <li><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack/commits/main">Last commit 10 Dec 2026</a></li>
+        <li>n8n, Google Sheets</li>
+      </ul>
+      <div class="n-card-cmd"><code>python -X utf8 audit/n8n_audit.py workflows/</code><button type="button" data-track="copy install (hero card)" data-copy="python -X utf8 audit/n8n_audit.py workflows/">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack">GitHub</a><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">The three workflows</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">The audit script</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>The pack is three n8n workflows for shops and small businesses in Vietnam, with Google Sheets as the data source: an AI chatbot for a Facebook Fanpage, an order sync from Zalo OA, and a morning report. Because the chatbot reads prices and stock straight from the sheet, the AI does not make up prices.</p>
+    <p>You need an n8n instance (self-hosted or cloud), a Google account, a Facebook Fanpage with a Meta app for the token, a Telegram bot, and a Google Gemini API key for workflow 01. Workflow 02 needs Zalo OA to send webhooks to n8n.</p>
+    <h2 id="how">The three workflows</h2>
+    <ol class="steps">
+      <li><code>01_fanpage_ai_cskh_sheets</code> is a Fanpage chatbot that runs around the clock. It verifies the Meta webhook, filters <code>is_echo</code> messages, drops duplicate webhooks for 24 hours by <code>message_id</code>, and reads price and stock from Google Sheets. It tags <code>[CHUYEN_NHAN_VIEN]</code> and alerts the owner on Telegram when a customer leaves a phone number, asks for wholesale prices or complains.</li>
+      <li><code>02_zalo_oa_order_sync_dedup</code> syncs Zalo OA orders to Google Sheets. It normalises Vietnamese phone numbers, looks up <code>Message_ID</code>, skips events already saved and appends or updates new ones.</li>
+      <li><code>03_bao_cao_7h_sang_canh_bao_ton</code> runs at 07:00 (<code>Asia/Ho_Chi_Minh</code>), totals yesterday's orders and revenue, counts orders waiting for confirmation, and lists SKUs at or under their alert threshold.</li>
+    </ol>
+    <h2 id="start">Quick start</h2>
+    <p>Create a Google Sheets file with three tabs and fill them from the CSV files in <code>templates/</code>. In n8n, import <code>06_error_alert.json</code> first, then 01 to 03, and bind your Google Sheets, Gemini and Telegram credentials. Then set these environment variables on n8n:</p><pre class="code"><code>SHOP_SHEET_ID=&lt;ID of the Google Sheets file&gt;
+META_VERIFY_TOKEN=&lt;webhook verify token you choose&gt;
+META_PAGE_ACCESS_TOKEN=&lt;Fanpage send token&gt;
+OWNER_TELEGRAM_CHAT_ID=&lt;chat that gets new-order alerts and the 7am report&gt;</code></pre>
+    <h2 id="options">The audit script</h2>
+    <p><code>audit/n8n_audit.py</code> reads one export, an array export or a folder, and makes no network requests.</p><pre class="code"><code>python -X utf8 audit/n8n_audit.py workflows/04_watchdog_executions.json
+python -X utf8 audit/n8n_audit.py workflows --out audit-report.md
+python -X utf8 audit/n8n_audit.py workflows --json --out audit-report.json</code></pre>
+    <p>Workflows 04 to 06 support monitoring on a client's instance: a watchdog that checks executions every 15 minutes, a daily canary lead, and an error alert sent to Telegram. They import inactive, and you configure their nodes and credentials first.</p>
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>The README's own audit run on 10 Dec 2026 reported <code>high=0, med=6, low=2</code> across all six exports. The README calls this a static audit of templates with placeholders, not a production smoke test.</li>
+      <li>Audit findings are heuristics and need manual review. They cannot prove idempotency or bounded execution at runtime.</li>
+      <li>The Zalo order sync runs lookup and upsert as separate steps, so a duplicate is still possible if events run at the same time.</li>
+      <li>A watchdog on the same n8n instance cannot detect a full n8n outage. The README suggests external uptime monitoring for that.</li>
+      <li>Local tests do not replace an import and a credential-backed test on your own n8n.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack">GitHub</a>. If your workflows call APIs that rate-limit, see <a href="/projects/n8n-retry-after/">n8n-retry-after</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Audit the exports</span>
+        <div class="n-card-cmd"><code>python -X utf8 audit/n8n_audit.py workflows/</code><button type="button" data-track="copy n8n-vn-sme-pack cmd (side)" data-copy="python -X utf8 audit/n8n_audit.py workflows/">Copy</button></div>
+        <span>Run the tests</span>
+        <div class="n-card-cmd"><code>python -X utf8 -m unittest discover -s tests -v</code><button type="button" data-track="copy n8n-vn-sme-pack cmd (side)" data-copy="python -X utf8 -m unittest discover -s tests -v">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>audit run, 10 Dec 2026: high=0, med=6, low=2</li>
+        <li>static audit, makes no network requests</li>
+        <li>workflows 04 to 06 import inactive</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack#readme">README</a><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack/blob/main/audit/n8n_audit.py">Audit script</a><a href="https://github.com/Tthanh2k6/n8n-vn-sme-pack/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

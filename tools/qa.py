@@ -58,7 +58,7 @@ with sync_playwright() as p:
             q.screenshot(path=str(shots / f'{tag}_{page.strip(chr(47)).replace(chr(47), chr(45)) or "home"}_{vw}.png'), full_page=True); q.close()
     b.close()
     import urllib.request
-    for path in ['/','/notes/reading-structured-data/','/notes/notes.css','/styles.css','/ds/','/ds/lds.css','/ds/lds.js','/ds/tokens.css','/privacy/','/notes/','/notes/feed.xml','/404.html','/notes/reading-structured-data/og.png','/sitemap.xml','/llms.txt','/nope-404']:
+    for path in ['/','/projects/','/projects/cdp-share/','/notes/reading-structured-data/','/notes/notes.css','/styles.css','/ds/','/ds/lds.css','/ds/lds.js','/ds/tokens.css','/privacy/','/notes/','/notes/feed.xml','/404.html','/notes/reading-structured-data/og.png','/sitemap.xml','/llms.txt','/nope-404']:
         for _ in range(3):
             try: st=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).status
             except Exception as e: st=getattr(e,'code',str(e))

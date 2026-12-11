@@ -1,0 +1,27 @@
+/* Extra rules for /projects/ pages. Loaded after notes.css. */
+.n-body ol { margin: 0 0 1.25rem; padding-left: 1.3rem; }
+.n-body ol li::marker { color: var(--wren); font-weight: 600; }
+.n-body ol li { margin: .45rem 0; }
+.n-card-k { display: flex; align-items: center; gap: .65rem; }
+.n-card-k .tile { width: 1.9rem; height: 1.9rem; border-radius: 7px; }
+.n-card-k .tile svg { width: 1.05rem; height: 1.05rem; }
+.n-facts li { overflow-wrap: anywhere; }
+
+/* projects index */
+.p-group { margin: 0 0 2.6rem; }
+.p-group h2 { display: flex; align-items: center; gap: .6rem; font: 700 clamp(1.3rem, 2vw, 1.6rem)/1.15 var(--display); letter-spacing: -0.01em; margin: 0 0 .9rem; }
+.p-group h2 .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.p-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.p-list li { margin: 0; border-bottom: 1px solid var(--rule); }
+.p-list a { display: flex; align-items: center; gap: 1rem; padding: .95rem .25rem; color: var(--ink); text-decoration: none; }
+.p-list a:hover strong { color: var(--wren); }
+.p-list span.t { display: grid; gap: .15rem; min-width: 0; }
+.p-list strong { font: 600 1.05rem/1.2 var(--mono); overflow-wrap: anywhere; }
+.p-list small { font-size: .93rem; line-height: 1.4; color: var(--muted); }
+.n-body.p-body { max-width: 48rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--wren); outline-offset: 3px; border-radius: 2px; }
+.n-body p code, .n-body li code { overflow-wrap: anywhere; }
+.n-body .p-list { padding-left: 0; margin-bottom: 0; } .n-body .p-list li::marker { content: none; }
+
+/* tool pages carry longer titles than notes: smaller display size */
+.n-title h1 { font-size: clamp(2.1rem, 3.6vw, 4rem); line-height: 1.04; max-width: 22ch; }

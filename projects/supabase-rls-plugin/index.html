@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>supabase-rls-plugin: Supabase Row Level Security rules for Cursor · Lightwren</title>
+<meta name="description" content="A Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server that finds RLS mistakes without a service_role key.">
+<link rel="canonical" href="https://lightwren.com/projects/supabase-rls-plugin/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/supabase-rls-plugin/">
+<meta property="og:title" content="supabase-rls-plugin: Supabase Row Level Security rules for Cursor">
+<meta property="og:description" content="A Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server that finds RLS mistakes without a service_role key.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/supabase-rls-plugin/#code",
+  "name": "supabase-rls-plugin",
+  "description": "A Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server that finds RLS mistakes without a service_role key.",
+  "url": "https://lightwren.com/projects/supabase-rls-plugin/",
+  "codeRepository": "https://github.com/Tthanh2k6/supabase-rls-plugin",
+  "programmingLanguage": "Markdown",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.3.1"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/supabase-rls-plugin">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>supabase-rls-plugin 0.3.1</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>Supabase Row Level Security rules for Cursor</h1>
+      <p class="n-dek">Apps built fast with Lovable, Bolt, v0 or Cursor often ship a table with no RLS, or with a using (true) policy. This plugin stops the agent from writing those mistakes and helps find the ones already there.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-security" aria-hidden="true"><svg><use href="#g-plug"/></svg></span>The tool</p>
+      <h2 id="card-h">supabase-rls-plugin</h2>
+      <p>A rule file, a skill and an MCP config entry. The check reads catalog metadata from a query you run yourself and needs no service_role key or database password.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/supabase-rls-plugin/blob/main/.cursor-plugin/plugin.json">v0.3.1 (plugin.json)</a></li>
+        <li><a href="https://github.com/Tthanh2k6/supabase-rls-plugin/blob/main/LICENSE">MIT license</a></li>
+        <li>Needs Cursor and uv</li>
+      </ul>
+      <div class="n-card-cmd"><code>uvx supabase-rls-check sql --print-sql &gt; check.sql</code><button type="button" data-track="copy install (hero card)" data-copy="uvx supabase-rls-check sql --print-sql &gt; check.sql">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/supabase-rls-plugin">GitHub</a><a href="https://github.com/Tthanh2k6/supabase-rls-plugin#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What is in it</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">Example: explaining a rule</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>Fast-built apps tend to ship a table without Row Level Security, or with a <code>using (true)</code> policy, and nobody notices until the data is public. The plugin is aimed at those apps. It gives Cursor, or another agent that reads <code>.mdc</code> rules and MCP config, three things: rules for writing policies, a skill for checking a project, and a read-only MCP server.</p>
+    <h2 id="how">What is in it</h2>
+    <ul>
+      <li><code>rules/supabase-rls.mdc</code> applies when the agent edits <code>.sql</code> files. It has twelve rules: RLS on every new table, no <code>true</code> policies on writable tables, <code>(select auth.uid())</code> instead of <code>auth.uid()</code>, no <code>user_metadata</code> in policies, <code>security definer</code> functions with an empty <code>search_path</code>, <code>security_invoker</code> views, private buckets, and no <code>service_role</code> key in frontend env variables.</li>
+      <li><code>skills/supabase-rls-quick-check/</code> holds the steps for a read-only check of a project you own: print a catalog query, run it in the SQL Editor, analyse the CSV, and explain each finding from Critical to Low.</li>
+      <li><code>.mcp.json</code> starts the open-source <a href="https://github.com/Tthanh2k6/supabase-rls-check">supabase-rls-check</a> server, pinned to 0.6.3, with four local tools: <code>analyze_sql_export</code>, <code>explain_rule</code>, <code>scan_public_env</code> and <code>diff_results</code>.</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>You can install the whole plugin or copy the pieces into your project: the rule into <code>.cursor/rules/</code>, the <code>supabase-rls-check</code> entry from <code>.mcp.json</code> into <code>.cursor/mcp.json</code>, and the skill folder. To run the check by hand:</p><pre class="code"><code>uvx supabase-rls-check sql --print-sql &gt; check.sql
+# run check.sql in the Supabase SQL Editor and export the result as CSV
+uvx supabase-rls-check report --from check_result.csv --out-dir rls-report --i-own-this-project</code></pre>
+    <h2 id="options">Example: explaining a rule</h2>
+    <p>The <code>explain_rule</code> tool, or the CLI, describes each rule in plain terms. The README shows this output for <code>uvx supabase-rls-check explain policy_true</code>, trimmed:</p><pre class="code"><code>Rule: policy_true
+Severity: High
+Title: Unconditional policy expression
+
+Example remediation (review and test on staging first):
+DROP POLICY IF EXISTS "allow_everyone" ON public.your_table;
+CREATE POLICY "authenticated_own_rows" ON public.your_table
+  FOR SELECT TO authenticated
+  USING ((SELECT auth.uid()) = user_id);</code></pre>
+    <p>The reasoning behind it is that permissive policies combine with OR, so one broad <code>USING (true)</code> policy overrides stricter ones on the same command.</p>
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>The check reads catalog metadata (<code>pg_class</code>, <code>pg_policies</code>, <code>pg_proc</code>, <code>storage.buckets</code>) from a query you run yourself. It never writes to your database.</li>
+      <li>It reviews configuration and does not attack the API, so zero findings do not prove the app is safe.</li>
+      <li>The generated <code>fix.sql</code> is wrapped in <code>BEGIN ... ROLLBACK</code>. Review it and try it on a staging copy first.</li>
+      <li>Only run it on a project you own.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/supabase-rls-plugin">GitHub</a>. The MCP server it starts lives in <a href="https://github.com/Tthanh2k6/supabase-rls-check">supabase-rls-check</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/supabase-rls-plugin/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Print the catalog query</span>
+        <div class="n-card-cmd"><code>uvx supabase-rls-check sql --print-sql &gt; check.sql</code><button type="button" data-track="copy supabase-rls-plugin cmd (side)" data-copy="uvx supabase-rls-check sql --print-sql &gt; check.sql">Copy</button></div>
+        <span>Explain one rule</span>
+        <div class="n-card-cmd"><code>uvx supabase-rls-check explain policy_true</code><button type="button" data-track="copy supabase-rls-plugin cmd (side)" data-copy="uvx supabase-rls-check explain policy_true">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>12 rules in supabase-rls.mdc</li>
+        <li>MCP server pinned to supabase-rls-check 0.6.3</li>
+        <li>4 local tools</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/supabase-rls-plugin#readme">README</a><a href="https://github.com/Tthanh2k6/supabase-rls-check">supabase-rls-check</a><a href="https://github.com/Tthanh2k6/supabase-rls-plugin/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

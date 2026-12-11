@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>supabase-multitenant-rls: A tested migration for tenant isolation on Supabase · Lightwren</title>
+<meta name="description" content="A reference migration and 19 tests for tenant isolation in a shared Postgres schema on Supabase, separated by Row Level Security.">
+<link rel="canonical" href="https://lightwren.com/projects/supabase-multitenant-rls/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/supabase-multitenant-rls/">
+<meta property="og:title" content="supabase-multitenant-rls: A tested migration for tenant isolation on Supabase">
+<meta property="og:description" content="A reference migration and 19 tests for tenant isolation in a shared Postgres schema on Supabase, separated by Row Level Security.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/supabase-multitenant-rls/#code",
+  "name": "supabase-multitenant-rls",
+  "description": "A reference migration and 19 tests for tenant isolation in a shared Postgres schema on Supabase, separated by Row Level Security.",
+  "url": "https://lightwren.com/projects/supabase-multitenant-rls/",
+  "codeRepository": "https://github.com/Tthanh2k6/supabase-multitenant-rls",
+  "programmingLanguage": "SQL",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/supabase-multitenant-rls">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>supabase-multitenant-rls</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>A tested migration for tenant isolation on Supabase</h1>
+      <p class="n-dek">Many customers in the same tables, kept apart by Row Level Security. This is a worked example to copy, with tests that sign in as real users and try to cross the boundary. There is no UI.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-security" aria-hidden="true"><svg><use href="#g-layers"/></svg></span>The tool</p>
+      <h2 id="card-h">supabase-multitenant-rls</h2>
+      <p>A SQL migration plus a pytest suite that runs against a throwaway PostgreSQL 15 database.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls/actions">19 tests, CI run 13 Nov 2026</a></li>
+        <li><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls/blob/main/LICENSE">MIT license</a></li>
+        <li>PostgreSQL 15 or newer</li>
+      </ul>
+      <div class="n-card-cmd"><code>python -m pip install -r requirements-dev.txt</code><button type="button" data-track="copy install (hero card)" data-copy="python -m pip install -r requirements-dev.txt">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls">GitHub</a><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What the migration does</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">What the tests try</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>In a multi-tenant app, many customers (tenants) share the same tables, and Row Level Security keeps them apart. This repo is for developers building that kind of app on Supabase who want a worked example to copy. It holds one migration and a test suite. It has no UI.</p>
+    <h2 id="how">What the migration does</h2>
+    <ul>
+      <li>Every tenant-owned row has <code>tenant_id</code>, and every table has RLS enabled.</li>
+      <li>Tenant data tables use <code>FORCE ROW LEVEL SECURITY</code>, so a backend that connects as the table owner, an ORM on the <code>postgres</code> user for example, is filtered too.</li>
+      <li>Membership checks run in <code>SECURITY DEFINER</code> helpers in a <code>private</code> schema the API does not expose, with <code>search_path = ''</code>.</li>
+      <li>Child rows reference their parent with <code>(id, tenant_id)</code>, so a document in tenant A cannot point at a project in tenant B.</li>
+      <li>Roles (<code>owner</code>, <code>admin</code>, <code>member</code>) live in a <code>memberships</code> table. Nothing is read from <code>user_metadata</code>, which users can edit themselves.</li>
+      <li>New tenants come from <code>create_tenant()</code>. Storage uses one private bucket with files under <code>&lt;tenant_id&gt;/...</code>, and <code>anon</code> gets no table grants.</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>You need Python and a PostgreSQL 15 or newer server where your user can create databases:</p><pre class="code"><code>python -m pip install -r requirements-dev.txt
+DATABASE_URL=postgresql://postgres@127.0.0.1:5432/postgres python -m pytest -v</code></pre>
+    <p>The tests create a throwaway database, load a minimal stand-in for Supabase's <code>auth</code> and <code>storage</code> schemas, apply the migration, and drop the database at the end. On a real Supabase project, apply only the migration with <code>supabase db push</code> or the SQL editor. Do not run the stub there.</p>
+    <h2 id="options">What the tests try</h2>
+    <p><code>tests/test_isolation.py</code> signs in as real users by setting <code>request.jwt.claims</code> the way PostgREST does. A few of the attempts and the expected result:</p>
+    <ul>
+      <li>List projects, documents and tenants: only your tenant's rows.</li>
+      <li>Insert a row with another tenant's <code>tenant_id</code>: error <code>42501</code>.</li>
+      <li>Update your row's <code>tenant_id</code> to another tenant: <code>42501</code>.</li>
+      <li>Attach a document to another tenant's project: <code>23503</code>, from the composite foreign key.</li>
+      <li>A member adds a member, or claims <code>admin</code> in <code>user_metadata</code>: <code>42501</code>.</li>
+      <li><code>anon</code> reads tables or calls <code>create_tenant</code>: permission denied.</li>
+    </ul>
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>The stub imitates <code>auth.uid()</code>, <code>auth.jwt()</code> and <code>storage.foldername()</code>. Behaviour on a real Supabase project should be confirmed on a staging project before you rely on it.</li>
+      <li><code>memberships</code> is not forced on purpose, because forcing it would make the helpers recurse through its own policies.</li>
+      <li>Column-level secrets such as salary, cost price or API tokens need a separate table or a <code>security_invoker</code> view. RLS filters rows, not columns.</li>
+      <li>Subdomain routing, invitations by email and billing are out of scope.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/supabase-multitenant-rls">GitHub</a>. CI also runs <a href="https://github.com/Tthanh2k6/supabase-rls-check">supabase-rls-check</a> on the migrated schema.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/supabase-multitenant-rls/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Install test dependencies</span>
+        <div class="n-card-cmd"><code>python -m pip install -r requirements-dev.txt</code><button type="button" data-track="copy supabase-multitenant-rls cmd (side)" data-copy="python -m pip install -r requirements-dev.txt">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>CI ran 13 Nov 2026: 19 passed</li>
+        <li>CI then runs supabase-rls-check v0.6.3 and fails on any finding</li>
+        <li>last commit 16 Nov 2026</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls#readme">README</a><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls/blob/main/supabase/migrations/20261110000000_tenancy.sql">Migration</a><a href="https://github.com/Tthanh2k6/supabase-multitenant-rls/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

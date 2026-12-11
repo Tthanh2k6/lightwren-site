@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n-retry-after: Respect the Retry-After header in n8n · Lightwren</title>
+<meta name="description" content="An n8n workflow and a small JavaScript function that wait as long as an API&#x27;s Retry-After header asks before retrying a 429 or 503.">
+<link rel="canonical" href="https://lightwren.com/projects/n8n-retry-after/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/n8n-retry-after/">
+<meta property="og:title" content="n8n-retry-after: Respect the Retry-After header in n8n">
+<meta property="og:description" content="An n8n workflow and a small JavaScript function that wait as long as an API&#x27;s Retry-After header asks before retrying a 429 or 503.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/n8n-retry-after/#code",
+  "name": "n8n-retry-after",
+  "description": "An n8n workflow and a small JavaScript function that wait as long as an API's Retry-After header asks before retrying a 429 or 503.",
+  "url": "https://lightwren.com/projects/n8n-retry-after/",
+  "codeRepository": "https://github.com/Tthanh2k6/n8n-retry-after",
+  "programmingLanguage": "JavaScript",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.1.0"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/n8n-retry-after">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>n8n-retry-after 0.1.0</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>Respect the Retry-After header in n8n</h1>
+      <p class="n-dek">n8n&#x27;s Retry On Fail waits a fixed time and ignores Retry-After. This workflow reads the header as seconds, as an HTTP date, or falls back to exponential backoff when it is missing.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-automation" aria-hidden="true"><svg><use href="#g-retry"/></svg></span>The tool</p>
+      <h2 id="card-h">n8n-retry-after</h2>
+      <p>An importable retry loop, a Code node snippet, and plain JavaScript with 13 tests that run on Node 18 or newer with no dependencies.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/n8n-retry-after/blob/main/package.json">v0.1.0 (package.json)</a></li>
+        <li><a href="https://github.com/Tthanh2k6/n8n-retry-after/blob/main/LICENSE">MIT license</a></li>
+        <li>13 tests, Node 18 or newer</li>
+      </ul>
+      <div class="n-card-cmd"><code>npm test</code><button type="button" data-track="copy install (hero card)" data-copy="npm test">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/n8n-retry-after">GitHub</a><a href="https://github.com/Tthanh2k6/n8n-retry-after#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What it decides</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">How the workflow is wired</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>When an API answers <code>429</code> or <code>503</code>, it often says how long to wait in a <code>Retry-After</code> header. n8n's own Retry On Fail waits a fixed time between tries, at most 5000 ms in the node editor, and ignores the header. The header can also be a date instead of a number of seconds, or be missing. That comes up on the n8n forum in <a href="https://community.n8n.io/t/327880">How do you handle Retry-After when it's a date instead of seconds, or missing entirely?</a></p>
+    <h2 id="how">What it decides</h2>
+    <p><code>nextDelay</code> in <code>src/retryAfter.js</code> takes the status, headers and attempt number and returns one of four actions: <code>retry</code>, <code>defer</code>, <code>give_up</code> or <code>done</code>. The README shows a run with the clock fixed at 10:00:00 GMT, jitter off and default options:</p><pre class="code"><code>429, Retry-After: 30                             -&gt; retry    waiting 30000ms
+503, Retry-After: Mon, 16 Nov 2026 10:00:45 GMT  -&gt; retry    waiting 45000ms
+429, no header, attempt 3                        -&gt; retry    waiting 4000ms (exponential backoff)
+429, Retry-After: 3600                           -&gt; defer    exceeds budget 60000ms
+429, attempt 6                                   -&gt; give_up  exceeds maxAttempts 5
+200                                              -&gt; done     not in retryable set [429, 503]</code></pre>
+    <p><code>defer</code> is for waits longer than you want to hold an execution open. The workflow sends those items to a placeholder node where you connect your own queue.</p>
+    <h2 id="start">Quick start</h2>
+    <p>For the whole workflow, use Import from File in n8n and pick <code>workflows/http-request-with-retry-after.json</code>. For your own workflow, paste <code>snippets/code-node.js</code> into a Code node set to "Run Once for Each Item". To run the tests:</p><pre class="code"><code>npm test</code></pre>
+    <h2 id="options">How the workflow is wired</h2>
+    <ol class="steps">
+      <li><code>Config</code> sets <code>url</code>, <code>method</code> (<code>GET</code>), <code>maxAttempts</code> (5), <code>budgetSeconds</code> (60) and <code>attempt</code> (1).</li>
+      <li><code>HTTP Request</code> has "Include Response Headers and Status" and "Never Error" on, so a <code>429</code> reaches the next node instead of stopping the run.</li>
+      <li><code>Decide</code>, a Code node, runs <code>nextDelay</code>.</li>
+      <li><code>retry</code> goes to <code>Wait</code> for the rounded-up seconds, then <code>Next attempt</code> adds 1 and loops back. <code>defer</code> goes to a re-queue placeholder. <code>done</code> and <code>give_up</code> end the loop.</li>
+    </ol>
+    <p>The 60 second default budget is there because the n8n Wait node keeps waits under 65 seconds in memory and offloads longer ones to the database.</p>
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>The sample loop handles one item at a time, because <code>Decide</code> reads the attempt count from the last <code>Next attempt</code> run. For many URLs, call it as a sub-workflow per item, for example from Loop Over Items.</li>
+      <li><code>defer</code> only routes the item. Connecting a real queue (a table, Redis, a scheduled re-run) is up to you.</li>
+      <li>The functions are unit tested. The workflow JSON has not been run against every n8n version.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/n8n-retry-after">GitHub</a>. For ready-made shop workflows, see <a href="/projects/n8n-vn-sme-pack/">n8n-vn-sme-pack</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/n8n-retry-after/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Run the tests</span>
+        <div class="n-card-cmd"><code>npm test</code><button type="button" data-track="copy n8n-retry-after cmd (side)" data-copy="npm test">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>n8n Retry On Fail waits at most 5000 ms in the node editor</li>
+        <li>default budget 60 s, 5 attempts</li>
+        <li>last commit 16 Nov 2026</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/n8n-retry-after#readme">README</a><a href="https://community.n8n.io/t/327880">Forum question</a><a href="https://github.com/Tthanh2k6/n8n-retry-after/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

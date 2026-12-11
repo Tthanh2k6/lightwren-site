@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vn-sme-offline-tools: Nine single-file business tools that run in the browser · Lightwren</title>
+<meta name="description" content="Nine single-page browser tools for Vietnamese small businesses: VietQR cashier, receivables aging, quotes and fleet reconciliation. No server, data stays on your device.">
+<link rel="canonical" href="https://lightwren.com/projects/vn-sme-offline-tools/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/vn-sme-offline-tools/">
+<meta property="og:title" content="vn-sme-offline-tools: Nine single-file business tools that run in the browser">
+<meta property="og:description" content="Nine single-page browser tools for Vietnamese small businesses: VietQR cashier, receivables aging, quotes and fleet reconciliation. No server, data stays on your device.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/vn-sme-offline-tools/#code",
+  "name": "vn-sme-offline-tools",
+  "description": "Nine single-page browser tools for Vietnamese small businesses: VietQR cashier, receivables aging, quotes and fleet reconciliation. No server, data stays on your device.",
+  "url": "https://lightwren.com/projects/vn-sme-offline-tools/",
+  "codeRepository": "https://github.com/Tthanh2k6/vn-sme-offline-tools",
+  "programmingLanguage": "HTML",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/vn-sme-offline-tools">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>vn-sme-offline-tools</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>Nine single-file business tools that run in the browser</h1>
+      <p class="n-dek">Each tool is one HTML page with plain JavaScript. There is no server, build step or account, and your data stays on your device.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-business" aria-hidden="true"><svg><use href="#g-receipt"/></svg></span>The tool</p>
+      <h2 id="card-h">vn-sme-offline-tools</h2>
+      <p>Demos and templates for hộ kinh doanh and small companies. The README says to adapt the fields to your own business before relying on the numbers.</p>
+      <ul class="n-facts num">
+        <li><a href="https://tthanh2k6.github.io/vn-sme-offline-tools/">Live demo on GitHub Pages</a></li>
+        <li><a href="https://github.com/Tthanh2k6/vn-sme-offline-tools/blob/main/LICENSE">Code MIT, fonts SIL OFL 1.1</a></li>
+        <li>Chrome, Edge or Firefox</li>
+      </ul>
+      <div class="n-card-cmd"><code>git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git</code><button type="button" data-track="copy install (hero card)" data-copy="git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/vn-sme-offline-tools">GitHub</a><a href="https://tthanh2k6.github.io/vn-sme-offline-tools/">Live demo</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">The nine tools</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">Example: the fleet reconciler</a></li>
+        <li><a href="#limits">Known gaps</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>These are nine single-page browser tools for Vietnamese small businesses: a VietQR cashier, receivables aging, quotes, fleet reconciliation and more. There is no server, and your data stays on your device. Each tool is a plain HTML file you can open from a folder.</p>
+    <p>The README is clear about the status: demos and templates. Names, tax IDs, phone numbers and bank accounts in the sample data are placeholders, so enter your own details before using the QR codes.</p>
+    <h2 id="how">The nine tools</h2>
+    <ul>
+      <li>VietQR cashier with voice alert: builds a VietQR per order, reads the amount aloud when a payment is confirmed, keeps a reconciliation ledger.</li>
+      <li>B2B receivables aging: imports CSV or TSV, buckets invoices by days overdue, prints an A4 confirmation letter with a VietQR, drafts Zalo reminders at 3 levels.</li>
+      <li>Wholesale and corporate gift quote builder: volume-tier discounts, VAT split between 8% and 10% lines, a deposit VietQR and a printable A4 quote.</li>
+      <li>Clinic and academy commission and installment tracker.</li>
+      <li>Import landed cost: allocates freight, insurance, port fees and duties to each line.</li>
+      <li>E-invoice XML and marketplace fee reconciler: reads .xml or .zip invoices, removes duplicates, flags tax-ID format issues, reconciles Shopee and TikTok Shop payouts.</li>
+      <li>Fleet fuel, toll and driver pay reconciler.</li>
+      <li>Year-end party check-in and lucky draw, using <code>crypto.getRandomValues</code>.</li>
+      <li>Nail salon booking page template, with name, address, hours and currency from URL parameters.</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>Open the <a href="https://tthanh2k6.github.io/vn-sme-offline-tools/">live demo</a>, or clone the repo and open <code>index.html</code> in Chrome, Edge or Firefox. Keep the folder structure, because the pages load fonts from <code>assets/fonts/</code>.</p><pre class="code"><code>git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git</code></pre>
+    <h2 id="options">Example: the fleet reconciler</h2>
+    <p><code>tools/fleet-reconciler.html</code> loads sample data for a distribution fleet. With that sample, the summary row shows 1.820 km driven and a fuel norm of 333,0 L against 375,2 L actually filled, which is 45,5 L over. VETC toll reconciliation comes to 1.767.000 đ, and driver pay is 5.192.771 đ after deducting excess fuel and wrong-route tolls.</p>
+    <p>You can import your own trip sheet from <code>.xlsx</code> or CSV. It reads <code>.xlsx</code> without a library, by unzipping the workbook with the browser's <code>DecompressionStream</code>. Exports are CSV with a UTF-8 BOM so Excel shows Vietnamese correctly, and printable pages use <code>@media print</code> for A4.</p>
+    <h2 id="limits">Known gaps</h2>
+    <ul>
+      <li>The Apps Script that would receive SePay or Casso payment notifications is not in the repository. Without it the cashier cannot see real bank transfers, and the voice alert runs only from the simulation buttons.</li>
+      <li>The party check-in badge is a decorative pattern, not a scannable QR code. Guests check in by typing the ticket code or with a keyboard-mode barcode scanner.</li>
+      <li>The nail salon booking form is not connected to anything. It only shows a confirmation popup.</li>
+      <li>The fleet reconciler rejects old <code>.xls</code> files. Save them as <code>.xlsx</code> or CSV first.</li>
+      <li>Three optional features use the network and stay off until configured: a Google Apps Script webhook, a published Google Sheets CSV price list, and the public <code>img.vietqr.io</code> QR image API.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/vn-sme-offline-tools">GitHub</a>. The README also lists a 41-second silent video tour.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/vn-sme-offline-tools/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Get the files</span>
+        <div class="n-card-cmd"><code>git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git</code><button type="button" data-track="copy vn-sme-offline-tools cmd (side)" data-copy="git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>9 tools, one HTML file each</li>
+        <li>no frameworks, no third-party scripts</li>
+        <li>last commit 10 Dec 2026</li>
+      </ul>
+      <p class="n-side-links"><a href="https://tthanh2k6.github.io/vn-sme-offline-tools/">Live demo</a><a href="https://github.com/Tthanh2k6/vn-sme-offline-tools#readme">README</a><a href="https://github.com/Tthanh2k6/vn-sme-offline-tools/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

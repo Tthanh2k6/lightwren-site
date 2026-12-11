@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cdp-share: One approved Chrome debugging connection for many tools · Lightwren</title>
+<meta name="description" content="A local daemon that lets chrome-devtools-mcp, Playwright and Puppeteer share one approved Chrome remote-debugging connection, so you click Allow once.">
+<link rel="canonical" href="https://lightwren.com/projects/cdp-share/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/cdp-share/">
+<meta property="og:title" content="cdp-share: One approved Chrome debugging connection for many tools">
+<meta property="og:description" content="A local daemon that lets chrome-devtools-mcp, Playwright and Puppeteer share one approved Chrome remote-debugging connection, so you click Allow once.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/cdp-share/#code",
+  "name": "cdp-share",
+  "description": "A local daemon that lets chrome-devtools-mcp, Playwright and Puppeteer share one approved Chrome remote-debugging connection, so you click Allow once.",
+  "url": "https://lightwren.com/projects/cdp-share/",
+  "codeRepository": "https://github.com/Tthanh2k6/cdp-share",
+  "programmingLanguage": "JavaScript",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.2.1"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/cdp-share">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>cdp-share 0.2.1</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>One approved Chrome debugging connection for many tools</h1>
+      <p class="n-dek">Chrome 144 and later asks you to click Allow for every new DevTools Protocol connection to your everyday Chrome. cdp-share keeps one approved connection open and gives each client its own sessions.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-agents" aria-hidden="true"><svg><use href="#g-link"/></svg></span>The tool</p>
+      <h2 id="card-h">cdp-share</h2>
+      <p>A local daemon for Node 20 or later with no runtime dependencies. Point chrome-devtools-mcp, Playwright or Puppeteer at it instead of at Chrome.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/cdp-share/tags">v0.2.1, 26 Nov 2026</a></li>
+        <li><a href="https://github.com/Tthanh2k6/cdp-share/blob/main/LICENSE">MIT license</a></li>
+        <li>Node 20 or later</li>
+      </ul>
+      <div class="n-card-cmd"><code>npx -y cdp-share</code><button type="button" data-track="copy install (hero card)" data-copy="npx -y cdp-share">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/cdp-share">GitHub</a><a href="https://github.com/Tthanh2k6/cdp-share#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What each client sees</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">Options worth knowing</a></li>
+        <li><a href="#limits">Limits and security</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>Chrome 144 and later shows an "Allow remote debugging" prompt for every new DevTools Protocol connection to your everyday Chrome. If an agent reconnects on every step, or you run two MCP servers against the same browser, you click Allow over and over. The two clients can also step on each other's sessions.</p>
+    <p>cdp-share is a local daemon. It holds one approved connection and hands each client its own CDP sessions. It needs Node 20 or later and Chrome with remote debugging turned on.</p>
+    <h2 id="how">What each client sees</h2>
+    <p>All clients see the same tabs. Each client's commands, events and one-time page setup (init scripts, auto-attach) stay separate from the others. A few details from the README:</p>
+    <ul>
+      <li><code>Browser.close</code> from a client is ignored, so a script that ends with <code>browser.close()</code> does not close your Chrome.</li>
+      <li>Browser contexts a client creates, for example <code>browser.newContext()</code> in Playwright, are closed when that client disconnects. Tabs in the default context stay open.</li>
+      <li>Commands still in flight when a client disconnects are dropped.</li>
+      <li>Anything that reads <code>/json/version</code> and opens <code>webSocketDebuggerUrl</code> should work the same way.</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>Open <code>chrome://inspect/#remote-debugging</code> in Chrome and turn on remote debugging. Then start the daemon and click Allow when Chrome asks:</p><pre class="code"><code>npx -y cdp-share</code></pre>
+    <p>It prints the address to use and goes to the background. Point your clients at <code>http://127.0.0.1:9333</code> instead of Chrome. For chrome-devtools-mcp, the MCP config looks like this:</p><pre class="code"><code>{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--browserUrl", "http://127.0.0.1:9333"]
+    }
+  }
+}</code></pre>
+    <p>Playwright uses <code>chromium.connectOverCDP('http://127.0.0.1:9333')</code> and Puppeteer uses <code>puppeteer.connect({ browserURL: 'http://127.0.0.1:9333' })</code>. <code>npx cdp-share status</code> prints the upstream state and the connected clients as JSON, and <code>npx cdp-share stop</code> stops the daemon.</p>
+    <h2 id="options">Options worth knowing</h2>
+    <ul>
+      <li><code>--token auto</code> generates a token and requires it on every connection. The README recommends it, because without a token any program on the machine that can reach the port gets the approved connection.</li>
+      <li><code>--log audit.jsonl</code> writes one JSON line per connect, disconnect and command. Command parameters are not logged, so typed text and passwords stay out of the file.</li>
+      <li><code>--include-url</code> and <code>--exclude-url</code> take a regex and hide matching tabs from clients.</li>
+      <li><code>--no-focus</code> opens new tabs in the background and answers focus commands without bringing Chrome to the front.</li>
+      <li><code>--chrome http://127.0.0.1:9222</code> connects to a Chrome started the old way, with <code>--remote-debugging-port=9222</code>.</li>
+    </ul>
+    <p>Every option also has an environment variable, such as <code>CDP_SHARE_PORT</code> or <code>CDP_SHARE_TOKEN</code>. From Node, <code>startCdpShare()</code> starts the same daemon in code.</p>
+    <h2 id="limits">Limits and security</h2>
+    <p>Remote debugging gives full control of the browser, including every site you are signed in to. The README says cdp-share does not make that safer by itself. It listens on <code>127.0.0.1</code> only and rejects requests with a foreign <code>Host</code> header or a web page <code>Origin</code>.</p>
+    <ul>
+      <li>With a token set, <code>--browserUrl</code> cannot send it, so use the printed ws URL with <code>--wsEndpoint</code>.</li>
+      <li>The token is stored in plain text in <code>~/.cdp-share/&lt;port&gt;.json</code>. Any process running as your user can read it.</li>
+      <li>The URL filter checks a tab's URL only. A client already attached to a tab stays attached if the tab later navigates to a hidden URL.</li>
+      <li>An init script registered by one client can miss the first moments of a tab that another client created.</li>
+      <li>Against a real, signed-in Chrome profile it has only been tried on Windows 11 so far. The README asks for reports from other systems.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>cdp-share started as the keep-alive bridge inside <a href="https://browser.lightwren.com/">turbo-browser-mcp</a>, my browser MCP server. Source, issues and the release list are on <a href="https://github.com/Tthanh2k6/cdp-share">GitHub</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/cdp-share/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Start the daemon</span>
+        <div class="n-card-cmd"><code>npx -y cdp-share</code><button type="button" data-track="copy cdp-share cmd (side)" data-copy="npx -y cdp-share">Copy</button></div>
+        <span>Check it</span>
+        <div class="n-card-cmd"><code>npx cdp-share status</code><button type="button" data-track="copy cdp-share cmd (side)" data-copy="npx cdp-share status">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>tested on Chrome 157 with remote debugging on</li>
+        <li>one Allow click, then 3 Playwright, 2 Puppeteer and 2 chrome-devtools-mcp connections</li>
+        <li>CI on Linux, macOS and Windows, Node 20 and 22</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/cdp-share#readme">README</a><a href="https://www.npmjs.com/package/cdp-share">npm</a><a href="https://github.com/Tthanh2k6/cdp-share/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

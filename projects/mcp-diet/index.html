@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-diet: See what your agent loads before you type anything · Lightwren</title>
+<meta name="description" content="A local CLI that measures the tokens your coding agent loads at session start: MCP tool schemas, skill frontmatter and always-loaded rule files.">
+<link rel="canonical" href="https://lightwren.com/projects/mcp-diet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/mcp-diet/">
+<meta property="og:title" content="mcp-diet: See what your agent loads before you type anything">
+<meta property="og:description" content="A local CLI that measures the tokens your coding agent loads at session start: MCP tool schemas, skill frontmatter and always-loaded rule files.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/mcp-diet/#code",
+  "name": "mcp-diet",
+  "description": "A local CLI that measures the tokens your coding agent loads at session start: MCP tool schemas, skill frontmatter and always-loaded rule files.",
+  "url": "https://lightwren.com/projects/mcp-diet/",
+  "codeRepository": "https://github.com/Tthanh2k6/mcp-diet",
+  "programmingLanguage": "JavaScript",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.2.0"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/mcp-diet">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>mcp-diet 0.2.0</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>See what your agent loads before you type anything</h1>
+      <p class="n-dek">Coding agents load skills, MCP tool schemas and global rule files into the context window before your first prompt. mcp-diet adds that up from your local configs and tells you when it gets heavy.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-agents" aria-hidden="true"><svg><use href="#g-gauge"/></svg></span>The tool</p>
+      <h2 id="card-h">mcp-diet</h2>
+      <p>A Node CLI with no dependencies. It reads Claude Code, Antigravity/Gemini and Codex configs on your machine and never runs your MCP servers.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/mcp-diet/blob/main/package.json">v0.2.0 (package.json)</a></li>
+        <li><a href="https://github.com/Tthanh2k6/mcp-diet/blob/main/LICENSE">MIT license</a></li>
+        <li>Node.js 20 or newer</li>
+      </ul>
+      <div class="n-card-cmd"><code>npx mcp-diet audit</code><button type="button" data-track="copy install (hero card)" data-copy="npx mcp-diet audit">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/mcp-diet">GitHub</a><a href="https://github.com/Tthanh2k6/mcp-diet#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What it checks</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">Examples</a></li>
+        <li><a href="#limits">Secret safety and limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>Active skill frontmatter, enabled MCP tool schemas and global rule files all count against the context window before you say a word. Nobody sees that cost, because it sits in config files spread over several folders. mcp-diet measures it locally.</p>
+    <p>The README example shows the shape of the result: a session-start footprint of about 28,838 tokens on one machine, with two rule files over the 15 KB limit. Those numbers come from that example run, not from a benchmark.</p>
+    <h2 id="how">What it checks</h2>
+    <p>It auto-discovers local configs for Claude Code, Antigravity/Gemini, Codex and <code>~/.agents/skills</code>, then reports on four things:</p>
+    <ul>
+      <li>active skills per agent, with an estimate of the frontmatter tokens loaded at session start</li>
+      <li>enabled and disabled MCP servers, with a warning when several servers of one category are on together (browser, database, search, memory, git, desktop)</li>
+      <li>always-loaded rule files, in KB and estimated tokens, against a threshold (default 15 KB)</li>
+      <li>executable scripts (<code>.ps1</code>, <code>.sh</code>, <code>.bat</code>, <code>.cmd</code>, <code>.exe</code>, <code>.vbs</code>) inside active skill folders, to help audit trust boundaries and prompt-injection surfaces</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>It needs Node.js 20 or newer. From a local clone, use <code>node bin/mcp-diet.mjs audit</code>.</p><pre class="code"><code>npx mcp-diet audit</code></pre>
+    <p>The output has three parts: active skills, MCP servers and category overlaps, and rule file sizes, followed by a summary with the estimated session-start footprint.</p>
+    <h2 id="options">Examples</h2>
+    <p>Fail a CI job or a session-start check when the setup gets too heavy:</p><pre class="code"><code>npx mcp-diet audit --strict --skills-max 16 --rules-max-kb 15</code></pre>
+    <p><code>--strict</code> exits with code 1 when active skills exceed <code>--skills-max</code>, a rule file exceeds <code>--rules-max-kb</code>, or several MCP servers of the same category are enabled at once.</p><pre class="code"><code>npx mcp-diet audit --strict --fail-on-scripts</code></pre>
+    <p>This variant also fails when an active skill folder contains shell or batch scripts. For a machine-readable report, add <code>--json</code>. <code>--config-dir</code> and <code>--workspace-dir</code> point the scan at another home directory or a workspace with local <code>CLAUDE.md</code> or <code>GEMINI.md</code> files.</p>
+    <h2 id="limits">Secret safety and limits</h2>
+    <p>mcp-diet never executes MCP servers and never prints environment variable values. Any <code>env</code> block in <code>.claude.json</code>, <code>mcp_config.json</code> or <code>config.toml</code> is dropped during parsing, and only the number of configured keys is recorded. Sensitive command-line arguments such as <code>--api-key</code>, <code>--token</code>, connection strings and common token prefixes are replaced with <code>[REDACTED]</code>.</p>
+    <p>Token counts are estimates. The README's output labels them "est." and shows them with a "~".</p>
+    <h2 id="links">Links</h2>
+    <p>Source, issues and the test suite are on <a href="https://github.com/Tthanh2k6/mcp-diet">GitHub</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/mcp-diet/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Run the audit</span>
+        <div class="n-card-cmd"><code>npx mcp-diet audit</code><button type="button" data-track="copy mcp-diet cmd (side)" data-copy="npx mcp-diet audit">Copy</button></div>
+        <span>Use it as a check</span>
+        <div class="n-card-cmd"><code>npx mcp-diet audit --strict</code><button type="button" data-track="copy mcp-diet cmd (side)" data-copy="npx mcp-diet audit --strict">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>reads configs locally</li>
+        <li>env values are dropped, only a key count is kept</li>
+        <li>run the test suite with npm test</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/mcp-diet#readme">README</a><a href="https://www.npmjs.com/package/mcp-diet">npm</a><a href="https://github.com/Tthanh2k6/mcp-diet/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>

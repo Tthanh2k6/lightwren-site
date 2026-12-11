@@ -14,15 +14,15 @@ CATS = [
 
 # (category, name, url, one line, tags, glyph)
 TOOLS = [
-    ("agents", "cdp-share", GH + "cdp-share", "Lets several tools share one approved Chrome debugging connection instead of each opening their own.", "npm", "link"),
-    ("agents", "mcp-diet", GH + "mcp-diet", "Shows how much of an agent's context goes to tools and skills before you type anything. Written after finding 1,587 skills loaded on every prompt.", "npm · CLI", "gauge"),
-    ("agents", "turbo-desktop", GH + "turbo-desktop", "Drives Windows apps through UI Automation and OCR instead of sending screenshots.", "MCP · Python", "window"),
-    ("agents", "turbo-android", GH + "turbo-android", "Drives an Android phone over ADB without root, with deny zones for banking and password screens.", "MCP · Node", "phone"),
-    ("security", "supabase-rls-plugin", GH + "supabase-rls-plugin", "Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server.", "Cursor", "plug"),
-    ("security", "supabase-multitenant-rls", GH + "supabase-multitenant-rls", "Reference migration and tests for tenant isolation on a shared Postgres schema.", "SQL · tests", "layers"),
-    ("automation", "n8n-vn-sme-pack", GH + "n8n-vn-sme-pack", "n8n workflows for Vietnamese shops, plus an audit script that flags workflows with no error handling.", "n8n", "flow"),
-    ("automation", "n8n-retry-after", GH + "n8n-retry-after", "Handles HTTP Retry-After in n8n: an importable retry loop, a Code node snippet and plain JS with tests.", "n8n · JS", "retry"),
-    ("business", "vn-sme-offline-tools", "https://tthanh2k6.github.io/vn-sme-offline-tools/", "VietQR, debt aging, quotes and fuel reconciliation, each in a single HTML file with no server.", "HTML", "receipt"),
+    ("agents", "cdp-share", "/projects/cdp-share/", "Lets several tools share one approved Chrome debugging connection instead of each opening their own.", "npm", "link"),
+    ("agents", "mcp-diet", "/projects/mcp-diet/", "Shows how much of an agent's context goes to tools and skills before you type anything. Written after finding 1,587 skills loaded on every prompt.", "npm · CLI", "gauge"),
+    ("agents", "turbo-desktop", "/projects/turbo-desktop/", "Drives Windows apps through UI Automation and OCR instead of sending screenshots.", "MCP · Python", "window"),
+    ("agents", "turbo-android", "/projects/turbo-android/", "Drives an Android phone over ADB without root, with deny zones for banking and password screens.", "MCP · Node", "phone"),
+    ("security", "supabase-rls-plugin", "/projects/supabase-rls-plugin/", "Cursor plugin with Supabase RLS rules, a quick-check skill and a read-only MCP server.", "Cursor", "plug"),
+    ("security", "supabase-multitenant-rls", "/projects/supabase-multitenant-rls/", "Reference migration and tests for tenant isolation on a shared Postgres schema.", "SQL · tests", "layers"),
+    ("automation", "n8n-vn-sme-pack", "/projects/n8n-vn-sme-pack/", "n8n workflows for Vietnamese shops, plus an audit script that flags workflows with no error handling.", "n8n", "flow"),
+    ("automation", "n8n-retry-after", "/projects/n8n-retry-after/", "Handles HTTP Retry-After in n8n: an importable retry loop, a Code node snippet and plain JS with tests.", "n8n · JS", "retry"),
+    ("business", "vn-sme-offline-tools", "/projects/vn-sme-offline-tools/", "VietQR, debt aging, quotes and fuel reconciliation, each in a single HTML file with no server.", "HTML", "receipt"),
 ]
 
 SHORT = {'cdp-share': 'One Chrome debug port, many tools', 'mcp-diet': 'Counts what agents load before you type', 'turbo-desktop': 'Drives Windows apps through UI Automation', 'turbo-android': 'Drives Android over ADB, no root', 'remote-contract-jobs': 'Remote dev jobs with blockers filtered out', 'chatbot-eval-harness': 'QA tests and evals for docs chatbots', 'supabase-rls-plugin': 'RLS rules and checks inside Cursor', 'supabase-multitenant-rls': 'Tenant isolation migration, with tests', 'n8n-vn-sme-pack': 'n8n workflows for Vietnamese shops', 'n8n-retry-after': 'Retry-After handling for n8n', 'n8n-lead-followup-drafts': 'AI follow-ups saved as Gmail drafts', 'web-scraping-showcase': 'Scraping and hidden API examples', 'market-data-pipeline': 'Market data into Supabase on a schedule', 'ai-automation-and-rag-toolkit': 'Hybrid RAG, FastAPI and Apps Script samples', 'discord-membership-bot': 'Paid Discord roles synced with Stripe', 'Apify Actors (5)': 'Scrapers and enrichers on Apify', 'rn-upgrade-check': 'Flags risky React Native libraries', 'expo-build-doctor': 'Pre-flight check before Expo builds', 'expo-upgrade-casebook': 'Expo SDK 49 to 58, every error logged', 'GiuThongBao': 'On-time push notifications on Xiaomi', 'GhiChu': 'Notes app with an encrypted vault', 'moto-nav': 'Bike navigation on a small ESP32 screen', 'vn-sme-offline-tools': 'Shop tools in single HTML files', 'DiemDanhQR': 'QR attendance into Google Sheets', 'AI_Lab': 'Browser games that show game AI at work'}

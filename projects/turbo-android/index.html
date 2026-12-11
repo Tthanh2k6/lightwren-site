@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>turbo-android: Let an agent use an Android phone over adb, no root · Lightwren</title>
+<meta name="description" content="A zero-dependency Node MCP server that lets an AI agent read an Android screen, tap, type (Vietnamese included) and open apps over adb, with banking and password apps blocked.">
+<link rel="canonical" href="https://lightwren.com/projects/turbo-android/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Tran Trung Thanh">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lightwren.com/projects/turbo-android/">
+<meta property="og:title" content="turbo-android: Let an agent use an Android phone over adb, no root">
+<meta property="og:description" content="A zero-dependency Node MCP server that lets an AI agent read an Android screen, tap, type (Vietnamese included) and open apps over adb, with banking and password apps blocked.">
+<meta property="og:image" content="https://lightwren.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://lightwren.com/projects/turbo-android/#code",
+  "name": "turbo-android",
+  "description": "A zero-dependency Node MCP server that lets an AI agent read an Android screen, tap, type (Vietnamese included) and open apps over adb, with banking and password apps blocked.",
+  "url": "https://lightwren.com/projects/turbo-android/",
+  "codeRepository": "https://github.com/Tthanh2k6/turbo-android",
+  "programmingLanguage": "JavaScript",
+  "author": {
+    "@id": "https://lightwren.com/#thanh"
+  },
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.1.0"
+}
+</script>
+</head>
+<body class="note-page">
+<a class="skip" href="#text">Skip to the article</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="g-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol></defs></svg>
+<header class="n-top">
+  <a class="brand" href="/" aria-label="Lightwren home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="https://github.com/Tthanh2k6/turbo-android">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="n-head">
+    <div class="n-title">
+      <p class="n-eyebrow"><span>turbo-android 0.1.0</span><time datetime="2026-12-11">11 Dec 2026</time></p>
+      <h1>Let an agent use an Android phone over adb, no root</h1>
+      <p class="n-dek">The agent reads the accessibility tree, taps and types through adb. Banking apps, e-wallets and password managers are refused at the code level.</p>
+      <p class="n-by">Tran Trung Thanh · developer in Vietnam</p>
+    </div>
+
+    <aside class="n-card" aria-labelledby="card-h">
+      <p class="n-card-k"><span class="tile c-agents" aria-hidden="true"><svg><use href="#g-phone"/></svg></span>The tool</p>
+      <h2 id="card-h">turbo-android</h2>
+      <p>An MCP server for Node 20 or newer and adb. It works on Windows, macOS and Linux, with USB or Wireless debugging turned on.</p>
+      <ul class="n-facts num">
+        <li><a href="https://github.com/Tthanh2k6/turbo-android/tags">v0.1.0, 26 Nov 2026</a></li>
+        <li><a href="https://github.com/Tthanh2k6/turbo-android/blob/main/LICENSE">MIT license</a></li>
+        <li>Node 20 or newer, adb</li>
+      </ul>
+      <div class="n-card-cmd"><code>claude mcp add turbo-android -- npx -y turbo-android-mcp</code><button type="button" data-track="copy install (hero card)" data-copy="claude mcp add turbo-android -- npx -y turbo-android-mcp">Copy</button></div>
+      <p class="n-card-links"><a href="https://github.com/Tthanh2k6/turbo-android">GitHub</a><a href="https://github.com/Tthanh2k6/turbo-android#readme">README</a></p>
+    </aside>
+  </div>
+
+  <div class="n-wrap">
+  <aside class="n-toc" aria-label="On this page">
+    <div class="n-stick">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">The problem it solves</a></li>
+        <li><a href="#how">What it does</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#options">Settings and tools</a></li>
+        <li><a href="#limits">Safety boundaries and limits</a></li>
+        <li><a href="#links">Links</a></li>
+      </ol>
+    </div>
+  </aside>
+  <div class="n-main">
+  <article id="text" class="n-body">
+    <h2 id="problem">The problem it solves</h2>
+    <p>An AI coding agent needs a way to read an Android screen, tap, type and open apps, and you may not want it near your banking or password apps. turbo-android lets it do that over <code>adb</code>, with no root, and blocks those apps.</p>
+    <p>It is a zero-dependency Node.js MCP server. Over <code>adb</code> it exposes 12 screen and app tools and hides the 7 root tools, so the model does not spend context on commands it cannot call.</p>
+    <h2 id="how">What it does</h2>
+    <ul>
+      <li><code>ui_tree</code> dumps the accessibility hierarchy with <code>uiautomator dump --windows</code>, strips system bars and lists clickable or text nodes with center coordinates, capped at 6,000 characters. <code>onlyChanged: true</code> returns a <code>+</code>, <code>~</code>, <code>-</code> diff against the previous snapshot.</li>
+      <li><code>tap</code>, <code>type_text</code> and <code>batch_actions</code> accept an <code>index</code>, <code>text</code> or <code>id</code> from the latest tree.</li>
+      <li>ASCII text goes through <code>input text</code>. Accented Vietnamese, CJK and emoji are sent as Base64 broadcasts to a companion service, <code>TurboImeService</code>, which restores your previous keyboard afterwards.</li>
+      <li>A CDP bridge on port 9333 finds Chrome, Brave and WebView debugging sockets and forwards them to <a href="https://github.com/Tthanh2k6/turbo-browser-mcp">turbo-browser-mcp</a>, since browsers often show an empty tree to <code>uiautomator</code>.</li>
+    </ul>
+    <h2 id="start">Quick start</h2>
+    <p>Turn on USB or Wireless debugging on the device and make sure <code>adb</code> works. Then register the server:</p><pre class="code"><code>claude mcp add turbo-android -- npx -y turbo-android-mcp</code></pre>
+    <p>For clients that read an <code>mcpServers</code> JSON file (Cursor, Claude Desktop, Antigravity):</p><pre class="code"><code>{
+  "mcpServers": {
+    "turbo-android": {
+      "command": "npx",
+      "args": ["-y", "turbo-android-mcp"],
+      "env": { "TURBO_ANDROID_ADB": "adb", "TURBO_ANDROID_SERIAL": "", "TURBO_ANDROID_LANG": "en" }
+    }
+  }
+}</code></pre>
+    <h2 id="options">Settings and tools</h2>
+    <ul>
+      <li><code>TURBO_ANDROID_ADB</code> sets the adb binary, default <code>adb</code>.</li>
+      <li><code>TURBO_ANDROID_SERIAL</code> picks the device when several are connected.</li>
+      <li><code>TURBO_ANDROID_LANG</code> is <code>en</code> or <code>vi</code> for tool output and errors.</li>
+      <li><code>screenshot</code> returns a PNG, downscaled to 1024 pixels on the long side by default when Python and Pillow are available.</li>
+      <li><code>batch_actions</code> runs several steps (<code>tap</code>, <code>type_text</code>, <code>swipe</code>, <code>key</code>, <code>wait</code>, <code>open_app</code>, <code>open_settings</code>, <code>ui_tree</code>) in one call.</li>
+    </ul>
+    <h2 id="limits">Safety boundaries and limits</h2>
+    <p>Deny zones apply to every screen read, tap, swipe, text input, app launch and CDP attach. They cover banking and e-wallet apps (<code>momo</code>, <code>zalopay</code>, <code>vnpay</code>, <code>shopeepay</code>, <code>paypal</code>, <code>vcb</code>, <code>techcombank</code>, <code>mbbank</code>, <code>bidv</code>, <code>vietinbank</code>), VNeID, password managers and the KernelSU root manager.</p>
+    <ul>
+      <li>Nodes marked as password fields are masked, and <code>type_text</code> refuses to run when a password field is focused. You type credentials yourself.</li>
+      <li>The audit log is chained with SHA-256 and redacts Bearer tokens, URL token parameters, JWTs and long hex secrets.</li>
+      <li>The repo also holds an on-device daemon and a Kotlin control app for rooted tablets with a Debian chroot. The README calls that advanced mode. The 7 root tools only appear there, and mutating ones ask for approval on the Android screen.</li>
+    </ul>
+    <h2 id="links">Links</h2>
+    <p>Source and issues are on <a href="https://github.com/Tthanh2k6/turbo-android">GitHub</a>. For the Windows version of the same approach, see <a href="/projects/turbo-desktop/">turbo-desktop</a>.</p>
+  </article>
+
+  <section class="n-end" aria-labelledby="end-h">
+    <h2 id="end-h" class="sr">About the author</h2>
+    <p>I'm Tran Trung Thanh. I build tools for people who work with AI agents, and I check the apps those agents build. A problem with this tool: <a href="https://github.com/Tthanh2k6/turbo-android/issues">open a GitHub issue</a> or write to <a href="mailto:hello@lightwren.com">hello@lightwren.com</a>.</p>
+    <p><a class="n-home" href="/projects/">All nine projects →</a></p>
+    <p><a href="/">More on lightwren.com</a></p>
+  </section>
+  </div>
+  <aside class="n-side" aria-label="Run it yourself">
+    <div class="n-stick">
+      <p>Run it yourself</p>
+      <div class="n-side-box">
+        <span>Install for Claude Code</span>
+        <div class="n-card-cmd"><code>claude mcp add turbo-android -- npx -y turbo-android-mcp</code><button type="button" data-track="copy turbo-android cmd (side)" data-copy="claude mcp add turbo-android -- npx -y turbo-android-mcp">Copy</button></div>
+        <span>Run the tests from source</span>
+        <div class="n-card-cmd"><code>node --test test/*.test.mjs</code><button type="button" data-track="copy turbo-android cmd (side)" data-copy="node --test test/*.test.mjs">Copy</button></div>
+      </div>
+      <p>What the repo says</p>
+      <ul class="n-side-facts">
+        <li>12 screen and app tools over adb</li>
+        <li>7 root tools hidden from tools/list</li>
+        <li>no root needed in adb mode</li>
+      </ul>
+      <p class="n-side-links"><a href="https://github.com/Tthanh2k6/turbo-android#readme">README</a><a href="https://github.com/Tthanh2k6/turbo-browser-mcp">turbo-browser-mcp</a><a href="https://github.com/Tthanh2k6/turbo-android/issues">Report a problem</a></p>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="n-foot">
+  <a href="/privacy/">Privacy</a>
+  <p>© 2026 Tran Trung Thanh. I use AI tools for code and first drafts, and I check what goes out.</p>
+  <a href="https://github.com/Tthanh2k6/lightwren-site">Source of this page</a>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+const links = [...document.querySelectorAll('.n-toc li a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '0px 0px -70% 0px' });
+links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+</script>
+<script defer src="/t.js?v=00d18665"></script>
+</body>
+</html>
