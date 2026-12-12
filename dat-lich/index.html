@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang đặt lịch cho tiệm nail, spa, sân cầu lông, phòng khám · Lightwren</title>
+<meta name="description" content="Khách tự chọn dịch vụ và giờ, lịch hiện ngay trong sổ của tiệm. Đặt thử ngay trên trang. Làm trọn gói từ 1.500.000đ, không thu phí hằng năm.">
+<link rel="canonical" href="https://lightwren.com/dat-lich/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f1f3ef">
+<meta name="author" content="Trần Trung Thành">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://lightwren.com/dat-lich/">
+<meta property="og:title" content="Khách tự đặt giờ, sổ của tiệm hiện ngay">
+<meta property="og:description" content="Trang đặt lịch cho tiệm nail, spa, sân cầu lông, phòng khám. Đặt thử ngay trên trang, làm trọn gói từ 1.500.000đ.">
+<meta property="og:image" content="https://lightwren.com/dat-lich/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/vi/vi.css?v=20261212g">
+<link rel="stylesheet" href="/dat-lich/form.css?v=1">
+<link rel="stylesheet" href="/dat-lich/dl.css?v=1">
+<script>if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.documentElement.classList.add('touch', 'tu-dat');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Trang đặt lịch online","serviceType":"Làm trang cho khách tự đặt lịch","areaServed":"VN","url":"https://lightwren.com/dat-lich/","provider":{"@type":"ProfessionalService","name":"Lightwren","url":"https://lightwren.com/","telephone":"+84372131320"},"offers":[{"@type":"Offer","name":"Cơ bản","price":"1500000","priceCurrency":"VND"},{"@type":"Offer","name":"Nâng cao","price":"2500000","priceCurrency":"VND"},{"@type":"Offer","name":"Trọn bộ","price":"3900000","priceCurrency":"VND"}]}
+</script>
+</head>
+<body class="note-page vi-page dl-page" data-k="nail">
+<a class="skip" href="#main">Chuyển tới nội dung</a>
+<header class="n-top">
+  <a class="brand" href="/vi/" aria-label="Lightwren, trang dịch vụ">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Trang">
+    <a href="#gia">Bảng giá</a>
+    <a class="hide-s" href="#hoi">Hỏi đáp</a>
+    <a class="zl" href="https://zalo.me/0372131320" data-track="dl zalo top">Nhắn Zalo</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="quyen" id="demo" aria-label="Sổ hẹn chạy thử">
+    <div class="tabs" role="group" aria-label="Xem sổ của ngành khác">
+      <button type="button" class="tab" data-k="nail" aria-pressed="true" data-track="dl tab nail">Nail, spa</button>
+      <button type="button" class="tab" data-k="san" aria-pressed="false" data-track="dl tab san">Cầu lông</button>
+      <button type="button" class="tab" data-k="kham" aria-pressed="false" data-track="dl tab kham">Phòng khám</button>
+      <button type="button" class="tab" data-k="lop" aria-pressed="false" data-track="dl tab lop">Lớp học thử</button>
+    </div>
+    <div class="trang">
+      <div class="trai">
+        <h1>Khách tự đặt giờ,<br> sổ của tiệm hiện ngay</h1>
+        <p class="dek"><span class="khi-qr">Anh/chị quét mã, chọn giờ như một khách hàng, rồi nhìn sang trang sổ bên cạnh.</span><span class="khi-form">Đặt thử như một khách hàng, rồi xem trang sổ của tiệm.</span></p>
+        <div class="ma khi-qr">
+          <svg id="qr" viewBox="0 0 41 41" role="img" aria-label="Mã QR mở trang đặt lịch thử"></svg>
+          <p id="say" role="status">Mở camera điện thoại, quét mã này để đặt thử.</p>
+        </div>
+        <div id="khach" class="khi-form"></div>
+        <noscript><p>Bản thử cần JavaScript. Anh/chị nhắn Zalo 0372 131 320, em gửi bản xem trước.</p></noscript>
+        <div class="phu">
+          <button type="button" id="doi" data-track="dl doi ma form">Đặt thử ngay trên máy này</button>
+        </div>
+        <p class="mua"><a class="zbtn" href="https://zalo.me/0372131320" data-track="dl zalo hero">Nhắn Zalo 0372 131 320</a><a class="plain" href="#gia">Trọn gói từ 1.500.000đ</a></p>
+      </div>
+      <div class="phai">
+        <div class="ngay">
+          <span class="so-d" id="so-d" aria-hidden="true">&nbsp;</span>
+          <p><b id="so-w">&nbsp;</b><span id="so-m">&nbsp;</span></p>
+          <h2><span id="so-ten">Sổ của tiệm</span><small id="so-dem">&nbsp;</small></h2>
+        </div>
+        <div class="gio" id="gio"></div>
+        <p class="chan"><span>Tên có sẵn trong sổ là mẫu. Lịch thử tự ẩn sau 24 giờ.</span><button type="button" id="tiep" hidden data-track="dl chay tiep">Bản thử đang nghỉ, bấm để chạy tiếp</button><button type="button" id="moi" data-track="dl moi ban">Nhờ người khác đặt thử</button></p>
+        <p class="mua duoi"><a class="zbtn" href="https://zalo.me/0372131320" data-track="dl zalo hero">Nhắn Zalo</a><a class="plain" href="#gia">Trọn gói từ 1.500.000đ</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vi-sec" aria-labelledby="khac-h">
+    <h2 id="khac-h">Bản thử này khác gì bản làm cho tiệm</h2>
+    <table class="khac">
+      <thead><tr><td></td><th scope="col">Bản thử</th><th scope="col">Bản làm cho anh/chị</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dịch vụ, giờ mở cửa</th><td>Mẫu</td><td>Theo tiệm của anh/chị</td></tr>
+        <tr><th scope="row">Khách để lại</th><td>Không hỏi số điện thoại</td><td>Số điện thoại, để anh/chị gọi lại khi cần</td></tr>
+        <tr><th scope="row">Lịch mới</th><td>Hiện trong sổ trên trang này</td><td>Báo về Zalo hoặc email ở cả 3 gói. Sổ quản lý lịch có trong gói Trọn bộ</td></tr>
+        <tr><th scope="row">Hai khách chọn một giờ</th><td>Người sau bị từ chối và được mời giờ khác</td><td>Chặn trùng giờ từ gói Nâng cao</td></tr>
+        <tr><th scope="row">Khách chọn thợ</th><td>Có</td><td>Từ gói Nâng cao</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="vi-sec" id="gia" aria-labelledby="gia-h">
+    <h2 id="gia-h">Trả một lần, không thu phí hằng năm</h2>
+    <div class="goi3">
+      <div class="goi">
+        <h3>Cơ bản</h3>
+        <p class="ai">Anh/chị nhận tin rồi tự xếp giờ</p>
+        <p class="tp">1.500.000đ</p>
+        <p class="uudai">Lần đầu giảm 600.000đ</p>
+        <p class="sau">Lần sau 2.100.000đ</p>
+        <p class="han">Xong trong 3–4 ngày</p>
+        <ul>
+          <li>Khách chọn dịch vụ, ngày giờ, để lại số điện thoại</li>
+          <li>Lịch mới báo về Zalo hoặc email của anh/chị</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Cơ bản 1.500.000đ" data-track="dl chon co ban">Chọn gói Cơ bản</a>
+      </div>
+      <div class="goi">
+        <h3>Nâng cao</h3>
+        <p class="ai">Tiệm có nhiều thợ, hay bị trùng giờ</p>
+        <p class="tp">2.500.000đ</p>
+        <p class="uudai">Lần đầu giảm 1.000.000đ</p>
+        <p class="sau">Lần sau 3.500.000đ</p>
+        <p class="han">Xong trong 5–6 ngày</p>
+        <ul>
+          <li>Mọi thứ trong gói Cơ bản</li>
+          <li>Khách chọn thợ</li>
+          <li>Chặn trùng giờ</li>
+          <li>Email nhắc lịch cho khách trước 1 ngày</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Nâng cao 2.500.000đ" data-track="dl chon nang cao">Chọn gói Nâng cao</a>
+      </div>
+      <div class="goi">
+        <h3>Trọn bộ</h3>
+        <p class="ai">Có sổ quản lý lịch như bản thử</p>
+        <p class="tp">3.900.000đ</p>
+        <p class="uudai">Lần đầu giảm 1.600.000đ</p>
+        <p class="sau">Lần sau 5.500.000đ</p>
+        <p class="han">Xong trong 7–10 ngày</p>
+        <ul>
+          <li>Mọi thứ trong gói Nâng cao</li>
+          <li>Trang quản lý lịch cho chủ tiệm</li>
+          <li>Hiện mã QR chuyển khoản để khách cọc</li>
+          <li>Xem khách nào quay lại, bao nhiêu lần</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Trọn bộ 3.900.000đ" data-track="dl chon tron bo">Chọn gói Trọn bộ</a>
+      </div>
+    </div>
+    <p class="chep">Bấm chọn gói thì trang chép sẵn một tin nhắn, anh/chị dán vào Zalo rồi điền thêm.</p>
+    <dl class="dk">
+      <div><dt>Cọc 50% khi bắt đầu</dt><dd>Phần còn lại trả khi bàn giao và anh/chị dùng thử thấy ổn.</dd></div>
+      <div><dt>Bảo hành 3 tháng</dt><dd>Áp dụng cho cả 3 gói.</dd></div>
+      <div><dt>Giá lần sau</dt><dd>Tính khi anh/chị làm thêm trang, nâng gói hoặc làm lại.</dd></div>
+    </dl>
+  </section>
+
+  <section class="vi-sec" id="hoi" aria-labelledby="faq-h">
+    <h2 id="faq-h">Câu hỏi hay gặp</h2>
+    <div class="vi-faq">
+      <details><summary>Khách có phải cài app không?</summary><p>Không. Khách mở link bằng trình duyệt trên điện thoại. Anh/chị dán link vào fanpage, TikTok, hoặc in mã QR để ở quầy.</p></details>
+      <details><summary>Khách gọi điện hoặc nhắn tin đặt thì sao?</summary><p>Anh/chị hoặc nhân viên mở đúng link đó đặt giúp khách. Làm vậy thì giờ đó được giữ chung một chỗ với lịch khách tự đặt.</p></details>
+      <details><summary>Khách đặt rồi không tới thì sao?</summary><p>Không trang nào ép được khách tới. Gói Nâng cao gửi email nhắc khách trước 1 ngày, gói Trọn bộ hiện thêm mã QR để khách chuyển khoản cọc.</p></details>
+      <details><summary>Sao không dùng app đặt lịch có sẵn?</summary><p>Nếu app có sẵn hợp với tiệm thì anh/chị cứ dùng. Bên em hợp với người muốn trả một lần, muốn trang theo đúng dịch vụ của mình và có người làm sẵn cho.</p></details>
+      <details><summary>Thông tin đặt thử có bị lưu không?</summary><p>Trang lưu giờ đã chọn, loại máy và tên nếu anh/chị tự ghi, chỉ hiện trong đúng bản thử đó. Quá 24 giờ thì không hiện nữa và bị xoá ở lượt đặt thử kế tiếp.</p></details>
+    </div>
+  </section>
+
+  <section class="vi-sec vi-final" aria-labelledby="cta-h">
+    <h2 id="cta-h">Nhắn em tiệm làm dịch vụ gì và có mấy thợ</h2>
+    <a class="zbtn" href="https://zalo.me/0372131320" data-track="dl zalo final">Nhắn Zalo 0372 131 320</a>
+  </section>
+</main>
+
+<footer class="n-foot">
+  <p><a href="/vi/">Dịch vụ khác</a> · <a href="/privacy/">Quyền riêng tư</a></p>
+  <p>Trần Trung Thành · TP. Hồ Chí Minh · <a href="mailto:hello@lightwren.com">hello@lightwren.com</a></p>
+</footer>
+<a class="zfloat" href="https://zalo.me/0372131320" aria-label="Nhắn Zalo 0372 131 320" data-track="dl zalo float">Nhắn Zalo</a>
+<script defer src="/diem-danh/qr.js?v=1"></script>
+<script type="module" src="/dat-lich/dl.js?v=1"></script>
+<script defer src="/t.js?v=e1380456"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đặt lịch thử · Lightwren</title>
+<meta name="description" content="Trang mở ra sau khi quét mã đặt lịch thử.">
+<meta property="og:title" content="Chọn giờ để đặt lịch thử">
+<meta property="og:image" content="https://lightwren.com/dat-lich/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f1f3ef">
+<link rel="stylesheet" href="/ds/tokens.css?v=20261211">
+<link rel="stylesheet" href="/dat-lich/form.css?v=1">
+<style>
+:root { --c: #a33a52; --t: #f6e1e5; --ln: #cfc3c6; }
+[data-k="san"] { --c: #17695d; --t: #dcefe9; --ln: #b9cbc6; }
+[data-k="kham"] { --c: #26529a; --t: #e0e8f4; --ln: #bcc7d8; }
+[data-k="lop"] { --c: #8a5414; --t: #f3e6d0; --ln: #d2c6b2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.06rem/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+main { width: min(100%, 30rem); min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 1.1rem 1rem 1.5rem; background: var(--card); border-top: 7px solid var(--c); }
+h1 { margin: 0 0 .15rem; font: 700 1.75rem/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+#ngay { margin: 0 0 1rem; color: var(--muted); }
+.gia { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 1.2rem; color: var(--ink); }
+#lai { min-height: 48px; width: 100%; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font: 600 1rem/1.2 var(--body); cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (min-width: 520px) { main { margin-block: 2rem; min-height: 0; border-radius: 4px; box-shadow: var(--shadow-2); } }
+</style>
+</head>
+<body data-k="nail">
+<main>
+  <h1 id="h">Đang mở sổ…</h1>
+  <p id="ngay" role="status">Chờ một chút.</p>
+  <div id="khach"></div>
+  <button type="button" id="lai" hidden>Thử lại</button>
+  <a class="gia" href="/dat-lich/#gia" data-track="dl tu trang quet">Xem bảng giá làm trang này</a>
+</main>
+<script type="module">
+import { SETS } from '/dat-lich/sets.js?v=1';
+import { customer, device, load } from '/dat-lich/form.js?v=1';
+const $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search);
+const m = /^([a-z0-9]{8})-([0-9a-z]{19})$/.exec(q.get('c') || '');
+const kind = Object.hasOwn(SETS, q.get('n') || '') ? q.get('n') : 'nail';
+const ten = { nail: 'Đặt lịch với tiệm', san: 'Đặt sân cầu lông', kham: 'Đặt lịch khám', lop: 'Đặt buổi học thử' }[kind];
+const EXPIRED = 'Quét lại mã đang hiện trên màn hình kia là đặt được.';
+document.body.dataset.k = kind;
+let skew = 0, who = '', cust;
+const st = { s: m?.[1], dev: device(), code: m?.[2], day: '', rows: [], pass: '', now: () => Date.now() + skew, mine: (k) => st.rows.find(r => r.who === who && r.k === k) };
+const show = (h, p) => { $('h').textContent = h; $('ngay').textContent = p; };
+async function open() {
+  $('lai').hidden = true;
+  if (!m) return show('Link này thiếu mã', 'Mở trang đặt lịch thử rồi quét mã đang hiện trên màn hình.');
+  try {
+    const j = await load(st.s);
+    skew = j.now - Date.now();
+    if (parseInt(st.code.slice(0, 8), 36) <= j.now) { $('khach').hidden = true; return show('Mã này đã hết hạn', EXPIRED); }
+    st.day = j.day; st.rows = j.rows;
+    const today = j.day === new Date(j.now + 7 * 3600e3).toISOString().slice(0, 10);
+    const thu = new Date(j.day + 'T12:00:00+07:00').toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', day: 'numeric', month: 'numeric' });
+    show(ten, `${today ? 'Hôm nay' : 'Ngày mai'}, ${thu}. Đây là bản thử.`);
+    if (cust) return cust.refresh();
+    cust = customer($('khach'), st, {
+      look: 'Nhìn lên màn hình kia, lịch vừa hiện trong sổ.', expired: 'Mã này đã hết hạn. ' + EXPIRED, stale: open,
+      rows: (rows) => { st.rows = rows; },
+      booked: (b) => { who = b.who; st.pass = b.pass; st.rows = [...st.rows.filter(r => r.who !== who), { ...b.booking, who }]; cust.done(); },
+    });
+    cust.kind(kind);
+  } catch { show('Chưa mở được sổ', 'Kiểm tra mạng rồi bấm thử lại.'); $('lai').hidden = false; }
+}
+$('lai').addEventListener('click', open);
+// coming back to this tab: show the times as they are now
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cust) open(); });
+open();
+</script>
+<script defer src="/t.js?v=e1380456"></script>
+</body>
+</html>
