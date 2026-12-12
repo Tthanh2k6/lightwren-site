@@ -139,3 +139,5 @@
 .gia-note { margin: 1rem 1.4rem .2rem; color: var(--ink-2); }
 .gia-cta { margin: .8rem 1.4rem 1.4rem; }
 @media (max-width: 760px) { .tiers { grid-template-columns: minmax(0, 1fr); } .pane { padding: 1.1rem 1rem 0; } .gia-note { margin-inline: 1rem; } .gia-cta { margin-inline: 1rem; } }
+.tier .tr { margin: .2rem 0 0; font-size: .84rem; color: var(--muted); }
+.tier .tr + .tt { margin-top: .1rem; }
