@@ -8,7 +8,7 @@ parser.add_argument('tag')
 parser.add_argument('pages', nargs='*', help='Page paths; defaults to all public pages')
 args=parser.parse_args()
 base=args.base.rstrip('/'); tag=args.tag
-pages=args.pages or ['/notes/reading-structured-data/', '/notes/silent-chrome-tabs/', '/', '/privacy/', '/notes/', '/vi/', '/404', '/ds/']
+pages=args.pages or ['/notes/reading-structured-data/', '/notes/silent-chrome-tabs/', '/', '/privacy/', '/notes/', '/vi/', '/diem-danh/', '/q/', '/404', '/ds/']
 local=base.startswith('http://127.0.0.1')
 shots=Path('tools/shots'); shots.mkdir(parents=True,exist_ok=True)
 ok=True
@@ -58,7 +58,7 @@ with sync_playwright() as p:
             q.screenshot(path=str(shots / f'{tag}_{page.strip(chr(47)).replace(chr(47), chr(45)) or "home"}_{vw}.png'), full_page=True); q.close()
     b.close()
     import urllib.request
-    for path in ['/','/projects/','/projects/cdp-share/','/notes/reading-structured-data/','/notes/notes.css','/styles.css','/ds/','/ds/lds.css','/ds/lds.js','/ds/tokens.css','/privacy/','/notes/','/notes/feed.xml','/404.html','/notes/reading-structured-data/og.png','/notes/silent-chrome-tabs/','/notes/silent-chrome-tabs/og.png','/vi/','/vi/vi.css','/sitemap.xml','/llms.txt','/nope-404']:
+    for path in ['/','/projects/','/projects/cdp-share/','/notes/reading-structured-data/','/notes/notes.css','/styles.css','/ds/','/ds/lds.css','/ds/lds.js','/ds/tokens.css','/privacy/','/notes/','/notes/feed.xml','/404.html','/notes/reading-structured-data/og.png','/notes/silent-chrome-tabs/','/notes/silent-chrome-tabs/og.png','/vi/','/vi/vi.css','/diem-danh/','/diem-danh/dd.js','/diem-danh/og.png','/q/','/tt','/diemdanh','/sitemap.xml','/llms.txt','/nope-404']:
         for _ in range(3):
             try: st=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).status
             except Exception as e: st=getattr(e,'code',str(e))

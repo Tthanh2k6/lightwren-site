@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điểm danh bằng mã QR cho lớp học, câu lạc bộ, nhân viên · Lightwren</title>
+<meta name="description" content="Quét mã bằng điện thoại, sổ điểm danh trên Google Sheets tự đánh dấu có mặt. Quét thử ngay trên trang. Làm trọn gói từ 690.000đ, không phí hằng tháng.">
+<link rel="canonical" href="https://lightwren.com/diem-danh/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141b18">
+<meta name="author" content="Trần Trung Thành">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://lightwren.com/diem-danh/">
+<meta property="og:title" content="Quét mã, sổ tự đánh dấu có mặt">
+<meta property="og:description" content="Điểm danh QR cho lớp học, câu lạc bộ, nhân viên. Quét thử ngay trên trang, làm trọn gói từ 690.000đ.">
+<meta property="og:image" content="https://lightwren.com/diem-danh/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261211e">
+<link rel="stylesheet" href="/notes/notes.css?v=20261211f">
+<link rel="stylesheet" href="/projects/projects.css?v=20261211b">
+<link rel="stylesheet" href="/vi/vi.css?v=20261212f">
+<link rel="stylesheet" href="/diem-danh/dd.css?v=1">
+<script>if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.documentElement.classList.add('touch');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Điểm danh bằng mã QR","serviceType":"Cài đặt hệ thống điểm danh QR trên Google Sheets","areaServed":"VN","url":"https://lightwren.com/diem-danh/","provider":{"@type":"ProfessionalService","name":"Lightwren","url":"https://lightwren.com/","telephone":"+84372131320"},"offers":[{"@type":"Offer","name":"Nhanh","price":"690000","priceCurrency":"VND"},{"@type":"Offer","name":"Nâng cao","price":"1290000","priceCurrency":"VND"},{"@type":"Offer","name":"Trọn bộ","price":"2290000","priceCurrency":"VND"}]}
+</script>
+</head>
+<body class="note-page vi-page dd-page">
+<a class="skip" href="#main">Chuyển tới nội dung</a>
+<a class="uubar" href="#gia" data-track="dd uu dai"><b>10 khách đầu bớt đến 700.000đ</b> <span>Xem giá</span></a>
+<header class="n-top">
+  <a class="brand" href="/vi/" aria-label="Lightwren, trang dịch vụ">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141B18"/><path d="M17 37c3-10 11-15 21-15 6 0 10 2 12 6l7-1-6 5c-1 9-9 14-18 14-7 0-12-3-15-7z" fill="#EEF2EE"/><path d="M18 35L10 21" stroke="#C47F4A" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="2.3" fill="#141B18"/></svg>
+    Lightwren
+  </a>
+  <nav aria-label="Trang">
+    <a href="#gia">Bảng giá</a>
+    <a class="hide-s" href="#hoi">Hỏi đáp</a>
+    <a class="zl" href="https://zalo.me/0372131320" data-track="dd zalo top">Nhắn Zalo</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="dd-hero">
+    <div>
+      <h1>Quét mã, sổ tự đánh dấu có mặt</h1>
+      <p class="n-dek">Cho lớp học, câu lạc bộ, nhân viên. Dữ liệu nằm trong Google Sheets của anh/chị. <span class="for-mouse">Lấy điện thoại quét thử mã trên trang này.</span><span class="for-touch">Bấm thử vào mã bên dưới.</span></p>
+      <p class="dd-buy"><a class="zbtn" href="https://zalo.me/0372131320" data-track="dd zalo hero">Nhắn Zalo 0372 131 320</a><a class="plain" href="#gia">Trọn gói từ 690.000đ</a></p>
+    </div>
+
+    <section class="so" id="demo" aria-label="Bản chạy thử: sổ điểm danh">
+      <div class="so-top">
+        <div class="so-tabs" role="group" aria-label="Chọn ví dụ">
+          <button type="button" data-k="lop" aria-pressed="true" data-track="dd tab lop">Lớp học</button>
+          <button type="button" data-k="clb" aria-pressed="false" data-track="dd tab clb">Câu lạc bộ</button>
+          <button type="button" data-k="nv" aria-pressed="false" data-track="dd tab nhan vien">Nhân viên</button>
+        </div>
+        <p id="ngay"></p>
+      </div>
+      <div class="so-body">
+        <div class="so-qr">
+          <button type="button" class="qr-btn" id="qr" aria-label="Mã QR điểm danh. Bấm để điểm danh bằng máy này." data-track="dd bam ma"><svg viewBox="0 0 37 37" aria-hidden="true"></svg></button>
+          <p class="qr-say" id="say" role="status"><b class="for-mouse">Mở camera điện thoại, quét mã này</b><span class="for-touch"><b>Bấm vào mã</b>, coi như vừa quét</span></p>
+          <p class="qr-left" id="left">&nbsp;</p>
+          <div class="qr-more">
+            <button type="button" class="for-touch" id="moi" data-track="dd moi ban">Nhờ bạn bè bấm thử</button>
+            <button type="button" id="tiep" hidden data-track="dd chay tiep">Chạy tiếp bản thử</button>
+          </div>
+        </div>
+        <div class="so-list">
+          <table>
+            <thead><tr><th class="c-n" scope="col">STT</th><th scope="col" id="h-ten">Học sinh</th><th class="c-x" scope="col" id="h-cot">Giờ vào</th><th class="c-v" scope="col">Có mặt</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="so-foot"><span>Có mặt <b id="dem">2/5</b></span><span>Tên có sẵn là dữ liệu mẫu</span></p>
+    </section>
+    <p class="dd-buy duoi"><a class="zbtn" href="https://zalo.me/0372131320" data-track="dd zalo hero">Nhắn Zalo</a><a class="plain" href="#gia">Từ 690.000đ</a></p>
+  </div>
+
+  <section class="vi-sec" aria-labelledby="cach-h">
+    <div class="cach">
+      <div>
+        <h2 class="section-title" id="cach-h">Chọn một trong hai cách quét</h2>
+        <table>
+          <thead><tr><td></td><th scope="col">Mã trên màn hình</th><th scope="col">Thẻ QR từng người</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ai quét</th><td>Từng người tự quét bằng điện thoại của mình</td><td>Giáo viên hoặc quản lý quét thẻ của từng người</td></tr>
+            <tr><th scope="row">Hợp với</th><td>Nhân viên, sinh viên, hội viên người lớn</td><td>Trẻ em, lớp đông, người không mang điện thoại</td></tr>
+            <tr><th scope="row">Cần có</th><td>Một máy tính, tivi hoặc máy tính bảng ở cửa</td><td>Một điện thoại có camera, thẻ in giấy là được</td></tr>
+            <tr><th scope="row">Điểm danh hộ</th><td>Mã đổi mỗi 30 giây, ảnh chụp gửi đi sẽ hết hạn</td><td>Người quét nhìn thấy mặt từng người</td></tr>
+            <tr><th scope="row">Có từ gói</th><td>Nâng cao</td><td>Nhanh</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <div class="may"><img src="/diem-danh/app.webp" width="780" height="1340" loading="lazy" alt="App quét thẻ trên điện thoại: camera đang soi thẻ QR của Nguyễn Minh Anh, bên dưới báo đã ghi vào Google Sheets"></div>
+        <figcaption>App quét thẻ trên điện thoại, thẻ trong ảnh là thẻ mẫu. Quét trúng ai thì máy đọc tên người đó.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="vi-sec dd-gia" id="gia" aria-labelledby="gia-h">
+    <h2 id="gia-h">Trả một lần, không phí hằng tháng</h2>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Nhanh</h3>
+        <p class="ai">Một lớp hoặc một nhóm, quét thẻ từng người</p>
+        <p class="tp">690.000đ</p>
+        <p class="tr">Giá cố định</p>
+        <p class="han">Xong trong 1 ngày</p>
+        <ul>
+          <li>Nhập sẵn danh sách, tối đa 100 người</li>
+          <li>Tạo mã QR từng người để in thẻ</li>
+          <li>Quét là Google Sheets tự đánh dấu theo ngày</li>
+          <li>Hướng dẫn dùng qua Zalo</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Nhanh 690.000đ" data-track="dd chon nhanh">Chọn gói Nhanh</a>
+      </div>
+      <div class="tier chon">
+        <h3>Nâng cao</h3>
+        <p class="ai">Nhiều lớp hoặc nhiều ca, mỗi người tự quét</p>
+        <p class="tp">1.290.000đ</p>
+        <p class="uudai">Đã bớt 400.000đ cho 10 khách đầu</p>
+        <p class="tr">sau đó 1.690.000đ</p>
+        <p class="han">Xong trong 3–4 ngày</p>
+        <ul>
+          <li>Mọi thứ trong gói Nhanh, thêm nhiều lớp, nhiều ca</li>
+          <li>Mã trên màn hình đổi mỗi 30 giây như bản thử</li>
+          <li>Mỗi điện thoại gắn với một người</li>
+          <li>Chỉ nhận khi đứng gần địa điểm</li>
+          <li>Bảng tổng hợp vắng và đi trễ cuối tháng</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Nâng cao 1.290.000đ" data-track="dd chon nang cao">Chọn gói Nâng cao</a>
+      </div>
+      <div class="tier">
+        <h3>Trọn bộ</h3>
+        <p class="ai">Có tính buổi, học phí hoặc giờ công</p>
+        <p class="tp">2.290.000đ</p>
+        <p class="uudai">Đã bớt 700.000đ cho 10 khách đầu</p>
+        <p class="tr">sau đó 2.990.000đ</p>
+        <p class="han">Xong trong 6–7 ngày</p>
+        <ul>
+          <li>Mọi thứ trong gói Nâng cao</li>
+          <li>Tự trừ buổi, hoặc tính giờ công cho nhân viên</li>
+          <li>Phiếu học phí hoặc hội phí có sẵn mã VietQR</li>
+          <li>Soạn sẵn tin nhắc người vắng để gửi Zalo</li>
+          <li>Tên và logo riêng</li>
+        </ul>
+        <a class="zbtn" href="https://zalo.me/0372131320" data-goi="Trọn bộ 2.290.000đ" data-track="dd chon tron bo">Chọn gói Trọn bộ</a>
+      </div>
+    </div>
+    <ul class="uu">
+      <li class="to"><b>Xem trước, cọc sau</b><span>Gửi em 5 tên trong danh sách, em dựng bản chạy thử cho anh/chị quét. Ưng rồi mới cọc 50%, phần còn lại trả khi bàn giao.</span></li>
+      <li><b>Nâng gói chỉ trả phần chênh</b><span>Trong 30 ngày, số tiền đã trả được trừ hết vào gói cao hơn.</span></li>
+      <li><b>Bảo hành 3 tháng</b><span>Lỗi do em làm thì em sửa, không tính thêm.</span></li>
+    </ul>
+  </section>
+
+  <section class="vi-sec" id="hoi" aria-labelledby="faq-h">
+    <h2 id="faq-h">Câu hỏi hay gặp</h2>
+    <div class="vi-faq">
+      <details><summary>Có chặn được điểm danh hộ không?</summary><p>Chặn được cách hay gặp là chụp mã gửi cho bạn, vì mã đổi mỗi 30 giây. Gói Nâng cao còn gắn mỗi điện thoại với một người và kiểm tra vị trí. Nếu ai đó cầm hộ luôn điện thoại của bạn thì hệ thống không biết được, lúc đó vẫn cần người nhìn.</p></details>
+      <details><summary>Định vị có chính xác không?</summary><p>Trong nhà, định vị điện thoại có thể lệch vài chục mét. Em đặt bán kính đủ rộng để không chặn nhầm người đang có mặt. Nó loại được người đang ở nhà, còn hai phòng cạnh nhau thì không phân biệt được.</p></details>
+      <details><summary>Không có mạng thì sao?</summary><p>Lúc quét cần có mạng, wifi yếu thì dùng 4G. Mất mạng hẳn thì anh/chị đánh dấu tay trong Google Sheets, số liệu cuối tháng vẫn cộng đủ.</p></details>
+      <details><summary>Sao không dùng phần mềm miễn phí?</summary><p>Lớp nhỏ thì có nhiều app miễn phí, hợp là anh/chị cứ dùng. Nên chọn bên em khi muốn dữ liệu nằm trong Google Sheets của mình, cần cột hoặc cách tính riêng, hoặc muốn có người cài xong rồi chỉ cách dùng.</p></details>
+      <details><summary>Có làm quét khuôn mặt không?</summary><p>Hiện em chưa nhận. Khuôn mặt là dữ liệu cá nhân nhạy cảm, người dùng phải được báo trước và đồng ý, nghỉ thì phải xoá. Mã đổi liên tục kèm vị trí đủ dùng cho lớp học và cửa hàng nhỏ.</p></details>
+      <details><summary>Tên gõ lúc thử có bị lưu không?</summary><p>Tên chỉ hiện trên đúng bản thử đó và không dùng để liên hệ. Quá 24 giờ thì không hiện nữa và bị xoá ở lượt thử kế tiếp.</p></details>
+    </div>
+  </section>
+
+  <section class="vi-sec vi-final" aria-labelledby="cta-h">
+    <h2 id="cta-h">Nhắn em số người và cách anh/chị đang điểm danh</h2>
+    <a class="zbtn" href="https://zalo.me/0372131320" data-track="dd zalo final">Nhắn Zalo 0372 131 320</a>
+  </section>
+</main>
+
+<footer class="n-foot">
+  <p><a href="/vi/">Dịch vụ khác</a> · <a href="/privacy/">Quyền riêng tư</a></p>
+  <p>Trần Trung Thành · TP. Hồ Chí Minh · <a href="mailto:hello@lightwren.com">hello@lightwren.com</a></p>
+</footer>
+<a class="zfloat" href="https://zalo.me/0372131320" aria-label="Nhắn Zalo 0372 131 320" data-track="dd zalo float">Nhắn Zalo</a>
+<script defer src="/diem-danh/qr.js?v=1"></script>
+<script defer src="/diem-danh/dd.js?v=1"></script>
+<script defer src="/t.js?v=e1380456"></script>
+</body>
+</html>

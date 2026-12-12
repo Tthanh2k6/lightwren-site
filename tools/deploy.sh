@@ -13,16 +13,16 @@ SHOTS="${TMPDIR:-/tmp}/lightwren-qa"; mkdir -p "$SHOTS"
 
 echo "== build dist ($DIST)"
 python - "$SITE" "$DIST" <<'EOF'
-import os, shutil, sys
+import os, shutil, subprocess, sys
 src, dst = sys.argv[1], sys.argv[2]
-skip_dirs = {'.git', 'tools', 'functions', 'migrations', '.wrangler', '.dist', 'node_modules'}; skip_files = {'README.md', '.gitignore', 'wrangler.toml'}
-for root, dirs, files in os.walk(src):
-    dirs[:] = [d for d in dirs if d not in skip_dirs]
-    for f in files:
-        if root == src and f in skip_files: continue
-        rel = os.path.relpath(os.path.join(root, f), src)
-        os.makedirs(os.path.join(dst, os.path.dirname(rel)), exist_ok=True)
-        shutil.copy2(os.path.join(root, f), os.path.join(dst, rel))
+# Only files git tracks are shipped, so scratch files left in this folder never go public. `git add` new pages first.
+skip_dirs = ('tools/', 'functions/', 'migrations/'); skip_files = {'README.md', '.gitignore', 'wrangler.toml'}
+for rel in subprocess.run(['git', '-C', src, 'ls-files', '-z'], capture_output=True, check=True, text=True, encoding='utf8').stdout.split('\0'):
+    if not rel or rel in skip_files or rel.startswith(skip_dirs): continue
+    os.makedirs(os.path.join(dst, os.path.dirname(rel)), exist_ok=True)
+    shutil.copy2(os.path.join(src, rel), os.path.join(dst, rel))
+left = subprocess.run(['git', '-C', src, 'ls-files', '--others', '--exclude-standard'], capture_output=True, check=True, text=True, encoding='utf8').stdout.split()
+if left: print('not shipped (untracked):', ', '.join(left))
 EOF
 
 echo "== slop lint (notes + home)"
