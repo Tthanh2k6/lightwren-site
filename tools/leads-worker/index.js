@@ -9,7 +9,7 @@ const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const json = (o, status) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
     let b;
     try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
@@ -21,7 +21,7 @@ export default {
     if (recent.n >= 100) return json({ error: 'too many requests' }, 429);
     const row = await env.DB.prepare('INSERT INTO leads (ts, source, plan, email, target, scan) VALUES (?,?,?,?,?,?) RETURNING id')
       .bind(now, lead.source, lead.plan, lead.email, lead.target || null, lead.scan || null).first();
-    if (recent.m >= 20) return json({ ok: true, id: row.id, mailed: false }, 200);
+    if (recent.m >= 20) return json({ ok: true }, 200);
 
     const body = [
       `Khách ${lead.email} vừa xin link thanh toán trên ${lead.source}.`, '',
@@ -34,13 +34,15 @@ export default {
       `Subject: =?utf-8?B?${b64(`[Khách] ${lead.plan}`)}?=`, `Message-ID: <lead-${row.id}-${now}@lightwren.com>`, `Date: ${new Date(now).toUTCString()}`,
       'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '', b64(body).replace(/.{76}/g, '$&\r\n'),
     ].join('\r\n');
-    try {
-      await env.MAIL.send(new EmailMessage(FROM, OWNER, raw));
-      await env.DB.prepare('UPDATE leads SET mailed=1 WHERE id=?').bind(row.id).run();
-      return json({ ok: true, id: row.id, mailed: true }, 200);
-    } catch (e) {
-      console.error('lead mail failed', row.id, e?.message);
-      return json({ ok: true, id: row.id, mailed: false }, 200); // stored, so the lead is not lost
-    }
+    // The lead is stored, so answer now: mail delivery takes seconds and the visitor is waiting.
+    ctx.waitUntil((async () => {
+      try {
+        await env.MAIL.send(new EmailMessage(FROM, OWNER, raw));
+        await env.DB.prepare('UPDATE leads SET mailed=1 WHERE id=?').bind(row.id).run();
+      } catch (e) {
+        console.error('lead mail failed', row.id, e?.message);
+      }
+    })());
+    return json({ ok: true }, 200);
   },
 };
