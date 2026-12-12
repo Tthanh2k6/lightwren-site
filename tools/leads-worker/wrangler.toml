@@ -1,0 +1,15 @@
+# Deploy: npx wrangler deploy -c tools/leads-worker/wrangler.toml
+name = "lightwren-leads"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lightwren-analytics"
+database_id = "3641b404-bdc9-42e9-9908-0b498ab9080b"
+
+# Can only send to this verified address.
+[[send_email]]
+name = "MAIL"
+destination_address = "ttrungthanh90@gmail.com"
