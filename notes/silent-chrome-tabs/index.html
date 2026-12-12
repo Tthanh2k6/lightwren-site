@@ -109,7 +109,7 @@
     <h2 id="why">Why one tab blocked everything</h2>
     <p>Some tabs in my covered Chrome window stopped answering commands on their own DevTools sessions, while the browser process still answered. You can list the tabs, you just don't get a reply from some of them.</p>
     <p>I suspect Chrome's window occlusion tracking on Windows. Chromium has a feature called <code>CalculateNativeWinOcclusion</code> that treats a fully covered window as hidden. I haven't tested whether starting Chrome with <code>--disable-features=CalculateNativeWinOcclusion</code> makes the problem go away. If you have, I'd like to hear how it went.</p>
-    <p>Playwright's <code>connectOverCDP</code> attaches to every existing page before it hands you a browser object. If one page never answers, the connect waits until it times out. My server ran in an auto mode at the time: try the user's Chrome, and if that fails, launch a headless Chromium. So after the timeout it launched a clean browser with no cookies, and the agent carried on in it without being told.</p>
+    <p>Playwright's <code>connectOverCDP</code> attaches to every existing page before it hands you a browser object. If one page never answers, the connect waits until it times out. My server ran in an auto mode at the time: try the user's Chrome, and if that fails, launch a headless Chromium. So after the timeout it launched a clean browser with no cookies, and the agent carried on in it. The reply did say it had fallen back, but it blamed a permission prompt that wasn't there.</p>
     <p>So the hang and the wrong browser came from the same place: a silent tab stalled the connect, and when the connect finally timed out, auto mode launched a fresh browser.</p>
 
     <h2 id="fix">Probe each tab before attaching</h2>
@@ -127,7 +127,7 @@ const answered = await Promise.race([
       <li>Opening a tab waits at most 8 s. Then the server raises the Chrome window once and waits 12 s more. After that the call fails and says why.</li>
       <li>Every tool call has an overall deadline, 180 s by default, so the agent gets an error instead of a call that never ends.</li>
       <li>Extension service workers are no longer attached. They often never answered either.</li>
-      <li>If attaching to my Chrome fails, the error lists the URLs of the silent tabs, and the server no longer opens a signed-out browser in its place.</li>
+      <li>If attaching to my Chrome fails, the error lists the URLs of the silent tabs, and the server no longer opens a signed-out browser in its place. One gap is left in 0.7.8: if the bridge itself takes longer than 600 ms to answer a health check, the old fallback can still happen.</li>
     </ul>
     <p>Raising the window steals focus once. <code>TURBO_BROWSER_RAISE_WINDOW=false</code> turns that off.</p>
 
